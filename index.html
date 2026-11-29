@@ -312,6 +312,10 @@ a.case-card{text-decoration:none;color:inherit;transition:border-color .2s ease}
 a.case-card:hover{border-color:rgba(205,178,126,.75)}
 .review-card{justify-content:center;text-align:left}
 .review-card .quote-mark{font-family:var(--en-serif);font-size:48px;line-height:.6;color:rgba(205,178,126,.4)}
+.review-card .review-text{font-size:16.5px;line-height:1.8;color:var(--ink);margin:0}
+.review-card .review-who{display:flex;flex-direction:column;gap:3px;margin-top:auto}
+.review-card .review-name{color:var(--gold-2);font-size:14.5px;font-weight:500}
+.review-card .review-src{color:var(--ink-faint);font-size:12.5px;letter-spacing:.04em;line-height:1.6}
 .team-photo{aspect-ratio:4/3;background:rgba(255,255,255,.05);border:1px dashed rgba(205,178,126,.35);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13.5px;letter-spacing:.14em}
 .team-card{gap:14px}
 .observe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:8px}
@@ -883,11 +887,13 @@ html[lang="en"] .lib-cat h4 .en{display:none}
     <div class="sec-head"><hr class="gold-rule"><span class="no">Client Reviews</span>
       <h2 data-i18n="reviewsH">客户评价</h2>
     </div>
-    <p class="empty-note" data-i18n="reviewsNote">客户评价整理中。</p>
-    <div class="ph-grid" aria-hidden="true">
-      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="ph-slot">—</p></article>
-      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="ph-slot">—</p></article>
-      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="ph-slot">—</p></article>
+    <div class="ph-grid">
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev1Q">今天，这是一个值得铭记的日子；今夜，我们共同见证一个值得激动的时刻！❤️❤️❤️</p><div class="review-who"><span class="review-name" data-i18n="rev1N">美商康嘉生物科技</span><span class="review-src" data-i18n="rev1S">视频号 · 美中发展基金会成立大会</span></div></article>
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev2Q">在纽约的华人有口福了</p><div class="review-who"><span class="review-name" data-i18n="rev2N">荔枝</span><span class="review-src" data-i18n="rev2S">视频号 · 闽都酒楼布鲁克林盛大开业</span></div></article>
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev3Q">生意兴隆🧧🧧🧧</p><div class="review-who"><span class="review-name" data-i18n="rev3N">艳铮7839</span><span class="review-src" data-i18n="rev3S">视频号 · 闽都酒楼布鲁克林盛大开业</span></div></article>
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev4Q">谭晶作为中国知名高音歌唱家，在元霄佳节的演出真可谓精彩绝伦，让海内外华人共享音乐的美好</p><div class="review-who"><span class="review-name" data-i18n="rev4N">EEEin</span><span class="review-src" data-i18n="rev4S">视频号 · 谭晶「音乐之旅」林肯中心音乐会</span></div></article>
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev5Q">不愧是谭晶大魔王，通俗、民族、美声通通不在话下👍👍👍</p><div class="review-who"><span class="review-name" data-i18n="rev5N">圆圆</span><span class="review-src" data-i18n="rev5S">视频号 · 谭晶「音乐之旅」林肯中心音乐会</span></div></article>
+      <article class="ph-card review-card"><div class="quote-mark">&ldquo;</div><p class="review-text" data-i18n="rev6Q">传播中国文化👍👍👍谭晶真棒👍👍👍</p><div class="review-who"><span class="review-name" data-i18n="rev6N">Jacqueline27</span><span class="review-src" data-i18n="rev6S">视频号 · 谭晶「音乐之旅」林肯中心音乐会</span></div></article>
     </div>
   </div>
 </section>
@@ -1230,7 +1236,13 @@ case9T:"American Restaurant Development Association · Founded in New York", cas
 case10T:"ARDA · Founding Ceremony &amp; First Forum at UN Headquarters", case10M:"Association Forum · WeChat Official · 756 reads",
 case11T:"Asian-American Women Empowerment · 10th Anniversary Gala", case11M:"Association Gala · WeChat Official · 962 reads",
 case12T:"Asian-American Women's Empowerment Forum · New York", case12M:"Association Forum · WeChat Official · 671 reads",
-reviewsH:"Client Reviews", reviewsNote:"Client reviews are being prepared.",
+reviewsH:"Client Reviews",
+rev1Q:"Today is a day worth remembering; tonight, we witness a truly exciting moment together!", rev1N:"Meishang Kangjia Biotechnology", rev1S:"WeChat Channels · U.S.-China Development Foundation Inaugural Ceremony",
+rev2Q:"Chinese New Yorkers are in for a treat", rev2N:"Lizhi", rev2S:"WeChat Channels · Mindu Restaurant Grand Opening in Brooklyn",
+rev3Q:"Wishing you a thriving business", rev3N:"Yanzheng7839", rev3S:"WeChat Channels · Mindu Restaurant Grand Opening in Brooklyn",
+rev4Q:"Tan Jing, a renowned Chinese soprano — her Lantern Festival performance was truly spectacular, sharing the beauty of music with Chinese audiences at home and abroad", rev4N:"EEEin", rev4S:"WeChat Channels · Tan Jing “Music Journey” Lincoln Center Concert",
+rev5Q:"That's Tan Jing for you — pop, folk and bel canto, she masters them all", rev5N:"Yuanyuan", rev5S:"WeChat Channels · Tan Jing “Music Journey” Lincoln Center Concert",
+rev6Q:"Spreading Chinese culture — Tan Jing is amazing", rev6N:"Jacqueline27", rev6S:"WeChat Channels · Tan Jing “Music Journey” Lincoln Center Concert",
 teamH:"Our Team", teamNote:"Team profiles are being prepared.",
 phWhere:"Where they were stuck", phAction:"One move we made", phNumLabel:"How much the number moved", phPhoto:"Photo", phIntro:"One-line intro —",
 obsH:"NYC Chinese Dining Observation",
