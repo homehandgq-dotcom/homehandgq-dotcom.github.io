@@ -62,6 +62,16 @@ th{background:var(--soft);color:var(--navy);white-space:nowrap}
 .small{font-size:13.5px;color:var(--muted)}
 .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 16px 34px;max-width:980px;margin:0 auto}
+
+@media(max-width:719px){
+  body{font-size:16px}
+  h2{font-size:21px}
+  h3{font-size:17px}
+  table{min-width:680px;font-size:15px}
+  th,td{padding:9px 10px}
+  .tablebox{border:1px solid #dbe4ee;border-radius:8px;background:#fff}
+  .tablebox::before{content:"← 左右滑动看全表 →";display:block;position:sticky;left:0;font-size:12.5px;color:#5b7186;padding:7px 10px 0}
+}
 </style>
 </head>
 <body>
