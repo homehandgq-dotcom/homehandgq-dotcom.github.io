@@ -251,6 +251,15 @@ figcaption{font-size:13px;color:#93a0c0;margin-top:10px}
 .newsletter-form input::placeholder{color:#93a0c0}
 .legal-links{display:flex;gap:6px 18px;flex-wrap:wrap}
 .legal-links a{font-size:13px}
+.yt-btn{display:inline-flex;align-items:center;gap:9px}
+.yt-btn svg{width:22px;height:22px;flex-shrink:0}
+.yt-card{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-left:3px solid #c0392b;border-radius:var(--radius);padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.yt-card .yt-icon{width:52px;height:52px;border-radius:12px;background:#fdf0ee;display:grid;place-items:center;flex-shrink:0}
+.yt-card .yt-icon svg{width:30px;height:30px}
+.yt-card h3{margin:0 0 4px;font-size:19px}
+.yt-card p{margin:0;color:var(--muted);font-size:14.5px;flex:1;min-width:220px}
+.foot-yt{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700}
+.foot-yt svg{width:20px;height:20px;flex-shrink:0}
 @media(max-width:900px){.orig-stats{grid-template-columns:1fr 1fr}.orig-stats>div{border-bottom:1px solid var(--line)}.cta-band{grid-template-columns:1fr}.cta-band>div{padding:32px 22px}}
 /* join form */
 .join-grid{display:grid;grid-template-columns:1.05fr.95fr;gap:28px;align-items:start}
@@ -440,6 +449,7 @@ footer a:hover{color:var(--gold-dark)}
 <div class="hero-cta">
 <a class="btn btn-gold" href="#about">了解协会</a>
 <a class="btn btn-outline" href="#news">查看协会动态</a>
+<a class="btn btn-outline yt-btn" href="https://youtube.com/channel/UCTZd0Nos0u2kzNQ1SI4Xl0w?si=UKAEDt5hAOzMySVO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#c0392b" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.2c-.9-.9-1.9-.9-2.4-1C16.6 3.8 12 3.8 12 3.8s-4.6 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.6-.9 2.2-.9 2.2S.8 9 .8 10.9v1.7c0 1.8.2 3.7.2 3.7s.2 1.6.9 2.2c.9.9 2 .9 2.6 1 1.9.2 7.5.2 7.5.2s4.6 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.6.9-2.2.9-2.2s.2-1.9.2-3.7v-1.7c0-1.8-.2-3.7-.2-3.7zM9.8 15.1V8.4l6.2 3.4-6.2 3.3z"/></svg>YouTube 官方频道</a>
 </div>
 <div class="hero-stats">
 <div><b>9 位</b><span>创始发起人 · 均为在营餐饮品牌经营者</span></div>
@@ -1070,6 +1080,11 @@ footer a:hover{color:var(--gold-dark)}
 <div class="mcard"><h3>邮箱</h3><p>info@ardaus.org<br><span style="font-size:13.5px">媒体垂询、商务合作、会员服务均使用此邮箱（原站口径）</span></p></div>
 <div class="mcard"><h3>办公时间</h3><p>周一至周五<br>9:00 AM – 6:00 PM（美东时间）</p></div>
 </div>
+<div class="yt-card">
+<div class="yt-icon"><svg viewBox="0 0 24 24" fill="#c0392b" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.2c-.9-.9-1.9-.9-2.4-1C16.6 3.8 12 3.8 12 3.8s-4.6 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.6-.9 2.2-.9 2.2S.8 9 .8 10.9v1.7c0 1.8.2 3.7.2 3.7s.2 1.6.9 2.2c.9.9 2 .9 2.6 1 1.9.2 7.5.2 7.5.2s4.6 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.6.9-2.2.9-2.2s.2-1.9.2-3.7v-1.7c0-1.8-.2-3.7-.2-3.7zM9.8 15.1V8.4l6.2 3.4-6.2 3.3z"/></svg></div>
+<div style="flex:1;min-width:220px"><h3>YouTube 官方频道</h3><p>协会活动、论坛与行业分享视频在 YouTube 官方频道发布，欢迎订阅关注。</p></div>
+<a class="btn btn-navy" href="https://youtube.com/channel/UCTZd0Nos0u2kzNQ1SI4Xl0w?si=UKAEDt5hAOzMySVO" target="_blank" rel="noopener">打开 YouTube 频道 →</a>
+</div>
 <p style="color:var(--muted);font-size:14.5px;margin-top:18px">分会联系：原站 Contact 页设有各分会联系入口——纽约、加州、德州、佛州、新泽西、伊利诺伊、华盛顿、波士顿、拉斯维加斯、夏威夷及海外合作伙伴（名单见上方分会板块），负责人公布后将在此逐个补上实名联系方式。</p>
 </div></section>
 
@@ -1166,7 +1181,7 @@ footer a:hover{color:var(--gold-dark)}
 <p>American Restaurant Development Association<br>凝心聚力 · 服务企业 · 链通产业 · 智创未来<br>依纽约州法律注册的非营利、非党派、非宗教组织<br>（原站英文原文：A nonprofit, nonpartisan, nonreligious organization registered under the laws of the State of New York.）</p>
 </div>
 <div><h4>快速链接（原站页脚原版）</h4><p><a href="#origin">关于协会 About</a><br><a href="#news">协会动态 Association News</a><br><a href="#events">活动 Programs &amp; Events</a><br><a href="#committees">委员会 Committees</a><br><a href="#chapters">分会与全球网络 Chapters</a><br><a href="#partners">合作伙伴 Partners</a><br><a href="#member">会员 Membership</a><br><a href="https://www.ardaus.org/en/about/bylaws" target="_blank" rel="noopener">资源 · 协会章程 Resources</a><br><a href="#donate">捐赠 Donation</a><br><a href="#contact">联系我们 Contact Us</a></p></div>
-<div><h4>联系（原站口径）</h4><p>36-26 Main St, Suite 2X<br>Flushing, NY 11354<br>电话：+1 (516) 675-9999<br>邮箱：info@ardaus.org<br>周一至周五 9:00 AM–6:00 PM（美东时间）<br>官网：ardaus.org</p></div>
+<div><h4>联系（原站口径）</h4><p>36-26 Main St, Suite 2X<br>Flushing, NY 11354<br>电话：+1 (516) 675-9999<br>邮箱：info@ardaus.org<br>周一至周五 9:00 AM–6:00 PM（美东时间）<br>官网：ardaus.org</p><a class="foot-yt" href="https://youtube.com/channel/UCTZd0Nos0u2kzNQ1SI4Xl0w?si=UKAEDt5hAOzMySVO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#c0392b" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.2c-.9-.9-1.9-.9-2.4-1C16.6 3.8 12 3.8 12 3.8s-4.6 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.6-.9 2.2-.9 2.2S.8 9 .8 10.9v1.7c0 1.8.2 3.7.2 3.7s.2 1.6.9 2.2c.9.9 2 .9 2.6 1 1.9.2 7.5.2 7.5.2s4.6 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.6.9-2.2.9-2.2s.2-1.9.2-3.7v-1.7c0-1.8-.2-3.7-.2-3.7zM9.8 15.1V8.4l6.2 3.4-6.2 3.3z"/></svg>YouTube 官方频道</a></div>
 <div><h4>订阅协会通讯</h4>
 <p>获取最新动态、活动与行业洞察（原站页脚同款栏目）。</p>
 <form class="newsletter-form" id="newsForm">
