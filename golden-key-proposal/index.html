@@ -203,7 +203,22 @@
       footer p{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
       footer a{color:var(--gold)}
 
+      /* execution & pricing */
+      .exec-block{padding:26px 28px;margin-bottom:16px}
+      .exec-block h3{font-size:20px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+      .exec-block h3 .line-tag{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+      .exec-block>p{margin:0;color:var(--ink-soft)}
+      .exec-steps{margin:14px 0 0;padding-left:1.25em;color:var(--ink-soft)}
+      .exec-steps li{margin:7px 0}
+      .exec-steps li b{color:var(--ink)}
+      .exec-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      .exec-meta div{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-soft)}
+      .exec-meta div b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+      .price-note{background:var(--accent-soft);border:1px solid var(--gold-bright);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;font-size:15.5px;color:var(--ink-soft)}
+      .price-note b{color:var(--gold)}
+
       @media (max-width:760px){
+        .exec-meta{grid-template-columns:1fr}
         .hero-points{grid-template-columns:1fr}
         .fit,.goals,.steps,.scope,.grades,.deal,.links{grid-template-columns:1fr}
         .split-img{grid-template-columns:1fr}
@@ -491,13 +506,119 @@
           </div>
           <div class="card">
             <h3>收费与分成</h3>
-            <p>试点成了再定长期分成。全案规划和客户经营这部分归星辉收费，网站、SEO、广告执行归金钥匙收费。捆成总包卖，就按谁主导谁拿大头谈。<b>流失客户由星辉谈回来的，星辉占主导分成</b>，这一条在试点开始前就说清。</p>
+            <p>试点成了再定长期分成。全案规划和客户经营这部分归星辉收费，网站、SEO、广告执行归金钥匙收费。捆成总包卖，就按谁主导谁拿大头谈。<b>流失客户由星辉谈回来的，星辉占主导分成</b>，这一条在试点开始前就说清。三条收费线和一条质量线的具体算法，见<a href="#execution">第五点 具体执行策略</a>。</p>
           </div>
           <div class="card">
             <h3>客户归属是信任底线</h3>
             <p>金钥匙带来的客户还是金钥匙的，星辉带来的客户还是星辉的。共同服务的客户，<b>谁都不能私下绕开对方单独签</b>。这一条先小人后君子，写进合作约定里。</p>
           </div>
         </div>
+      </section>
+
+      <!-- ================= 第五点 具体执行策略 ================= -->
+      <section id="execution">
+        <div class="sec-head">
+          <div class="kicker">Part Five · Execution &amp; Pricing</div>
+          <h2>第五点 具体执行策略 三条收费线，一条质量线</h2>
+          <p>合作不能只谈方向，钱怎么收、活怎么结、谁拿哪一份，先在这一节讲清。三条收费线分别对应现役客户、流失客户和新品类，第四条不直接收费，讲的是怎么把金钥匙手里每个客户的质量做上去。每一线都有具体动作，照着就能执行。</p>
+        </div>
+        <div class="price-note"><b>价格原则先说清</b> 本页不写死具体金额。所有收费都<b>按标准化清单单项标价</b>，每一项交付单独标价，报价时把清单摆出来、谈时确认，确认后写进当次的周清单和合作约定。没有确认过的项，不交付、不结算。</div>
+
+        <div class="card exec-block">
+          <h3><span class="line-tag">收费线一</span>一起服务现役客户 全案总包，按项分别计价</h3>
+          <p>现役客户不再按单品卖。客户买的是一个全案总包，对外只报一个总价，对内按交付项拆开算，谁的项谁结算，不吃大锅饭。</p>
+          <ol class="exec-steps">
+            <li><b>先诊断再拆单</b> 星辉先做全案诊断，按冲榜阶段把这家店要做的事拆成一张交付项清单，每项写清给到什么、谁负责。</li>
+            <li><b>按归属分别计价</b> 金钥匙收网站、SEO、广告和后台技术执行那部分，星辉收全案规划、内容、口碑和平台运营那部分，两边的项在同一张清单上分别标价。</li>
+            <li><b>合并报价给客户</b> 客户只看一份总包报价和一个总目标，不用自己拼单品；内部结算仍按项走，账不混。</li>
+            <li><b>按周交付、按周结算</b> 照周清单推进，一周交多少项、验多少项，就算多少钱，没交的项不提前收费。</li>
+            <li><b>月度报告对账</b> 每月一份阶段报告，把本月交付项、各自结算额、排名和评价变化放在一起对账，客户和两家都看同一本账。</li>
+          </ol>
+          <div class="exec-meta">
+            <div><b>收费结构</b>全案总包 = 金钥匙执行项 + 星辉规划运营项，逐项相加</div>
+            <div><b>结算节奏</b>按周清单结算，月度报告汇总对账</div>
+            <div><b>价格栏</b>按标准化清单单项标价、谈时确认</div>
+          </div>
+        </div>
+
+        <div class="card exec-block">
+          <h3><span class="line-tag">收费线二</span>拿流失客户回来 诊断免费，90 天试点低门槛起步</h3>
+          <p>流失客户原来在金钥匙这里的收入已经归零，收费设计只有一个目的，先把人请回来，再谈长期。所以前端不收费，后端不压大单。</p>
+          <ol class="exec-steps">
+            <li><b>诊断免费敲门</b> 按第三点的 A、B、C 分级先排顺序，星辉免费做全案诊断，给客户一页纸冲榜路线，他现在排第几、竞品排第几、差在哪三件事，这一步不收费。</li>
+            <li><b>回来先签 90 天试点</b> 不签年包。试点只收前几个阶段的周交付费，照周清单逐项结算，门槛明显低于一次压一年的年包，客户试错成本低。</li>
+            <li><b>试点看小目标进度</b> 试点期内盯区域前 3 的推进进度验收，信息补齐、核心词进排名、评价开始涨，先让客户看到往头部走的实际变化。</li>
+            <li><b>达成进度再转正式续约</b> 试点跑出进度，再转正式续约，按现役客户的全案总包方式收费，阶段继续往后排。</li>
+            <li><b>分成试点前谈清</b> 星辉谈回来的客户，星辉在共同服务里占主导分成；金钥匙拿回的是原本已经归零的执行收入，是净增量。比例试点开始前谈定，写进合作约定，不事后争。</li>
+          </ol>
+          <div class="exec-meta">
+            <div><b>收费结构</b>诊断 0 收费，试点收周交付费，转正后收全案总包费</div>
+            <div><b>结算节奏</b>试点期按周结算，转正式续约后并入月度对账</div>
+            <div><b>价格栏</b>按标准化清单单项标价、谈时确认</div>
+          </div>
+        </div>
+
+        <div class="card exec-block">
+          <h3><span class="line-tag">收费线三</span>开发新品类 单独计价，以上架老外专业网站为例</h3>
+          <p>新品类不塞进老合同里，也不免费搭送。每开发一个新品类，就按一个标准化新产品单独上架、单独计价，金钥匙的客户和星辉的客户都能加购。老外专业网站上架是第一个样板，按平台、按项拆开收费。</p>
+          <ol class="exec-steps">
+            <li><b>先选平台再报价</b> 按客户的行业和客群选要上架的专业平台，先列平台清单和每一项的价格，客户确认后才动手，不先做后谈钱。</li>
+            <li><b>客户先试一个平台</b> 不用一次全上。可以先选单个平台试水，跑出咨询和曝光，再决定扩到第二个、第三个平台。</li>
+            <li><b>跑出结果再扩</b> 每扩一个平台，就多一份开户、上架和适配的交付，按同一套清单再计一次价，客户看得见每一分钱买了什么。</li>
+            <li><b>两边客户都能加购</b> 金钥匙的现役客户、谈回来的流失客户、星辉自己的客户，都可以单独加购这个产品，不用先买全案。</li>
+            <li><b>导流来的按来源记账</b> 谁的客户、谁导流来的，在清单上标清来源，收入按来源和实际执行方分成，试点前定的原则同样适用。</li>
+          </ol>
+          <div class="card" style="overflow:hidden;margin-top:16px;box-shadow:none">
+            <table class="divtable">
+              <thead>
+                <tr><th scope="col">计价项</th><th scope="col">具体给到什么</th><th scope="col">怎么计价</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>开户入驻</td><td>在选定的专业平台完成认领或注册，资料、分类、营业信息一次填完整，页面能对外显示</td><td>按平台、按项计价</td></tr>
+                <tr><td>产品 / 服务上架</td><td>把这家店的产品或服务逐项上架，名称、说明、价格带和照片齐全，能被客人下单或咨询</td><td>按平台、按项计价</td></tr>
+                <tr><td>英文内容适配</td><td>介绍和服务说明按老外客人的阅读习惯重写一版英文，不是机器直译，这是文化破圈落到平台上的一步</td><td>按平台、按项计价</td></tr>
+                <tr><td>后续维护</td><td>内容更新、评价回复、信息变更跟进，保持平台页不过期、不空置</td><td>按周或按月单列，不混进上架费</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="exec-meta">
+            <div><b>收费结构</b>新品类独立计价，不含在老合同和全案总包里</div>
+            <div><b>结算节奏</b>上架类按项交付时结算，维护按周或按月结算</div>
+            <div><b>价格栏</b>按标准化清单单项标价、谈时确认</div>
+          </div>
+        </div>
+
+        <div class="card exec-block">
+          <h3><span class="line-tag">质量线</span>提升每个客户的质量 每家多一个服务对象</h3>
+          <p>不只追客户数量。金钥匙手里的现役客户，大多只买了一件单品，一家店只被服务了一个对象。质量线的做法是，每家现役客户再多加一个服务对象、多接上一项标准化服务，客单和续约质量一起往上走。</p>
+          <ol class="exec-steps">
+            <li><b>先盘存量缺口</b> 把现役客户逐家过一遍，每家现在买了什么、缺什么，列成一张缺口表，先从缺口最明显、店还在认真经营的开始谈。</li>
+            <li><b>每家加一个服务对象</b> 原来只买网站的，服务对象从官网扩到 Google 商户页，把商户页完善和评价经营接上；原来只买 SEO 的，服务对象扩到老外平台，把平台上架和内容运营接上。一家先加一个，不贪多。</li>
+            <li><b>加购按现役客户规则收费</b> 新增的那一项按收费线一走，进这家店的周交付清单分别计价，客户是在原来的账上多买一项，不用重新签一份大合同。</li>
+            <li><b>每家建一张质量清单</b> 每个客户固定看四项，排名、评价、内容完整度、复购动作，每项写清现在到哪、目标到哪，挂在共同服务群里持续更新。</li>
+            <li><b>阶段验收时一起看质量</b> 每次阶段验收不只看排名，把四项一起过，质量没跟上的，先补质量再冲下一阶段。质量上去了，续约就不用靠催。</li>
+          </ol>
+          <div class="card" style="overflow:hidden;margin-top:16px;box-shadow:none">
+            <table class="divtable">
+              <thead>
+                <tr><th scope="col">质量项</th><th scope="col">看什么</th><th scope="col">验收时怎么看</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>排名</td><td>核心词和地段词现在排第几，离区域前 3 还差多少</td><td>和上一阶段对比，写进阶段报告</td></tr>
+                <tr><td>评价</td><td>评价数量、评分、回复率，差评有没有按流程处理</td><td>数量和评分逐项对数，不达标先补评价动作</td></tr>
+                <tr><td>内容完整度</td><td>商户页、官网、平台页的资料、照片、菜单或服务项有没有空项</td><td>逐页点开核对，空项列入下一周清单</td></tr>
+                <tr><td>复购动作</td><td>会员、礼品卡、组合、老客活动有没有真的在跑</td><td>看实际动作和记录，不看口头计划</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="exec-meta">
+            <div><b>做法</b>每家现役客户多一个服务对象、多一项标准化服务</div>
+            <div><b>效果</b>客单变厚，服务变深，客户换人的成本变高</div>
+            <div><b>价格栏</b>新增项按标准化清单单项标价、谈时确认</div>
+          </div>
+        </div>
+
+        <div class="fit-note">四条线合起来的账很好算：现役客户从<b>单品变总包</b>，流失客户从<b>零收入变试点收入</b>，新品类给两边客户多一个<b>可加购的产品</b>，每个客户的质量再往上提一档。金钥匙不用多招人，手里的客户池就能多出一截收入。</div>
       </section>
 
       <!-- ================= 交付方式 ================= -->
@@ -545,7 +666,7 @@
       <section id="script">
         <div class="script-card">
           <h2>去谈时可以直接说的一段话</h2>
-          <p class="script" id="scriptText">你们技术和客户基础都强，缺的是有人帮客户把方向定清楚、把阶段目标盯到底。我这边正好做全案规划，我不跟你们抢网站和 SEO 的活，我帮你们把客户先做成区域前 3，再冲全市前 3 到 5，做的也不是商户页和网站两件单品，是战略、老外平台、网站结构和内容一起上的综合打法，客户看到结果就不会不续约。交付上我按周推进、按清单一项一项来，一周交多少算多少，做完一项验一项，越做越快，客户全程看得见进度。两边的客户还能互相导流，你们的客户要拍摄、开业就导给我，我的客户要网站、排名就进共同服务。已经流失的名单给我，我用免费诊断加试点的方式帮你们一个个谈回来。先跑 3 家试点，成了再谈长期合作。</p>
+          <p class="script" id="scriptText">你们技术和客户基础都强，缺的是有人帮客户把方向定清楚、把阶段目标盯到底。我这边正好做全案规划，我不跟你们抢网站和 SEO 的活，我帮你们把客户先做成区域前 3，再冲全市前 3 到 5，做的也不是商户页和网站两件单品，是战略、老外平台、网站结构和内容一起上的综合打法，客户看到结果就不会不续约。交付上我按周推进、按清单一项一项来，一周交多少算多少，做完一项验一项，越做越快，客户全程看得见进度。收费上也讲清，现役客户走全案总包、按项分别计价再合并报价，流失客户先免费诊断、再签 90 天试点，新品类像老外专业网站上架单独按平台、按项收费，价格都按标准化清单谈时确认；每个现役客户再多加一个服务对象，把客单和质量一起提上来。两边的客户还能互相导流，你们的客户要拍摄、开业就导给我，我的客户要网站、排名就进共同服务。已经流失的名单给我，我用免费诊断加试点的方式帮你们一个个谈回来。先跑 3 家试点，成了再谈长期合作。</p>
           <div class="copy-row">
             <button class="copy-btn" id="copyBtn" type="button">复制这段话</button>
             <span class="copy-tip" id="copyTip">点一下复制，去谈之前看一遍就能说</span>
