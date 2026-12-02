@@ -3,50 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>金钥匙合作提案</title>
+    <title>帮客户达成区域Top和全市Top目标</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
       :root{
-        color-scheme: light dark;
-        --bg:#f6f1e6;
-        --surface:#fffdf7;
-        --surface2:#efe7d3;
+        color-scheme: light only;
+        --bg:#ffffff;
+        --surface:#ffffff;
+        --surface2:#f8f5ec;
         --ink:#1c2438;
         --ink-soft:#3d465e;
         --muted:#6b7280;
-        --navy:#141c33;
-        --navy2:#1d2947;
-        --gold:#b98d3e;
-        --gold-bright:#cda86a;
-        --gold-pale:#e9d6a8;
-        --line:#ddd2b8;
-        --accent-soft:#f3ead2;
+        --navy:#ffffff;
+        --navy2:#f8f5ec;
+        --gold:#9a742a;
+        --gold-bright:#b98d3e;
+        --gold-pale:#f3ead2;
+        --line:#e3dcc6;
+        --accent-soft:#faf6ea;
         --ok:#2e7d4f;
-        --shadow:0 10px 30px rgba(20,28,51,.10);
+        --shadow:0 8px 24px rgba(28,36,56,.07);
         --radius:14px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#10151f;
-          --surface:#182032;
-          --surface2:#1f2942;
-          --ink:#f0ead9;
-          --ink-soft:#c9cfdd;
-          --muted:#9aa3b5;
-          --navy:#0b101d;
-          --navy2:#141c33;
-          --gold:#cda86a;
-          --gold-bright:#e9d6a8;
-          --gold-pale:#3a3320;
-          --line:#333d57;
-          --accent-soft:#232c44;
-          --ok:#7fc79b;
-          --shadow:0 10px 30px rgba(0,0,0,.35);
-        }
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -63,31 +44,32 @@
       h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.35;margin:0}
       .en{font-family:"Inter",sans-serif}
 
-      /* ---------- Hero ---------- */
-      .hero{background:var(--navy);color:#f4efe2;overflow:hidden}
+      /* ---------- Hero (light) ---------- */
+      .hero{background:#ffffff;color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line)}
       .hero-inner{padding:52px 0 0}
-      .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:26px}
-      .brandline{display:flex;align-items:center;gap:12px;font-size:15px}
+      .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+      .brandline{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
       .brandline .star{color:var(--gold-bright);font-size:20px;line-height:1}
-      .brandline b{font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.04em}
+      .brandline b{font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.04em;color:var(--ink)}
       .brandline span{opacity:.75}
-      .hero-tag{border:1px solid rgba(205,168,106,.55);color:var(--gold-pale);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.06em}
-      .hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:900;letter-spacing:.01em}
+      .hero-tag{border:1px solid var(--line);color:var(--gold);background:var(--accent-soft);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.06em}
+      .hero-eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 0 10px}
+      .hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:900;letter-spacing:.01em;color:var(--ink)}
       .hero h1 .gold{color:var(--gold-bright)}
-      .hero .sub{margin:18px 0 0;font-size:clamp(16px,2.4vw,19px);color:#d9d2bd;max-width:46em}
-      .hero .sub b{color:#fff}
+      .hero .sub{margin:18px 0 0;font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:46em}
+      .hero .sub b{color:var(--ink)}
       .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 34px}
-      .hero-point{border:1px solid rgba(205,168,106,.35);border-radius:var(--radius);padding:16px 18px;background:rgba(255,255,255,.03)}
+      .hero-point{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#ffffff;box-shadow:var(--shadow)}
       .hero-point .no{font-family:"Inter",sans-serif;font-weight:700;color:var(--gold-bright);font-size:13px;letter-spacing:.14em}
-      .hero-point h3{font-size:18px;margin:6px 0 4px;color:#fff}
-      .hero-point p{margin:0;font-size:14px;color:#c9c2ab;line-height:1.65}
-      .hero-img{border-radius:18px 18px 0 0;overflow:hidden;border:1px solid rgba(205,168,106,.35);border-bottom:none}
+      .hero-point h3{font-size:18px;margin:6px 0 4px;color:var(--ink)}
+      .hero-point p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.65}
+      .hero-img{border-radius:18px 18px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:none}
       .hero-img img{width:100%;height:auto;aspect-ratio:16/9;max-height:440px;object-fit:cover}
       .photo-wide{width:100%;height:auto;aspect-ratio:16/9;max-height:400px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
-      .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 2px 20px;font-size:13.5px;color:#b9b198}
-      .hero-meta a{color:var(--gold-pale)}
-      .hero-banner{border:1px solid rgba(205,168,106,.55);border-radius:var(--radius);padding:14px 20px;margin:-16px 0 30px;background:rgba(205,168,106,.10);font-size:15.5px;color:#e9e2cb}
-      .hero-banner b{color:var(--gold-bright)}
+      .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 2px 20px;font-size:13.5px;color:var(--muted)}
+      .hero-meta a{color:var(--gold)}
+      .hero-banner{border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;margin:-16px 0 30px;background:var(--accent-soft);font-size:15.5px;color:var(--ink-soft)}
+      .hero-banner b{color:var(--gold)}
 
       /* ---------- Sections ---------- */
       section{padding:56px 0 8px}
@@ -106,8 +88,8 @@
       .fit ul{margin:14px 0 0;padding-left:1.15em}
       .fit li{margin:7px 0;color:var(--ink-soft)}
       .fit li b{color:var(--ink)}
-      .fit-note{margin-top:16px;background:var(--navy);color:#efe9d6;border-radius:var(--radius);padding:22px 26px;font-size:16.5px}
-      .fit-note b{color:var(--gold-bright)}
+      .fit-note{margin-top:16px;background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;font-size:16.5px}
+      .fit-note b{color:var(--gold)}
       .src-note{font-size:13px;color:var(--muted);margin-top:12px}
 
       /* division table -> responsive */
@@ -120,14 +102,9 @@
       .tag-jy{background:#e7ecf7;color:#2b4470}
       .tag-xh{background:#f3e6c8;color:#7a5a17}
       .tag-both{background:#e2efe4;color:#2e6b45}
-      @media (prefers-color-scheme: dark){
-        .tag-jy{background:#26355c;color:#b9cdf5}
-        .tag-xh{background:#4a3d18;color:#ecd9a0}
-        .tag-both{background:#1f4030;color:#a5dcbb}
-      }
       .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
       .step{padding:22px 24px}
-      .step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold-pale);font-family:"Inter",sans-serif;font-weight:700;font-size:15px;margin-bottom:10px}
+      .step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gold-bright);color:#ffffff;font-family:"Inter",sans-serif;font-weight:700;font-size:15px;margin-bottom:10px}
       .step h3{font-size:18px;margin-bottom:6px}
       .step p{margin:0;color:var(--ink-soft);font-size:15px}
       .split-img{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
@@ -139,10 +116,10 @@
       .goal .rank{font-family:"Inter",sans-serif;font-weight:700;font-size:clamp(34px,5vw,46px);line-height:1;color:var(--gold)}
       .goal h3{font-size:21px;margin:8px 0 8px}
       .goal p{margin:0;color:var(--ink-soft);font-size:15px}
-      .goal.hot{background:var(--navy);color:#f2ecd9;border-color:var(--navy)}
-      .goal.hot p{color:#cfc8ae}
-      .goal.hot h3{color:#fff}
-      .goal .cond{margin-top:12px;font-size:13.5px;border-top:1px dashed rgba(205,168,106,.5);padding-top:10px}
+      .goal.hot{background:var(--accent-soft);color:var(--ink);border-color:var(--gold-bright)}
+      .goal.hot p{color:var(--ink-soft)}
+      .goal.hot h3{color:var(--ink)}
+      .goal .cond{margin-top:12px;font-size:13.5px;border-top:1px dashed rgba(185,141,62,.45);padding-top:10px}
 
       /* stages */
       .stage-nav{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
@@ -151,8 +128,8 @@
         border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;
       }
       .stage-btn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
-      .stage-btn[aria-selected="true"]{background:var(--navy);color:#f4efe2;border-color:var(--navy)}
-      .stage-btn[aria-selected="true"] small{color:var(--gold-pale)}
+      .stage-btn[aria-selected="true"]{background:var(--gold-bright);color:#ffffff;border-color:var(--gold-bright)}
+      .stage-btn[aria-selected="true"] small{color:#fff7e0}
       .stage-panel{padding:26px 28px}
       .stage-panel h3{font-size:21px}
       .stage-panel .aim{margin:8px 0 0;color:var(--gold);font-weight:700}
@@ -193,17 +170,17 @@
       .deal p b,.deal li b{color:var(--ink)}
 
       /* script */
-      .script-card{background:var(--navy);color:#efe9d6;border-radius:var(--radius);padding:28px 30px;box-shadow:var(--shadow)}
-      .script-card h2{color:#fff;font-size:clamp(22px,3.4vw,28px)}
-      .script-card .script{margin:16px 0 0;font-size:16.5px;line-height:1.9;color:#e6dfc9;white-space:pre-line}
+      .script-card{background:#ffffff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;box-shadow:var(--shadow)}
+      .script-card h2{color:var(--ink);font-size:clamp(22px,3.4vw,28px)}
+      .script-card .script{margin:16px 0 0;font-size:16.5px;line-height:1.9;color:var(--ink-soft);white-space:pre-line}
       .copy-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
       .copy-btn{
         appearance:none;border:none;cursor:pointer;border-radius:10px;min-height:48px;padding:12px 26px;
-        background:var(--gold-bright);color:#221a08;font:inherit;font-weight:700;font-size:16px;
+        background:var(--gold-bright);color:#ffffff;font:inherit;font-weight:700;font-size:16px;
       }
       .copy-btn:active{transform:translateY(1px)}
-      .copy-tip{font-size:13.5px;color:#b9b198}
-      .copy-done{font-size:14px;color:#9fd8ae;font-weight:700}
+      .copy-tip{font-size:13.5px;color:var(--muted)}
+      .copy-done{font-size:14px;color:var(--ok);font-weight:700}
 
       /* next steps checklist */
       .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -219,12 +196,12 @@
       .link-card p{margin:4px 0 0;font-size:14px;color:var(--muted)}
       .link-card .url{font-family:"Inter",sans-serif;font-size:13px;color:var(--gold);word-break:break-all}
 
-      footer{margin-top:64px;background:var(--navy);color:#cfc8ae}
+      footer{margin-top:64px;background:#ffffff;color:var(--muted);border-top:1px solid var(--line)}
       footer .wrap{padding:34px 20px 40px}
-      footer .sign{font-family:"Noto Serif SC",serif;font-size:19px;color:#fff}
-      footer .sign .en{font-size:14px;color:var(--gold-pale);margin-left:8px}
-      footer p{margin:8px 0 0;font-size:14px}
-      footer a{color:var(--gold-pale)}
+      footer .sign{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink)}
+      footer .sign .en{font-size:14px;color:var(--gold);margin-left:8px}
+      footer p{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
+      footer a{color:var(--gold)}
 
       @media (max-width:760px){
         .hero-points{grid-template-columns:1fr}
@@ -254,8 +231,9 @@
           </div>
           <div class="hero-tag">合作提案 · 供双方当面沟通</div>
         </div>
-        <h1>一起服务客户<br />把一家店做成<span class="gold">区域头部</span></h1>
-        <p class="sub">金钥匙负责把店<b>做上线、做排名、做投放</b>，星辉负责<b>做全案规划、定方向、盯阶段目标</b>。客户买的不再是一个网站或几个关键词，而是一个冲榜单的结果——目标就是<b>冲榜单</b>，先做<b>区域前 3</b> 这个小目标，再做<b>全市前 3 到 5</b> 这个小目标，一步一步往上冲。</p>
+        <p class="hero-eyebrow">金钥匙合作提案</p>
+        <h1>帮客户达成<br /><span class="gold">区域Top</span>和<span class="gold">全市Top</span>目标</h1>
+        <p class="sub">先做<b>区域前 3</b>，再做<b>全市前 3 到 5</b>，一步一步帮客户达成目标。金钥匙负责把店<b>做上线、做排名、做投放</b>，星辉负责<b>做全案规划、定方向、盯阶段目标</b>。客户买的不再是一个网站或几个关键词，而是一个冲榜单的结果。</p>
         <div class="hero-points">
           <div class="hero-point">
             <div class="no">01</div>
