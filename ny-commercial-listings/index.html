@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>纽约商业房源精选 · 皇后区 + 曼哈顿主推</title>
+<style>
+:root{--bg:#f4f6f3;--surface:#fff;--surface2:#eef2ec;--ink:#1c2420;--ink2:#4a554e;--line:#d8ded6;--accent:#9c2b1e;--accent-ink:#fff;--green:#1e6b4f;--green-bg:#e3efe8;--gold:#8a5a00;--gold-bg:#fdf0d3;--warn-bg:#fff3bf;--warn-ink:#664d03;--warn-line:#e6c94d;--chip:#e7ece5;--shadow:0 2px 10px rgba(20,30,25,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--surface:#1e2421;--surface2:#262d29;--ink:#eef2ee;--ink2:#b9c4bc;--line:#39423c;--accent:#e0685a;--green:#7fc9a8;--green-bg:#22392f;--gold:#eec27a;--gold-bg:#3a2f14;--warn-bg:#4a3d10;--warn-ink:#ffe58a;--warn-line:#8a7320;--chip:#2b332e;--shadow:0 2px 10px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+a{color:var(--accent)}
+.top{padding:28px 0 8px}.top h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800}
+.top .sub{font-size:16px;color:var(--ink2);margin:0 0 14px}
+.notice{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:10px}
+.notice b{font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px}
+.stat b{font-size:19px;color:var(--accent)}
+.tools{background:var(--bg);padding:12px 0 10px}
+.tools-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipbtn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;min-height:44px}
+.chipbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.vbtn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;min-height:44px}
+.vbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.viewlab{font-size:15px;font-weight:700;color:var(--ink2)}
+.catnav{display:flex;gap:10px;overflow-x:auto;flex-wrap:nowrap;padding:16px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.catnav::-webkit-scrollbar{display:none}
+.catbtn{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer;min-height:48px;white-space:nowrap}
+.catbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+#nokey-top,#owner-top{scroll-margin-top:10px}
+.searchbox{flex:1 1 180px;display:flex}.searchbox input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;background:var(--surface);color:var(--ink);min-height:44px}
+.sortsel{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;background:var(--surface);color:var(--ink);min-height:44px}
+.count{font-size:15px;color:var(--ink2);margin-top:8px}
+section{margin-top:34px}
+.sec-head{border-bottom:3px solid var(--accent);padding-bottom:8px;margin-bottom:6px}
+.sec-head h2{font-size:23px;margin:0;font-weight:800}
+.sec-head p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card.hidden{display:none}
+.art{position:relative;height:150px;overflow:hidden;background:var(--surface2)}
+.art svg{display:block;width:100%;height:100%}
+.art .tag{position:absolute;left:10px;bottom:10px;background:rgba(15,20,17,.78);color:#fff;font-size:15px;padding:3px 10px;border-radius:999px}
+.art .area{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:#223;font-size:15px;font-weight:700;padding:3px 10px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.deal{display:inline-block;align-self:flex-start;background:var(--accent);color:#fff;font-size:17px;font-weight:800;padding:4px 14px;border-radius:8px;letter-spacing:1px}
+.price{font-size:28px;font-weight:800;color:var(--accent);line-height:1.2}
+.price small{font-size:15px;font-weight:600;color:var(--ink2)}
+.alab{display:inline-block;background:var(--accent);color:#fff;font-size:15px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:2px}
+.addr{font-size:18px;font-weight:700;line-height:1.4}
+.spec{font-size:15px;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:15px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
+.t.backup{background:var(--gold-bg);color:var(--gold);border-color:var(--gold);font-weight:700}
+.why{font-size:15.5px;background:var(--surface2);border-radius:8px;padding:9px 12px}
+.why b{color:var(--green)}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:8px;padding:9px 12px;font-size:15px}
+.note{font-size:15px;color:var(--ink2)}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:12px;min-height:48px}
+.foot{margin-top:44px;font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:14px}
+.empty{display:none;text-align:center;color:var(--ink2);padding:28px 0;font-size:16px}
+section.hidden{display:none}
+.owner-sec{margin-top:22px;border:2px solid var(--green);border-radius:16px;padding:18px 16px 20px;background:var(--surface)}
+.owner-sec h2{font-size:24px;margin:0 0 8px;line-height:1.3}
+.owner-desc{font-size:15.5px;background:var(--green-bg);border-radius:10px;padding:12px 14px;line-height:1.7}
+.ogrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:760px){.ogrid{grid-template-columns:1fr 1fr}}
+.ocard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.otag{display:inline-block;align-self:flex-start;font-size:15px;font-weight:800;padding:3px 10px;border-radius:999px}
+.otag.g{background:#1e6b4f;color:#fff}
+.otag.y{background:#e6c94d;color:#3d3200;border:1px solid #c9a900}
+.oprice{font-size:21px;font-weight:800;color:var(--accent);line-height:1.3}
+.oaddr{font-size:17px;font-weight:700;line-height:1.4}
+.ospec,.ofield{font-size:15px;color:var(--ink2);line-height:1.6}
+.ofield b{color:var(--ink)}
+.owhy{font-size:15.5px;background:var(--surface);border-radius:8px;padding:9px 12px;line-height:1.6}
+.owhy b{color:var(--green)}
+.obtn{margin-top:auto;display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:12px;min-height:48px}
+.cluster-note{grid-column:1/-1;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink2);line-height:1.65}
+.owner-sub{margin-top:26px;border-top:2px dashed var(--warn-line);padding-top:16px}
+.owner-sub h3{font-size:20px;margin:0 0 6px}
+.owner-sub p{font-size:15px;color:var(--ink2);margin:0}
+.nokey-sec{margin-top:22px;border:2px solid var(--green);border-top:8px solid var(--green);border-radius:16px;padding:18px 16px 20px;background:var(--surface)}
+.nokey-sec h2{font-size:24px;margin:0 0 8px;line-height:1.3}
+.nokey-desc{font-size:15.5px;background:var(--green-bg);border-radius:10px;padding:12px 14px;line-height:1.7}
+.ngrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:760px){.ngrid{grid-template-columns:1fr 1fr}}
+.ncard{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.ncard.low{border-left-color:#c9a900}
+.ntags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ntag{display:inline-block;font-size:15px;font-weight:800;padding:3px 10px;border-radius:999px}
+.ntag.g{background:#1e6b4f;color:#fff}
+.ntag.y{background:#e6c94d;color:#3d3200;border:1px solid #c9a900}
+.ndup{display:inline-block;font-size:15px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--green);color:var(--green);background:var(--green-bg)}
+.nprice{font-size:21px;font-weight:800;color:var(--accent);line-height:1.35}
+.naddr{font-size:17px;font-weight:700;line-height:1.45}
+.nspec,.nfield{font-size:15px;color:var(--ink2);line-height:1.6}
+.nfield b{color:var(--ink)}
+.nwhy{font-size:15.5px;background:var(--surface);border-radius:8px;padding:9px 12px;line-height:1.6}
+.nwhy b{color:var(--green)}
+.nbtn{margin-top:auto;display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:12px;min-height:48px}
+.nokey-sub{margin-top:26px;border-top:2px dashed #c9a900;padding-top:16px}
+.nokey-sub h3{font-size:20px;margin:0 0 6px}
+.nokey-sub p{font-size:15px;color:var(--ink2);margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>纽约商业房源精选</h1>
+<p class="sub">只做商业，不做住宅。主推皇后区 + 曼哈顿：加油站、洗衣房、洗车汽修、便利店、餐馆、临街店面、小生意转让、商住混合整栋，挑华人最爱接手的几类，拿去找华人客户接盘。</p>
+<div class="notice"><b>核查日期：2026-12-01。</b>房源变化快，<b>转介客户前，先点每张卡片下面的原平台链接，复核还在不在、价格有没有变</b>，再发给客户。</div>
+<div class="notice"><b>数字口径提醒：</b>卡片里的现金流、营业额、净利、月销量<b>全是卖方口径，没有核过账</b>，只能当参考。客户真有意向，先要近两年报税和流水核账，再定价格，别拿卖方数字直接谈死。</div>
+<div class="notice"><b>来源如实说明：</b>这一批<b>基本全是经纪挂牌，没有房东直租</b>，卡片上都如实写了经纪。转让盘地址保密的，写到社区为止，签保密协议后经纪才给门牌。</div>
+<div class="notice"><b>房东直挂专区共16套置顶（确认15、疑似1），原51套经纪精选在下面。</b></div>
+<div class="notice"><b>无转让费专区64套已置顶（无转让费50、低转让费14），全站去重共120套。</b></div>
+<div class="notice"><b>按区域划分：</b>全站只留皇后区和曼哈顿，已按区域划分（法拉盛、皇后区其他、曼哈顿），每张卡都带地址，地址保密的已标注。</div>
+<div class="stats"><span class="stat"><b>120</b> 套全站去重</span><span class="stat"><b>8</b> 类生意</span><span class="stat"><b>皇后区+曼哈顿</b> 主推</span></div>
+</header>
+
+<nav class="catnav" aria-label="按分类快速看">
+<button class="catbtn on" data-cat="all" type="button">全部</button>
+<button class="catbtn" data-cat="nokey" type="button">无转让费专区</button>
+<button class="catbtn" data-cat="owner" type="button">房东直挂</button>
+<button class="catbtn" data-cat="gas" type="button">加油站</button>
+<button class="catbtn" data-cat="laundry" type="button">洗衣房和干洗</button>
+<button class="catbtn" data-cat="car" type="button">洗车和汽修</button>
+<button class="catbtn" data-cat="store" type="button">便利店和小超市</button>
+<button class="catbtn" data-cat="food" type="button">餐馆</button>
+<button class="catbtn" data-cat="retail" type="button">临街店面</button>
+<button class="catbtn" data-cat="small" type="button">小生意转让</button>
+</nav>
+
+<!-- 无转让费专区 -->
+<div class="nokey-sec" id="nokey-top">
+<h2>无转让费专区（信息差精选）</h2>
+<div class="nokey-desc">老外房东和经纪的盘一般不收转让费、交租就能进，这一节先是纯出租无转让费的，最后一组是转让费 $75,000 以内的低转让费盘。纯出租按月租从低到高排，月租未公开的排在有价的后面；低转让费组按转让费从低到高排。本节是精选汇总，其中11套和站内其他节的卡片是同一房源，卡片上标注「站内已收录」；其余是新挖的。全站去重后共120套。</div>
+<div class="ngrid">
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ntag g">房东直挂</span><span class="ndup">站内已收录</span></div><div class="nprice">$2,600/月 <span style="font-size:15px;color:var(--ink2)">另加一半地税</span></div><div class="naddr"><span class="alab">地址</span>College Point Blvd 近 20th Ave, College Point, Queens｜店面加工作间</div><div class="nspec">带私人车位、后院，页面明写 NO FEE</div><div class="nfield"><b>挂牌方：</b>房东 Mary 直发，电话 <a href="tel:+16463869110">646-386-9110</a>；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>房东直发无费用，带车位后院，店面工作间两用</div><a class="nbtn" href="https://www.shoppok.com/newyork/a,24,186524,STORE-WORKSPACE-on-COLLEGE-PT-BLVD-w--PRIVATE-PARKING---PATIO---NO-FEE--2-600.htm" target="_blank" rel="noopener">打开 Shoppok 原帖</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$3,500/月</div><div class="naddr"><span class="alab">地址</span>1995 Amsterdam Ave, New York, NY 10032｜临街店面</div><div class="nspec">400 SF，前身熟食 deli 格局现成，可餐饮可零售</div><div class="nfield"><b>挂牌方：</b>页面未具名</div><div class="nwhy"><b>卖点：</b>这批月租最低的有地址的一套</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/new-york/1995-amsterdam-ave/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ntag g">房东直挂</span><span class="ndup">站内已收录</span></div><div class="nprice">$3,500/月</div><div class="naddr"><span class="alab">地址</span>66-78 Metropolitan Ave, Middle Village, Queens｜临街店面</div><div class="nspec">1,300 SF，页面明写 NO BROKER FEE；地址另有 69th St 写法，是同一栋楼</div><div class="nfield"><b>挂牌方：</b>房东 ELEN 直发，电话 <a href="tel:+15162411660">516-241-1660</a>；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>房东直发无经纪费，月租三千五</div><a class="nbtn" href="https://www.shoppok.com/newyork/a,24,186385,MIDDLE-VILLAGE--STORE-FOR-RENT--1300SQF-TRAIN-SCHOOL-TRAFFIC-CLOSE2AL--3-500.htm" target="_blank" rel="noopener">打开 Shoppok 原帖</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $3,936/月 <span style="font-size:15px;color:var(--ink2)">按 $64/SF/年折算，另加 $200 包热和税</span></div><div class="naddr"><span class="alab">地址</span>3107 37th St, Astoria, NY 11103｜临街店面</div><div class="nspec">738 SF 新装修大橱窗，近 Steinway St</div><div class="nfield"><b>挂牌方：</b>经纪 Constantine Fourtounis 等</div><div class="nwhy"><b>卖点：</b>新装修小店面，适合美甲零售服务</div><a class="nbtn" href="https://www.loopnet.com/Listing/3107-37th-St-Astoria-NY/41721405/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$4,000/月</div><div class="naddr"><span class="alab">地址</span>70 E 1st St, New York, NY｜干洗收衣点</div><div class="nspec">约 200 SF，只适合干洗收衣点</div><div class="nfield"><b>挂牌方：</b>平台 Crexi</div><div class="nwhy"><b>卖点：</b>面积小租金低，专做收衣点试水成本最低</div><a class="nbtn" href="https://www.crexi.com/lease/properties/638653/new-york-prime-brand-new-prime-east-village-retail-space" target="_blank" rel="noopener">打开 Crexi 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$4,200/月</div><div class="naddr"><span class="alab">地址</span>599 W 187th St, New York, NY 10040｜转角零售店面</div><div class="nspec">478 SF 大玻璃橱窗临 Saint Nicholas Ave，租期36个月，页面注明 No Fee</div><div class="nfield"><b>挂牌方：</b>经纪 Corcoran Group</div><div class="nwhy"><b>卖点：</b>转角高曝光，曼哈顿小店面价格友好</div><a class="nbtn" href="https://mobile-api.compass.com/homedetails/599-W-187th-St-Unit-RETAIL-Manhattan-NY-10040/20J54W_pid/" target="_blank" rel="noopener">打开 Compass 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$5,000/月</div><div class="naddr"><span class="alab">地址</span>1966 Third Ave, New York, NY 10029（East Harlem）｜一楼店面</div><div class="nspec">500 SF 加地下室，高天花板，适合零售咖啡快餐</div><div class="nfield"><b>挂牌方：</b>经纪 MySpace NYC</div><div class="nwhy"><b>卖点：</b>108街转角近6号线，曼哈顿一楼这个价算低门槛</div><a class="nbtn" href="https://www.loopnet.com/Listing/1966-Third-Ave-New-York-NY/43029316/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$5,000/月 <span style="font-size:15px;color:var(--ink2)">明价</span></div><div class="naddr"><span class="alab">地址</span>33-41 Francis Lewis Blvd, Flushing, NY｜餐馆</div><div class="nspec">1,240 SF + 地下室 + 后院，前寿司店</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="warn">⚠️ 月租口径不一：LoopNet 明价 $5,000/月，经纪 FB 传单另写 $6,200，接洽时核现价。</div><div class="nwhy"><b>卖点：</b>前寿司店格局带后院，明价五千在法拉盛算低</div><a class="nbtn" href="https://www.loopnet.com/Listing/3341-Francis-Lewis-Blvd-Flushing-NY/42726918/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $5,032/月 <span style="font-size:15px;color:var(--ink2)">折算</span></div><div class="naddr"><span class="alab">地址</span>2352 31st St, Astoria, Queens｜适合洗衣干洗</div><div class="nspec">1,342 SF + 地下室，页面标注适合洗衣干洗</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>页面点名适合洗衣干洗，带地下室放设备耗材</div><a class="nbtn" href="https://www.loopnet.com/Listing/2352-31st-St-Astoria-NY/40320983/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$5,250/月 <span style="font-size:15px;color:var(--ink2)">由 $5,500 降价</span></div><div class="naddr"><span class="alab">地址</span>252 West 108th St, New York, NY｜一楼店面</div><div class="nspec">约500 SF，前身冰淇淋店，适合咖啡小餐馆理发美甲</div><div class="nfield"><b>挂牌方：</b>发帖人 Jon Sharr 个人直发，房东身份对接时再确认</div><div class="nwhy"><b>卖点：</b>哥大旁旺街，刚降价说明急租</div><a class="nbtn" href="https://www.facebook.com/henrey.tilopia/posts/pfbid02GsRRXrkGceNbLFhHQRfQudV3MuZNViMxYtonpecBeYq3BHP4hRjU3XPQHrEatACgl" target="_blank" rel="noopener">打开 Facebook 原帖</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">$5,511/月</div><div class="naddr"><span class="alab">地址</span>89-97 Avenue C, New York, NY 10009｜店面</div><div class="nspec">1,181 SF，NYCHA 政府房东直租，不能做熟食杂货和餐馆</div><div class="nfield"><b>挂牌方：</b>NYCHA（政府房东直租）；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>曼哈顿地板价，政府房东租约稳定</div><a class="nbtn" href="https://www.nyc.gov/site/nycha/business/store-leasing-available-properties.page" target="_blank" rel="noopener">打开 NYCHA 直租列表</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$6,282.50/月 <span style="font-size:15px;color:var(--ink2)">降价中</span></div><div class="naddr"><span class="alab">地址</span>25A St. James Place, New York, NY 10038｜店面</div><div class="nspec">1,795 SF 无地下室，NYCHA 直租，一般5年约、年涨3%</div><div class="nfield"><b>挂牌方：</b>房东 NYCHA</div><div class="warn">⚠️ <b>已从NYCHA现行名单消失，可能已租出，接洽前先确认。</b></div><div class="nwhy"><b>卖点：</b>面积大月租低，但页面标注已有一份申请在处理中，要抢先确认</div><a class="nbtn" href="https://www.nyc.gov/site/nycha/business/store-leasing-available-properties.page" target="_blank" rel="noopener">打开 NYCHA 直租列表</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $6,300/月 <span style="font-size:15px;color:var(--ink2)">按 $24/SF/年折算</span></div><div class="naddr"><span class="alab">地址</span>16837 Liberty Ave, Jamaica, NY 11433｜汽修场地</div><div class="nspec">3,150 SF，土地用途登记就是汽修，M1-1 分区</div><div class="nfield"><b>挂牌方：</b>页面未显示，联系前再核</div><div class="nwhy"><b>卖点：</b>这批汽修场地里月租最低，Liberty Ave 汽修带</div><a class="nbtn" href="https://www.loopnet.com/property/16837-liberty-ave-jamaica-ny-11433/36081-102180048/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$7,000/月</div><div class="naddr"><span class="alab">地址</span>400 E 74th St, New York, NY｜店面</div><div class="nspec">600 SF + 地下室，宣传册明写适合洗衣干洗美甲</div><div class="nfield"><b>挂牌方：</b>经纪 Jerman Commercial（宣传册）</div><div class="nwhy"><b>卖点：</b>上东小店面，洗衣干洗美甲都能做，门槛低</div><a class="nbtn" href="https://jermancommercial.com/Files/DocMgt/Prpt_8438/400%20E%2074th%20St%20Brochure.pdf" target="_blank" rel="noopener">打开原房源（宣传册）</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$7,083/月 <span style="font-size:15px;color:var(--ink2)">含税</span></div><div class="naddr"><span class="alab">地址</span>5902-5918 Kissena Blvd, Flushing, NY 11355｜店面</div><div class="nspec">一楼800 SF 加地下室800 SF，前身酒吧</div><div class="nfield"><b>挂牌方：</b>经纪 Sheery Porges</div><div class="nwhy"><b>卖点：</b>小餐饮或零售试水成本低</div><a class="nbtn" href="https://www.loopnet.com/Listing/5902-5918-Kissena-Blvd-Flushing-NY/41887891/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $7,770/月 <span style="font-size:15px;color:var(--ink2)">折算</span></div><div class="naddr"><span class="alab">地址</span>495 Amsterdam Ave, New York, NY｜咖啡餐馆</div><div class="nspec">1,100 SF，现咖啡餐馆装修，页面明写 No key money required</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>页面明写不要转让费，现成咖啡餐馆装修省一笔</div><a class="nbtn" href="https://www.loopnet.com/Listing/495-Amsterdam-Ave-New-York-NY/10024/43096377/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $8,500-$9,000/月 <span style="font-size:15px;color:var(--ink2)">按 $60/SF/年折算</span></div><div class="naddr"><span class="alab">地址</span>2915 Ditmars Blvd, Astoria, NY 11105｜烘焙餐饮铺面</div><div class="nspec">1,700 SF 加地下室750 SF，90年老字号面包房原址，带排风罩、3个步入式冷藏、冷库、旋转烤炉和备餐区，设备是否随租要问经纪</div><div class="nfield"><b>挂牌方：</b>经纪 The Corcoran Group</div><div class="nwhy"><b>卖点：</b>设备格局现成，做烘焙餐饮拎包进场</div><a class="nbtn" href="https://www.loopnet.com/Listing/2915-Ditmars-Blvd-Astoria-NY/41635991/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ntag g">房东直挂</span><span class="ndup">站内已收录</span></div><div class="nprice">$8,700/月 <span style="font-size:15px;color:var(--ink2)">另加 20% 地税</span></div><div class="naddr"><span class="alab">地址</span>70-70 Kissena Blvd, Flushing, NY｜餐馆</div><div class="nspec">2,500 SF，现餐饮格局</div><div class="nfield"><b>挂牌方：</b>页面明写 By Owner，Don，电话 <a href="tel:+19173599776">917-359-9776</a>；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>法拉盛现成餐饮格局，房东本人直挂免经纪环节</div><a class="nbtn" href="https://www.commercialcafe.com/commercial-property/us/ny/flushing/70-70-kissena-blvd/" target="_blank" rel="noopener">打开 CommercialCafe 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$12,000/月</div><div class="naddr"><span class="alab">地址</span>59-19 37th Ave, Woodside, NY 11377｜洗衣房场地</div><div class="nspec">4,500 SF 单层空场，公共上下水，页面明写可以用作洗衣房，租客自己进设备</div><div class="nfield"><b>挂牌方：</b>经纪 Winzone Realty</div><div class="nwhy"><b>卖点：</b>专门按洗衣房用途招租的空场，开洗衣不用交几十万转让费</div><a class="nbtn" href="https://www.laffey.com/p/59-19-37th-Avenue-Woodside-NY-11377/dmgid_188191049" target="_blank" rel="noopener">打开 Laffey 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$12,000/月</div><div class="naddr"><span class="alab">地址</span>58-14 Roosevelt Ave, Woodside, Queens｜餐馆</div><div class="nspec">餐馆位，带 2 间冷藏室</div><div class="nfield"><b>挂牌方：</b>平台 NestApple</div><div class="nwhy"><b>卖点：</b>双冷藏室现成，食材仓储不用另装</div><a class="nbtn" href="https://www.nestapple.com/listing/58-14-roosevelt-avenue-unit-1st-fl-onekey-1128994/" target="_blank" rel="noopener">打开 NestApple 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">约 $12,500/月 <span style="font-size:15px;color:var(--ink2)">按 $75/SF/年折算</span></div><div class="naddr"><span class="alab">地址</span>516 W 181st St, New York, NY 10033｜临街零售餐饮</div><div class="nspec">一楼2,000 SF 已全装修，租期5到10年</div><div class="nfield"><b>挂牌方：</b>房东 Salvatore DiCarlo 本人挂牌</div><div class="nwhy"><b>卖点：</b>房东本人招租，2000平尺大临街面整店入驻</div><a class="nbtn" href="https://www.loopnet.com/Listing/516-W-181st-St-New-York-NY/38139698/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$13,958/月</div><div class="naddr"><span class="alab">地址</span>Astoria, Queens · 地址未公开（电话问）｜修车钣金场地</div><div class="nspec">5,000 SF 层高14英尺，大卷帘门，1,000 SF 现成办公室，使用证现成可直接进场</div><div class="nfield"><b>挂牌方：</b>经纪 Coldwell Banker Daniel Steven 招租传单</div><div class="nwhy"><b>卖点：</b>传单大字明写 NO KEY MONEY，正对客户的点</div><a class="nbtn" href="https://www.instagram.com/p/DclmKoegTXx/" target="_blank" rel="noopener">打开 Instagram 招租传单</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$15,600/月</div><div class="naddr"><span class="alab">地址</span>19502 Sagamore Ave, Hollis, Queens｜汽修楼整栋</div><div class="nspec">8,500 SF 整栋，空置交付</div><div class="nfield"><b>挂牌方：</b>平台 Elliman</div><div class="warn">⚠️ 同址另有出售挂牌，接洽前先确认这套是出租还是出售、以哪边为准。</div><div class="nwhy"><b>卖点：</b>整栋汽修楼空置交付，进场不用等清场</div><a class="nbtn" href="https://www.elliman.com/rentals/hollis-queens-ny" target="_blank" rel="noopener">打开 Elliman 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$17,500/月</div><div class="naddr"><span class="alab">地址</span>133-38 41st Ave, Flushing, NY 11355｜汽修场地整栋</div><div class="nspec">5,000 SF 整栋层高17英尺，现成汽修厂格局，法拉盛中心近 Main St</div><div class="nfield"><b>挂牌方：</b>经纪 Skylux Realty</div><div class="nwhy"><b>卖点：</b>华人汽修客不用改格局就能进</div><a class="nbtn" href="https://www.empirerealtybrokers.com/property/784-1040312-133-38-41st-Avenue-Flushing-NY-11355" target="_blank" rel="noopener">打开 Empire Realty 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">$25,000/月</div><div class="naddr"><span class="alab">地址</span>Northern Blvd 与 Steinway St 路口, Woodside, Queens（帖子未给门牌号）｜餐馆位</div><div class="nspec">3,350 SF，前身墨西哥餐馆酒吧，带排烟和燃气</div><div class="nfield"><b>挂牌方：</b>发帖人未留姓名，帖子明写 no key money，身份对接前先核</div><div class="nwhy"><b>卖点：</b>旺位现成餐馆格局，无转让费直接签租约</div><a class="nbtn" href="https://www.shoppok.com/newyork/a,31,493618,Restaurant-Bar-Available-on-Northern-Blvd-and-Steinway-Street--25-000.htm" target="_blank" rel="noopener">打开 Shoppok 原帖</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">$28,000/月</div><div class="naddr"><span class="alab">地址</span>36-29/31 Main St, Flushing, NY 11354｜一楼店面</div><div class="nspec">3,620 SF 加装修好的地下室2,146 SF，门面36英尺，带餐饮燃气管线和2个步入式冷库，排风要问经纪</div><div class="nfield"><b>挂牌方：</b>本站下方区域节已收录同一房源，挂牌方见下方原卡</div><div class="nwhy"><b>卖点：</b>缅街最旺段，带燃气带冷库省前期投入</div><a class="nbtn" href="https://www.loopnet.com/Listing/36-29-31-Main-St-Flushing-NY/28201072/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>162-07 Depot Rd, Flushing, NY 11358｜二代餐馆空间</div><div class="nspec">4,243 SF 门面53英尺，带已批准的餐饮平面图，房东最高给3到5个月免租期</div><div class="nfield"><b>挂牌方：</b>经纪 OriginCRE</div><div class="nwhy"><b>卖点：</b>二代餐馆加免租期，等于房东倒贴装修期</div><a class="nbtn" href="https://www.loopnet.com/Listing/16207-Depot-Rd-Flushing-NY/42978448/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>5707 Junction Blvd, Elmhurst, NY 11373｜购物中心铺面</div><div class="nspec">2,467 SF 白盒交付，页面明写允许食品用途、有燃气可用，排风自装</div><div class="nfield"><b>挂牌方：</b>经纪 Bradford Allen</div><div class="nwhy"><b>卖点：</b>空铺白盒自己装修自己开，没有一分钱转让费</div><a class="nbtn" href="https://www.loopnet.com/Listing/5707-Junction-Blvd-Elmhurst-NY/42582240/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>37-53 82nd St, Jackson Heights, NY 11372｜一楼店面</div><div class="nspec">2,000 SF 加全地下室，门面20英尺层高20英尺，带2英寸燃气管、400安培电，具备燃气排风条件</div><div class="nfield"><b>挂牌方：</b>经纪 RIPCO 独家</div><div class="nwhy"><b>卖点：</b>82街品牌走廊，能做排风燃气的正街铺面少见</div><a class="nbtn" href="https://www.loopnet.com/Listing/3753-82nd-St-Jackson-Heights-NY/41791496/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">小位月租未公开 <span style="font-size:15px;color:var(--ink2)">转角4,095 SF 折算约 $22,181/月</span></div><div class="naddr"><span class="alab">地址</span>88-36 139th St, Jamaica, NY 11435｜新楼底层店面</div><div class="nspec">2024年新建楼底层，高层高大玻璃，页面明写已为餐饮快餐做好排风；页面更新较旧，转介前先确认还在架</div><div class="nfield"><b>挂牌方：</b>平台 CommercialCafe</div><div class="nwhy"><b>卖点：</b>全新楼加现成餐饮排风，Jamaica 交通枢纽口</div><a class="nbtn" href="https://www.commercialcafe.com/commercial-property/us/ny/queens/noble-in-queens/" target="_blank" rel="noopener">打开 CommercialCafe 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>87-36 Lefferts Blvd, Richmond Hill, NY 11418｜洗衣房空间转租</div><div class="nspec">4,000 SF 现成洗衣房在营格局，临街80英尺门面带地下室，转租可谈10年以上；提醒：是转租，转介前核原租约条款和设备归谁</div><div class="nfield"><b>挂牌方：</b>经纪 AGW Partners 等</div><div class="nwhy"><b>卖点：</b>不用从毛坯装洗衣房，现成格局省改造和批文时间</div><a class="nbtn" href="https://images1.showcase.com/d2/NKVn6VXSD2zX8o9wUZMJ2OMbLJyCRxVluiNgPrbNXoE/document.pdf" target="_blank" rel="noopener">打开原房源（招租文件）</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">NNN 租约</span></div><div class="naddr"><span class="alab">地址</span>4901 Northern Blvd, Long Island City, NY 11101｜加油站加汽修场地</div><div class="nspec">建筑2,000 SF 加停车3,200 SF，3个修车工位带小超市，原加油站场地</div><div class="nfield"><b>挂牌方：</b>本站下方区域节已收录同一房源，挂牌方见下方原卡</div><div class="nwhy"><b>卖点：</b>大路边三合一场地，隔壁 Best Buy 和 Home Depot 车流现成</div><a class="nbtn" href="https://www.loopnet.com/Listing/4901-Northern-Blvd-Long-Island-City-NY/43158318/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租须问经纪 <span style="font-size:15px;color:var(--ink2)">原页是英镑标价，美元现价要确认</span></div><div class="naddr"><span class="alab">地址</span>107 Mott St, New York, NY 10013｜唐人街店面</div><div class="nspec">890 SF 加地下室384 SF 加约1,000 SF 私人后院，可做零售甜品咖啡轻餐</div><div class="nfield"><b>挂牌方：</b>经纪 CPRE NY LLC，电话 <a href="tel:+17189127712">718-912-7712</a></div><div class="nfield"><b>美元口径：</b>$135/SF/年（Cityfeet 版），890 SF 折算约 $10,013/月，接洽以美元版问价</div><div class="nwhy"><b>卖点：</b>勿街核心段带千尺后院，本地客加游客双客流</div><a class="nbtn" href="https://www.loopnet.co.uk/listing/107-mott-st-new-york-ny/36335667/" target="_blank" rel="noopener">打开 LoopNet 英国站原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ntag g">房东直挂</span><span class="ndup">站内已收录</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问业主</span></div><div class="naddr"><span class="alab">地址</span>11814 Queens Blvd, Forest Hills, Queens｜业主直挂两间</div><div class="nspec">A 位 867 SF 全排风、前快餐格局；B 位 750 SF 零售</div><div class="nfield"><b>挂牌方：</b>业主 118 Queens Realty LLC 直挂，联系人 Allen Michael，电话 <a href="tel:+15166980035">516-698-0035</a>；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>业主直挂免经纪环节，A 位带全排风做餐饮现成</div><a class="nbtn" href="https://www.loopnet.com/Listing/11814-Queens-Blvd-Forest-Hills-NY/30446959/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span><span class="ntag g">房东直挂</span><span class="ndup">站内已收录</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问业主</span></div><div class="naddr"><span class="alab">地址</span>99-01 Queens Blvd, Rego Park, Queens｜店面两间</div><div class="nspec">两间可选：1,850 SF / 839 SF</div><div class="nfield"><b>挂牌方：</b>业主开发商 Blumenfeld Development Group 自招；本站房东直挂专区已收录同一房源</div><div class="nwhy"><b>卖点：</b>业主自招免经纪费，两间大小按预算选</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/rego-park/99-01-99-21-queens-blvd/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>232-20 Northern Blvd, Little Neck, Queens｜洗车土地出租</div><div class="nspec">土地 14,375 SF，整块招租做洗车</div><div class="nfield"><b>挂牌方：</b>经纪 Luca DiCiero</div><div class="nwhy"><b>卖点：</b>整块地做洗车，Northern Blvd 车流主干道</div><a class="nbtn" href="https://www.loopnet.com/Listing/232-20-Northern-Blvd-Little-Neck-NY/30029722/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>19-16 41st St, Astoria, Queens｜修车场</div><div class="nspec">修车场 6,500 SF + 1.26 英亩院子</div><div class="nfield"><b>挂牌方：</b>平台 Realmo</div><div class="nwhy"><b>卖点：</b>带一英亩多大院，停车堆车都够用</div><a class="nbtn" href="https://realmo.com/auto-shops/for-lease/ny/queens-county/" target="_blank" rel="noopener">打开 Realmo 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>6920 Cooper Ave, Glendale, Queens｜钣金厂</div><div class="nspec">钣金厂 4,660 SF，租金含设备使用</div><div class="nfield"><b>挂牌方：</b>平台 Realmo</div><div class="nwhy"><b>卖点：</b>租金含设备，不用另掏钱买钣金设备</div><a class="nbtn" href="https://realmo.com/auto-shops/for-lease/ny/queens-county/" target="_blank" rel="noopener">打开 Realmo 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>1000 Columbus Ave, New York, NY｜现成洗衣房场地</div><div class="nspec">4,500 SF，现成洗衣房格局（Built-out laundromat）</div><div class="nfield"><b>挂牌方：</b>平台 CommercialSearch</div><div class="nwhy"><b>卖点：</b>曼哈顿现成洗衣房格局，大面积少见</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/new-york/1000-columbus-avenue/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>277 W 22nd St, New York, NY｜洗衣房场地</div><div class="nspec">2,000 SF 白盒，有燃气可接烘干机，页面明写 Ideal for Laundromat</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>页面点名适合洗衣房，燃气现成可接烘干机</div><a class="nbtn" href="https://www.loopnet.com/Listing/277-W-22nd-St-New-York-NY/38935153/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>30-77 Vernon Blvd, Astoria, Queens｜二代餐馆</div><div class="nspec">全装修二代餐馆，设备全留，页面明写 NO KEY MONEY</div><div class="nfield"><b>挂牌方：</b>经纪 RIPCO</div><div class="nwhy"><b>卖点：</b>设备全留的二代餐馆，交租就能进场</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/astoria/30-77-vernon-boulevard/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>31-62 Steinway St, Astoria, Queens｜二代餐馆</div><div class="nspec">2,700 SF + 全地下室，设备排风全留，页面明写 No key money</div><div class="nfield"><b>挂牌方：</b>经纪 CBRE</div><div class="nwhy"><b>卖点：</b>Steinway 正街，排风设备全留省装修</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/astoria/31-62-steinway-st/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>31-10 30th Ave, Astoria, Queens｜二代餐馆</div><div class="nspec">约 4,800 SF 二代餐馆，燃气排风现成</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet（招商文件）</div><div class="nwhy"><b>卖点：</b>大面积二代餐馆，燃气排风不用重装</div><a class="nbtn" href="https://images.loopnet.fr/d2/EV9nUPhjpdK6ftnUfAjem2PRSURGnaKiKfzyh4AalsA/Astoria%203110%2030th%20Ave%204800%20SF%20Available.pdf" target="_blank" rel="noopener">打开原房源（招商文件）</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>102-18 Roosevelt Ave, Corona, Queens｜二代餐馆</div><div class="nspec">二代餐馆 2,000 SF</div><div class="nfield"><b>挂牌方：</b>经纪 Vivian Mao，电话 <a href="tel:+19174960322">917-496-0322</a></div><div class="nwhy"><b>卖点：</b>Roosevelt Ave 旺段二代餐馆，格局现成</div><a class="nbtn" href="https://www.loopnet.com/Listing/102-18-Roosevelt-Ave-Corona-NY/41223259/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>161-21 Jamaica Ave, Jamaica, Queens｜二代餐馆</div><div class="nspec">二代餐馆 2,800 SF 可分割，150 尺门面</div><div class="nfield"><b>挂牌方：</b>平台 Showcase（招商册）</div><div class="warn">⚠️ 招商册较旧，先电话确认还在不在。</div><div class="nwhy"><b>卖点：</b>150 尺大门面曝光足，可分割大小灵活</div><a class="nbtn" href="https://images1.showcase.com/d2/Sw3ggT_aaQc_a-VDOJYx8x1iqsQmvfMugtpH551wlGM/document.pdf" target="_blank" rel="noopener">打开原房源（招商册）</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>191 Orchard St, New York, NY｜二代餐馆</div><div class="nspec">二代餐馆 2,500 SF，带排风燃气</div><div class="nfield"><b>挂牌方：</b>平台 CommercialSearch</div><div class="nwhy"><b>卖点：</b>下东二代餐馆，排风燃气现成</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/new-york/191-orchard-st/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问</span></div><div class="naddr"><span class="alab">地址</span>185 Orchard St, New York, NY｜全排风餐馆</div><div class="nspec">全排风餐馆 4,198 SF，带全厨房，酒店楼下</div><div class="nfield"><b>挂牌方：</b>平台 CommercialSearch</div><div class="nwhy"><b>卖点：</b>全厨房现成，酒店楼下客流稳</div><a class="nbtn" href="https://www.commercialsearch.com/commercial-property/us/ny/new-york/185-orchard-street/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>430 Amsterdam Ave, New York, NY｜餐馆酒吧</div><div class="nspec">2,500 SF + 下层 1,900 SF，全酒牌现成</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>全酒牌现成最难得，上下两层空间大</div><a class="nbtn" href="https://www.loopnet.com/Listing/430-Amsterdam-Ave-New-York-NY/40737168/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>230 W 72nd St, New York, NY｜餐馆</div><div class="nspec">2,250 SF 餐馆，燃气排风烟罩现成</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>上西 72 街，厨房硬件全现成</div><a class="nbtn" href="https://www.loopnet.com/Listing/230-W-72nd-St-New-York-NY/42380493/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ncard"><div class="ntags"><span class="ntag g">无转让费</span></div><div class="nprice">月租未公开 <span style="font-size:15px;color:var(--ink2)">要问经纪</span></div><div class="naddr"><span class="alab">地址</span>113 E 125th St, New York, NY｜餐饮</div><div class="nspec">整装餐饮 2,000 SF，即时进场</div><div class="nfield"><b>挂牌方：</b>平台 LoopNet</div><div class="nwhy"><b>卖点：</b>Harlem 125 街主街，整装好即时进场</div><a class="nbtn" href="https://www.loopnet.com/Listing/113-E-125th-St-New-York-NY/42967547/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+</div>
+<div class="nokey-sub"><h3>低转让费（$75,000 以内）</h3><p>以下14套有转让费，最高 $75,000，按转让费从低到高排。</p></div>
+<div class="ngrid">
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $35,000</div><div class="naddr"><span class="alab">地址</span>皇后区全新披萨店 · 地址保密（接洽后经纪给址）｜餐馆转让</div><div class="nspec">几乎全新的店，约20万美元装修和设备全含</div><div class="nfield"><b>挂牌方：</b>平台 BizBuySell</div><div class="nwhy"><b>卖点：</b>20万装修只收3.5万，信息差最大的一套</div><a class="nbtn" href="https://www.bizbuysell.com/new-york/queens-county/pizza-restaurants-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 披萨店列表</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $40,000 <span style="font-size:15px;color:var(--ink2)">由 $80,000 降价</span></div><div class="naddr"><span class="alab">地址</span>205 Linden Blvd 一带, Queens｜Deli 便利店转让</div><div class="nspec">Deli 便利店，转让费由 8 万降到 4 万</div><div class="nfield"><b>挂牌方：</b>社交帖（Instagram）</div><div class="warn">⚠️ 社交帖口径，先核实还在不在、现价和月租再接洽。</div><div class="nwhy"><b>卖点：</b>转让费直接腰斩，降价盘议价空间大</div><a class="nbtn" href="https://www.instagram.com/reel/DZn5TzQuihL/" target="_blank" rel="noopener">打开 Instagram 原帖</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">转让费 $40,000 <span style="font-size:15px;color:var(--ink2)">月租 $7,500 全包</span></div><div class="naddr"><span class="alab">地址</span>26B Elizabeth St, New York, NY 10013｜寿司快餐转让</div><div class="nspec">750 SF 加地下室拎包接手，新约5加5</div><div class="nfield"><b>挂牌方：</b>本站下方区域节已收录同一房源，挂牌方见下方原卡</div><div class="nwhy"><b>卖点：</b>曼哈顿餐馆里4万转让费很少见</div><a class="nbtn" href="https://www.nestapple.com/listing/26b-elizabeth-street-for-sale-onekey-1128312/" target="_blank" rel="noopener">打开 NestApple 原房源</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $45,000 <span style="font-size:15px;color:var(--ink2)">月租 $5,000</span></div><div class="naddr"><span class="alab">地址</span>219 W 16th St, New York, NY｜美甲工作室转让</div><div class="nspec">美甲工作室现成转让</div><div class="nfield"><b>挂牌方：</b>社交帖（Instagram）</div><div class="warn">⚠️ 社交帖口径，先核实还在不在、现价再接洽。</div><div class="nwhy"><b>卖点：</b>曼哈顿美甲店 4.5 万转让费，门槛低</div><a class="nbtn" href="https://www.instagram.com/reel/Da5YdiFRfHV/" target="_blank" rel="noopener">打开 Instagram 原帖</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $48,000 <span style="font-size:15px;color:var(--ink2)">月租 $12,500 起</span></div><div class="naddr"><span class="alab">地址</span>唐人街, Manhattan · 餐馆转让｜门牌未公开</div><div class="nspec">约 2,000 SF，设备全含</div><div class="nfield"><b>挂牌方：</b>联系人 Ryan Wang，电话 <a href="tel:+16466837148">646-683-7148</a>（Facebook 帖）</div><div class="nwhy"><b>卖点：</b>唐人街 2,000 尺设备全含，转让费不到 5 万</div><a class="nbtn" href="https://www.facebook.com/shwepadauk.yangon.1/posts/pfbid058VAU6buzaBQp8jnESUYUpLDPiQLTRxbiRHkEdYadNTisYtJNxY9z8HBsQSSWV5ql" target="_blank" rel="noopener">打开 Facebook 原帖</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $49,000 <span style="font-size:15px;color:var(--ink2)">月租 $5,500</span></div><div class="naddr"><span class="alab">地址</span>Harlem, Manhattan · 干洗店转让｜地址保密（接洽后经纪给址）</div><div class="nspec">经营 34 年老店</div><div class="nfield"><b>挂牌方：</b>平台 BizBuySell</div><div class="nwhy"><b>卖点：</b>34 年老客源现成，干洗是华人最熟的行当</div><a class="nbtn" href="https://www.bizbuysell.com/business-opportunity/dry-cleaners-long-running-large-space-harlem/2566105/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $49,000 <span style="font-size:15px;color:var(--ink2)">页面正文另写 $59,000，两处口径不一，接洽时核现价</span></div><div class="naddr"><span class="alab">地址</span>Corona, Queens 美容院 · 地址保密（接洽后经纪给址）｜美容院转让</div><div class="nspec">临街现成美发美甲店，现金流7万美元为卖方口径</div><div class="nfield"><b>挂牌方：</b>平台 BizBuySell</div><div class="nwhy"><b>卖点：</b>转让费压在5万线内</div><a class="nbtn" href="https://www.bizbuysell.com/new-york/queens-county/beauty-and-personal-care-businesses-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 美容类列表</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $49,500</div><div class="naddr"><span class="alab">地址</span>Ridgewood, Queens · 转角咖啡餐馆转让｜地址保密（接洽后经纪给址）</div><div class="nspec">900 SF，全新水电排风</div><div class="nfield"><b>挂牌方：</b>平台 BizBuySell</div><div class="nwhy"><b>卖点：</b>转角位加全新水电排风，省下最贵的基建</div><a class="nbtn" href="https://www.bizbuysell.com/new-york-start-up-businesses-for-sale/1/" target="_blank" rel="noopener">打开 BizBuySell 列表（页内找该条）</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $50,000 <span style="font-size:15px;color:var(--ink2)">月租 $3,000</span></div><div class="naddr"><span class="alab">地址</span>Jamaica, Queens · 干洗店转让｜地址保密（接洽后经纪给址）</div><div class="nspec">经营 28 年，MLS#964564</div><div class="nfield"><b>挂牌方：</b>经纪手册（RealtyFin）</div><div class="nwhy"><b>卖点：</b>月租只要三千，28 年老店客源稳</div><a class="nbtn" href="https://www.realtyfin.com/listing/964564-na-jamaica-ny-11435/brochure" target="_blank" rel="noopener">打开原房源（经纪手册）</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $50,000</div><div class="naddr"><span class="alab">地址</span>43-50 42nd St, Sunnyside, Queens｜美甲水疗转让</div><div class="nspec">美甲水疗现成店，MLS#971485</div><div class="nfield"><b>挂牌方：</b>经纪 Murphy Realty Group</div><div class="nwhy"><b>卖点：</b>有门牌有 MLS 编号可核，美甲水疗一体</div><a class="nbtn" href="https://www.murphyrealtygrp.com/listing/971485-43-50-42nd-street-sunnyside-ny-11104/brochure" target="_blank" rel="noopener">打开原房源（经纪手册）</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">转让费 $50,000</div><div class="naddr"><span class="alab">地址</span>Kips Bay, Manhattan · 美容美发转让｜地址未公开（电话问）</div><div class="nspec">连租约一起转，设备家具全含</div><div class="nfield"><b>挂牌方：</b>本站下方曼哈顿节已收录同一房源，挂牌方见下方原卡</div><div class="nwhy"><b>卖点：</b>5 万进曼哈顿，租约设备一并接手</div><a class="nbtn" href="https://www.bizbuysell.com/new-york/new-york-county-businesses-for-sale/2/" target="_blank" rel="noopener">打开 BizBuySell 列表（页内找该条）</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span><span class="ndup">站内已收录</span></div><div class="nprice">转让费 $50,000 可议 <span style="font-size:15px;color:var(--ink2)">月租 $7,500 起</span></div><div class="naddr"><span class="alab">地址</span>36-36 Prince St, Flushing, NY 11354｜咖啡餐馆转让</div><div class="nspec">1,200 SF，45多座，含设备库存家具</div><div class="nfield"><b>挂牌方：</b>本站下方区域节已收录同一房源，挂牌方见下方原卡</div><div class="nfield"><b>补注：</b>月租 Showcase 口径 $7,800/月另加费用，与 Rentberry $7,500 起不一致；转让费页面明写可议</div><div class="nwhy"><b>卖点：</b>转让费能谈，设备全包</div><a class="nbtn" href="https://rentberry.com/houses/164671197-studio-36-36-prince-booth-st-1-new-york-11354" target="_blank" rel="noopener">打开 Rentberry 原房源</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $50,000 / $55,000 / $55,000 <span style="font-size:15px;color:var(--ink2)">三处可拆买</span></div><div class="naddr"><span class="alab">地址</span>曼哈顿干洗收衣点 3 处（Downtown、Midtown）｜地址保密</div><div class="nspec">母帖正文单列，三处可拆开单买</div><div class="nfield"><b>挂牌方：</b>平台 BizBuySell</div><div class="warn">⚠️ 口径偏旧，先确认三处还在不在、现价多少。</div><div class="nwhy"><b>卖点：</b>收衣点不用自己洗，轻资产接单点，可先买一处试</div><a class="nbtn" href="https://www.bizbuysell.com/business-opportunity/profitable-manhattan-dry-cleaners-with-onsite-washers-dryers/2463607/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></article>
+
+<article class="ncard low"><div class="ntags"><span class="ntag y">低转让费</span></div><div class="nprice">转让费 $75,000</div><div class="naddr"><span class="alab">地址</span>皇后区自助洗衣 · 地址保密（接洽后经纪给址）｜洗衣房转让</div><div class="nspec">1,500 SF，18 洗 12 烘，15 年长租约</div><div class="nfield"><b>挂牌方：</b>平台 Vested Business Brokers</div><div class="nwhy"><b>卖点：</b>整店洗衣转让费压到 7.5 万，还带 15 年长租约</div><a class="nbtn" href="https://www.vestedbb.com/well-located-queens-laundromat-for-sale-in-queens-county-new-york-listing-id-6253" target="_blank" rel="noopener">打开 Vested 原房源</a></article>
+
+</div>
+</div>
+
+<!-- 房东直挂专区 -->
+<div class="owner-sec" id="owner-top">
+<h2>房东直挂专区（老外房东本人挂牌）</h2>
+<div class="owner-desc">这一节是页面上明写房东本人或业主公司直接挂牌的盘，挂牌人姓名照页面原样列出；页面不会写房东族裔，姓名供自行判断；疑似直挂的单独放在本节末尾并标注需电话核实身份；下面51套经纪精选里抽查的6套整栋物业盘业主信息全部未公开、没有一套业主自挂，联系只能走页面经纪。</div>
+<div class="ogrid">
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">约 $31,667/月 <span style="font-size:15px;color:var(--ink2)">按页面 $400/SF/年折算</span></div><div class="oaddr"><span class="alab">地址</span>177 Spring St, New York, NY 10012（SoHo）｜店面出租</div><div class="ospec">950 SF 一楼，现营披萨店带全套排风，另有 450 SF 和 1,500 SF 角位可选</div><div class="ofield"><b>挂牌人：</b>John Pasquale，业主公司 PEP Real Estate，电话 <a href="tel:+16463076418">(646) 307-6418</a></div><div class="ofield"><b>直挂依据：</b>页面标题 For Lease By Owner，正文 Offered directly by ownership</div><div class="owhy"><b>卖点：</b>SoHo 角位现成餐饮位带排风，省装修最难一环</div><a class="obtn" href="https://www.loopnet.com/Listing/177-Spring-St-New-York-NY/13745101/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">约 $17,600/月起 <span style="font-size:15px;color:var(--ink2)">按页面单价折算</span></div><div class="oaddr"><span class="alab">地址</span>39-41 Wooster St, New York, NY 10013（SoHo）｜店面出租</div><div class="ospec">1,529 SF 大玻璃店面，另有 2,500 SF 套间</div><div class="ofield"><b>挂牌人：</b>John Pasquale（PEP Real Estate）<a href="tel:+16463076418">(646) 307-6418</a></div><div class="ofield"><b>直挂依据：</b>标题 For Lease by Owner，正文 Offered directly by ownership</div><div class="owhy"><b>卖点：</b>Wooster 正街大门面，租期 1 到 20 年灵活</div><a class="obtn" href="https://www.loopnet.com/Listing/39-41-Wooster-St-New-York-NY/20493851/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">价格未公开</div><div class="oaddr"><span class="alab">地址</span>54 Crosby St, New York, NY 10012（SoHo）｜整栋出租</div><div class="ospec">约 8,000 SF 五层加两层地下，10 到 15 年长约，页面写可谈高达 100 万美元让步</div><div class="ofield"><b>挂牌人：</b>Mr. Pasquale（PEP Real Estate）</div><div class="ofield"><b>直挂依据：</b>标题 For Lease by Owner，正文 directly from ownership</div><div class="owhy"><b>卖点：</b>整栋长约无房东解约权，适合扎根品牌客</div><a class="obtn" href="https://www.loopnet.com/Listing/54-Crosby-St-New-York-NY/21049180/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">约 $36,000/月 <span style="font-size:15px;color:var(--ink2)">折算</span></div><div class="oaddr"><span class="alab">地址</span>25 Howard St, New York, NY 10013（SoHo边）｜店面出租</div><div class="ospec">一楼 2,250 SF 加地下室，25 英尺门面落地玻璃</div><div class="ofield"><b>挂牌人：</b>John Pasquale（PEP Real Estate）<a href="tel:+16463076418">(646) 307-6418</a></div><div class="ofield"><b>直挂依据：</b>标题 For Lease by Owner，正文 Available directly from the owner</div><div class="owhy"><b>卖点：</b>Howard 与 Crosby 角位高曝光，短约也能谈</div><a class="obtn" href="https://www.loopnet.com/Listing/25-Howard-St-New-York-NY/6283719/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">价格未公开</div><div class="oaddr"><span class="alab">地址</span>69 Mercer St, New York, NY 10012（SoHo）｜店面加办公室出租</div><div class="ospec">底层两层相通旗舰店面，二三楼各 2,250 SF 办公室，业主给装修补贴</div><div class="ofield"><b>挂牌人：</b>Mr. Pasquale（PEP Real Estate）</div><div class="ofield"><b>直挂依据：</b>标题 For Lease by Owner，正文 offered directly by ownership</div><div class="owhy"><b>卖点：</b>门面加总部可打包，带私人电梯</div><a class="obtn" href="https://www.loopnet.com/Listing/69-Mercer-St-New-York-NY/26855110/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">约 $36,300/月 <span style="font-size:15px;color:var(--ink2)">折算</span></div><div class="oaddr"><span class="alab">地址</span>76 Wooster St, New York, NY 10012（SoHo）｜店面出租</div><div class="ospec">零售 duplex 4,000 SF，全栋可租 9,050 SF，业主给装修补贴</div><div class="ofield"><b>挂牌人：</b>Mr. Pasquale（PEP Real Estate）</div><div class="ofield"><b>直挂依据：</b>标题 Creative SoHo Retail - By Owner，正文 Offered directly by Owner</div><div class="owhy"><b>卖点：</b>Wooster 老牌时尚街整栋尺度，挂得久议价空间可能大</div><a class="obtn" href="https://www.loopnet.com/Listing/76-Wooster-St-New-York-NY/6093867/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<div class="cluster-note">说明：第 1 到 6 套是同一业主 PEP Real Estate 在 SoHo 的直挂集群，联系人都是 Pasquale 家族；该业主本人同时是持牌经纪，属业主亲自挂牌，联系时先问清以业主身份谈。</div>
+
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">转让金 $350,000，月租 $18,000</div><div class="oaddr"><span class="alab">地址</span>90 Bowery, New York, NY 10013（唐人街）｜咖啡店转让</div><div class="ospec">正在营业的咖啡店拎包接手，年销售额 70 万美元为卖方口径未核实</div><div class="ofield"><b>挂牌人：</b>卖家本人（平台匿名，站内联系）</div><div class="ofield"><b>直挂依据：</b>该帖在 DealStream 的 FSBO 房东直挂专区，页面写明无经纪 Represented by broker? No</div><div class="owhy"><b>卖点：</b>唐人街包厘街现成咖啡店</div><a class="obtn" href="https://dealstream.com/d/biz-sale/coffee-shops/9dj3mo" target="_blank" rel="noopener">打开 DealStream 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">$5,511/月</div><div class="oaddr"><span class="alab">地址</span>89-97 Avenue C, New York, NY 10009（下东）｜店面出租</div><div class="ospec">1,181 SF，政府房东直租，限制用途：不能做熟食杂货和餐馆湿租，适合干货零售服务办公</div><div class="ofield"><b>挂牌人：</b>NYCHA 纽约市房屋局（机构房东）</div><div class="ofield"><b>直挂依据：</b>NYCHA 官网 Store Leasing 直租列表，无经纪</div><div class="owhy"><b>卖点：</b>曼哈顿地板价月租，政府房东租约稳定</div><a class="obtn" href="https://www.nyc.gov/site/nycha/business/store-leasing-available-properties.page" target="_blank" rel="noopener">打开 NYCHA 直租列表</a></article>
+
+
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">店面约 $3,000/月起</div><div class="oaddr"><span class="alab">地址</span>136-21 Hillside Ave, Kew Gardens, NY 11418｜店面加办公室出租</div><div class="ospec">2021 年新建三层商业楼，转角店面 700 SF 加多间办公室加仓储，全包水电带停车</div><div class="ofield"><b>挂牌人：</b>业主公司 13621 Hillside Ave, LLC，电话 <a href="tel:+17184803510">718-480-3510</a></div><div class="ofield"><b>直挂依据：</b>整页由业主公司自己发布，只留业主电话，无任何经纪署名</div><div class="owhy"><b>卖点：</b>法院和医院都在步行范围，律师医疗客群现成</div><a class="obtn" href="https://www.commercialcafe.com/commercial-property/us/ny/queens/136-21-hillside-ave-kew-gardens-queens/" target="_blank" rel="noopener">打开 CommercialCafe 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">物业业主自售 $2,800,000（生意另经经纪挂 $2,100,000，只整包卖）</div><div class="oaddr"><span class="alab">地址</span>Richmond Hill, Queens · 地址保密（接洽后经纪给址）｜洗衣房生意加物业整包出售</div><div class="ospec">约 120 台 Dexter 设备，独立楼带停车场，24 小时营业，现金流 30 万美元为卖方口径</div><div class="ofield"><b>挂牌人：</b>物业部分业主本人自售，生意部分是经纪，两边要分清</div><div class="ofield"><b>直挂依据：</b>正文写明 the property is for sale by the owner</div><div class="owhy"><b>卖点：</b>皇后区少有的洗衣房带物业整包，设备全包</div><a class="obtn" href="https://www.bizbuysell.com/laundromats-and-coin-laundry-businesses-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 洗衣房列表</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">月租未公开</div><div class="oaddr"><span class="alab">地址</span>11814 Queens Blvd, Forest Hills, Queens｜业主直挂两间</div><div class="ospec">A 位 867 SF 全排风、前快餐格局；B 位 750 SF 零售</div><div class="ofield"><b>挂牌人：</b>业主 118 Queens Realty LLC，联系人 Allen Michael，电话 <a href="tel:+15166980035">516-698-0035</a></div><div class="ofield"><b>直挂依据：</b>业主公司直接挂牌招租</div><div class="owhy"><b>卖点：</b>A 位带全排风做餐饮现成，免经纪环节</div><a class="obtn" href="https://www.loopnet.com/Listing/11814-Queens-Blvd-Forest-Hills-NY/30446959/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">$8,700/月 + 20% 地税</div><div class="oaddr"><span class="alab">地址</span>70-70 Kissena Blvd, Flushing, NY｜餐馆出租</div><div class="ospec">2,500 SF，现餐饮格局</div><div class="ofield"><b>挂牌人：</b>Don，电话 <a href="tel:+19173599776">917-359-9776</a></div><div class="ofield"><b>直挂依据：</b>页面明写 By Owner</div><div class="owhy"><b>卖点：</b>法拉盛现成餐饮格局，房东本人直挂</div><a class="obtn" href="https://www.commercialcafe.com/commercial-property/us/ny/flushing/70-70-kissena-blvd/" target="_blank" rel="noopener">打开 CommercialCafe 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">月租未公开</div><div class="oaddr"><span class="alab">地址</span>99-01 Queens Blvd, Rego Park, Queens｜店面两间</div><div class="ospec">两间可选：1,850 SF / 839 SF</div><div class="ofield"><b>挂牌人：</b>业主开发商 Blumenfeld Development Group 自招</div><div class="ofield"><b>直挂依据：</b>业主开发商自己发布招租</div><div class="owhy"><b>卖点：</b>业主自招免经纪费，两间大小按预算选</div><a class="obtn" href="https://www.commercialsearch.com/commercial-property/us/ny/rego-park/99-01-99-21-queens-blvd/" target="_blank" rel="noopener">打开 CommercialSearch 原房源</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">$3,500/月</div><div class="oaddr"><span class="alab">地址</span>66-78 Metropolitan Ave, Middle Village, Queens｜临街店面出租</div><div class="ospec">1,300 SF；地址另有 69th St 写法，是同一栋楼</div><div class="ofield"><b>挂牌人：</b>房东 ELEN，电话 <a href="tel:+15162411660">516-241-1660</a></div><div class="ofield"><b>直挂依据：</b>房东直发帖，页面明写 NO BROKER FEE</div><div class="owhy"><b>卖点：</b>月租三千五，无经纪费</div><a class="obtn" href="https://www.shoppok.com/newyork/a,24,186385,MIDDLE-VILLAGE--STORE-FOR-RENT--1300SQF-TRAIN-SCHOOL-TRAFFIC-CLOSE2AL--3-500.htm" target="_blank" rel="noopener">打开 Shoppok 原帖</a></article>
+
+<article class="ocard"><span class="otag g">房东直挂</span><div class="oprice">$2,600/月 + 一半地税</div><div class="oaddr"><span class="alab">地址</span>College Point Blvd 近 20th Ave, College Point, Queens｜店面加工作间出租</div><div class="ospec">带私人车位、后院</div><div class="ofield"><b>挂牌人：</b>房东 Mary，电话 <a href="tel:+16463869110">646-386-9110</a></div><div class="ofield"><b>直挂依据：</b>房东直发帖，页面明写 NO FEE</div><div class="owhy"><b>卖点：</b>带车位后院，店面工作间两用</div><a class="obtn" href="https://www.shoppok.com/newyork/a,24,186524,STORE-WORKSPACE-on-COLLEGE-PT-BLVD-w--PRIVATE-PARKING---PATIO---NO-FEE--2-600.htm" target="_blank" rel="noopener">打开 Shoppok 原帖</a></article>
+
+
+
+
+
+
+
+</div>
+<div class="owner-sub"><h3>疑似直挂，联系前先核实身份</h3><p>以下 1 套证据较弱，未明写房东本人，联系前先电话核实对方身份。</p></div>
+<div class="ogrid">
+
+
+
+
+<article class="ocard"><span class="otag y">待核实</span><div class="oprice">价格未公开，DM 询价</div><div class="oaddr"><span class="alab">地址</span>23-11 31st St, Astoria, NY｜临街店面出租</div><div class="ospec">原支票兑现和 Western Union 网点，带柜台和后台办公室</div><div class="ofield"><b>挂牌人：</b>Gerlando Graci（个人账号发帖）</div><div class="ofield"><b>依据：</b>个人实拍视频加玻璃上 FOR RENT 纸牌，无任何经纪露出，身份未核实</div><a class="obtn" href="https://www.instagram.com/reel/DexBqJmOmFv/" target="_blank" rel="noopener">打开 Instagram 视频</a></article>
+
+
+
+
+</div>
+</div>
+
+
+<div class="tools">
+<div class="tools-row">
+<span class="viewlab">主列表看法</span>
+<button class="vbtn on" data-v="region" type="button">按区域看</button>
+<button class="vbtn" data-v="type" type="button">按种类看</button>
+</div>
+<div class="tools-row">
+<button class="chipbtn on" data-f="all">全部</button>
+<button class="chipbtn" data-f="gas">加油站</button>
+<button class="chipbtn" data-f="laundry">洗衣房</button>
+<button class="chipbtn" data-f="car">洗车汽修</button>
+<button class="chipbtn" data-f="store">便利店</button>
+<button class="chipbtn" data-f="food">餐馆</button>
+<button class="chipbtn" data-f="retail">店面</button>
+<button class="chipbtn" data-f="small">小生意</button>
+<button class="chipbtn" data-f="mixed">整栋</button>
+<span class="searchbox"><input id="q" type="search" placeholder="搜地址、社区，比如 法拉盛 / Elmhurst / 唐人街" aria-label="搜索房源"></span>
+<select class="sortsel" id="sort" aria-label="排序"><option value="def">默认排序</option><option value="asc">价格从低到高</option><option value="desc">价格从高到低</option></select>
+</div>
+<div class="count" id="count"></div>
+</div>
+
+<!-- 法拉盛 Flushing -->
+<section data-sec="flushing"><div class="sec-head"><h2>法拉盛 Flushing（12 套）</h2><p>法拉盛的盘都在这一节（含邮编 11354、11355、11358）。节内先按类型排（加油站、洗衣房、洗车汽修、便利店、餐馆、临街店面、小生意、整栋），同类型按价格从低到高。</p></div><div class="grid">
+
+<article class="card" data-type="laundry" data-price="330000" data-text="flushing 法拉盛 洗衣房 甩手">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">法拉盛</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$330,000<small> 转让价 FIRM · 不议价</small></div><div class="addr"><span class="alab">地址</span>Flushing 洗衣房 · 地址未公开（电话问）</div><div class="spec">1,000 平方英尺 + 地下室 · 36 台机，平均机龄 25 年偏老，要留换机预算 · 可签新 10 年租约 · 只收现金或房屋净值贷款</div><div class="spec">卖方口径：月营业额约 $29,000，甩手经营</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>甩手经营、能签 10 年新约，适合不想天天守店、把洗衣房当副业投的买家。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/very-profitable-laundromat-absentee-and-staffed-flushing-ny-330k/2567609/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="laundry" data-price="348300" data-text="flushing 法拉盛 11354 自助洗衣 洗衣房">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">法拉盛 · 11354</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$348,300<small> 转让价 · 月租 $5,500</small></div><div class="addr"><span class="alab">地址</span>Flushing 自助洗衣房, NY 11354 · 地址未公开（电话问）</div><div class="spec">约 1,000 平方英尺 · 30 台机（18 洗，机龄 18 年；12 烘，机龄不到 1 年）· 租约剩 7.5 年 · 2008 年开业 · 自助 65% / 代洗 35%</div><div class="spec">卖方口径：现金流 $102,430，营收 $282,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪 Jack Tsai · Chous Realty</span><span class="t">本类首推</span></div><div class="why"><b>华人为什么想接：</b>法拉盛华人区自助洗衣是刚需，租约还剩 7.5 年够稳，烘干机刚换新，省一笔。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/laundromat-w-i-30-machines-7-5-yrs-lease-flushing-ny-11354/2574366/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="7500" data-text="36-36 prince st flushing 法拉盛 咖啡 餐馆 出租 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">法拉盛 · Prince St</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">出租 + 转让</span><div class="price">$7,500<small> /月起 + 税费 · 转让费 $50,000 可议（含设备库存家具）</small></div><div class="addr"><span class="alab">地址</span>36-36 Prince St #1, Flushing, NY 11354</div><div class="spec">1,200 平方英尺 · 45+ 座 · 现营咖啡餐馆 · 租约 4.5 年带续约 · 卖方口径：年营业额 $700,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 RentBerry</span></div><div class="warn">⚠️ 上架偏久，先点链接确认还在不在。</div><div class="note">补注：月租 Showcase 口径 $7,800/月另加费用，与 Rentberry $7,500 起不一致；转让费 $50,000 页面明写 key money negotiable 可议。</div><div class="why"><b>华人为什么想接：</b>王子街近缅街站口，设备家具全含，转让费还能议，改个菜单就能开。</div><a class="btn" href="https://rentberry.com/houses/164671197-studio-36-36-prince-booth-st-1-new-york-11354" target="_blank" rel="noopener">打开 RentBerry 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="88000" data-text="150-05 northern blvd flushing 法拉盛 餐馆 转让 排油烟">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="150" y="20" width="26" height="18" fill="#8a4b38"/></svg><span class="area">法拉盛 · Northern Blvd</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$88,000<small> 转让费（现金）· 月租 $9,000 含税 · 新约 5+5 年</small></div><div class="addr"><span class="alab">地址</span>150-05 Northern Blvd, Flushing, NY 11354</div><div class="spec">980 平方英尺 + 地下室冷库 · 17 尺排油烟罩 · 设备全套，现营中，接手即开（Turnkey）</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪 SOLO Real Estate 独家</span><span class="t">本类首推</span></div><div class="why"><b>华人为什么想接：</b>Northern Blvd 正街，排油烟和冷库全现成，8.8 万转让费在法拉盛算低的。</div><a class="btn" href="https://images1.loopnet.com:443/d2/kfBHQszFGpokWFNtc3A6qzcKutJLuX0if8bWFhHK_TM/150%2005%20Northern%20Blvd%20Restaurant.pdf" target="_blank" rel="noopener">打开原房源（售楼书）</a></div></article>
+
+<article class="card" data-type="food" data-price="125000" data-text="149-06 41st ave flushing 法拉盛 韩餐 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">法拉盛</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$125,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>149-06 41st Ave, Flushing, NY 11355</div><div class="spec">2,450 平方英尺 · 老牌韩餐，2015 年开业至今，老客稳</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>开了十年的老店口碑现成，2,450 尺在法拉盛转让盘里算大的。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/excellent-korean-restaurant-business-for-sale-in-flushing-ny/2421331/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="138000" data-text="tangram flushing 法拉盛 川菜 转让 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">法拉盛 · Tangram 附近 · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$138,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Flushing 川菜馆，Tangram 附近 · 地址保密（接洽后经纪给址）</div><div class="spec">2024 年开业，设备新 · 厨师和员工可留任</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>川菜正是华人最爱做的品类，店新、团队能留任，不用重新招厨师。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/szechuan-restaurant-for-sale-close-to-tangram/2452916/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="158000" data-text="northern blvd 157th flushing 法拉盛 韩餐 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">法拉盛 · Northern Blvd</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$158,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Northern Blvd 与 157th St 路口, Flushing（门牌未公开，见原链接）</div><div class="spec">韩餐 · 设备齐，接手即开（Turnkey）· 可签新 10 年租约 · 卖方口径：年营业额 $620,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>法拉盛韩餐客群成熟，能签 10 年新约，长做不用愁搬家。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/korean-restaurant-for-sale-on-northern-blvd/2481055/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="retail" data-price="5950" data-text="149-51 roosevelt ave flushing 法拉盛 店面 出租 地下室">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e2e6ef"/><rect y="112" width="400" height="38" fill="#666e7d"/><rect x="45" y="18" width="95" height="94" fill="#8fa9c2"/><rect x="155" y="8" width="95" height="104" fill="#7590ab"/><rect x="265" y="24" width="95" height="88" fill="#9db4c6"/></svg><span class="area">法拉盛 · Roosevelt Ave</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">$5,950<small> /月</small></div><div class="addr"><span class="alab">地址</span>149-51 Roosevelt Ave, Flushing, NY 11354</div><div class="spec">一楼店面 + 全地下室 · 商住混合用途（Mixed Use）· 就在缅街 7 号线站口</div><div class="tags"><span class="t" style="font-weight:700">类型 · 临街店面</span><span class="t">经纪挂牌 B Square Realty</span></div><div class="why"><b>华人为什么想接：</b>站口核心位置人流最旺，地下室能当仓储，零售和服务业都合适。</div><a class="btn" href="https://bsquarerealty.com/listing/1073458/Flushing/149-51-Roosevelt-Avenue/" target="_blank" rel="noopener">打开 B Square Realty 原房源</a></div></article>
+
+<article class="card" data-type="retail" data-price="28000" data-text="36-29 31 main st flushing 法拉盛 缅街 店面 出租">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e2e6ef"/><rect y="112" width="400" height="38" fill="#666e7d"/><rect x="45" y="18" width="95" height="94" fill="#8fa9c2"/><rect x="155" y="8" width="95" height="104" fill="#7590ab"/><rect x="265" y="24" width="95" height="88" fill="#9db4c6"/><rect x="60" y="78" width="65" height="34" fill="#fdf0d3"/><rect x="280" y="78" width="65" height="34" fill="#fdf0d3"/></svg><span class="area">法拉盛 · Main St</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">$28,000<small> /月</small></div><div class="addr"><span class="alab">地址</span>36-29/31 Main St, Flushing, NY 11354</div><div class="spec">一楼 3,620 平方英尺 + 地下室 2,146 平方英尺 · 门面 36 尺 · 带餐饮燃气和冷库</div><div class="tags"><span class="t" style="font-weight:700">类型 · 临街店面</span><span class="t">经纪挂牌 LoopNet</span></div><div class="why"><b>华人为什么想接：</b>缅街最旺的一段，36 尺大门面带燃气冷库，做超市、餐馆、药房都合适。</div><a class="btn" href="https://www.loopnet.com/Listing/36-29-31-Main-St-Flushing-NY/28201072/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="small" data-price="120000" data-text="flushing 法拉盛 11354 奶茶 甜品 转让 地址未公开">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">法拉盛 · 11354 · 地址未公开</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$120,000<small> 转让价 · 月租约 $4,700</small></div><div class="addr"><span class="alab">地址</span>Flushing 奶茶甜品店, NY 11354 · 地址未公开（电话问）</div><div class="spec">约 1,350 平方英尺 · 设备全套 · 租约到 2028 年 3 月，带 5 年续约</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 Coldwell Banker</span></div><div class="why"><b>华人为什么想接：</b>奶茶甜品是华人年轻人创业首选，设备全套、租约带续约，接手就能做。</div><a class="btn" href="https://www.coldwellbankerhomes.com/ny/flushing/address-not-provided/pid_74831030/" target="_blank" rel="noopener">打开 Coldwell Banker 原房源</a></div></article>
+
+<article class="card" data-type="mixed" data-price="1268000" data-text="199-05 32nd ave flushing 法拉盛 整栋 出售 下店上宅">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e8e2d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="130" y="18" width="140" height="94" fill="#d8c9a3"/><rect x="130" y="62" width="140" height="18" fill="#9c2b1e"/><rect x="150" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="222" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="150" y="88" width="40" height="24" fill="#bcd6e8"/><rect x="215" y="86" width="30" height="26" fill="#6b4a2f"/></svg><span class="area">法拉盛</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">整栋出售</span><div class="price">$1,268,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>199-05 32nd Ave, Flushing, NY 11358</div><div class="spec">一楼零售 + 全地下室，二楼 3 房 2 浴 · 用地 C1-2，商住混合（Mixed Use）</div><div class="tags"><span class="t" style="font-weight:700">类型 · 整栋</span><span class="t">经纪挂牌 Zillow</span></div><div class="note">提醒：2026-10-29 上架，刚更新过。</div><div class="why"><b>华人为什么想接：</b>法拉盛下店上宅经典款，楼下收租楼上自住，一栋解决生意和住房。</div><a class="btn" href="https://www.zillow.com/homedetails/199-05-32nd-Ave-Flushing-NY-11358/2056635917_zpid/" target="_blank" rel="noopener">打开 Zillow 原房源</a></div></article>
+
+<article class="card" data-type="mixed" data-price="5490000" data-text="3541 156th st flushing 法拉盛 整栋 出售 nnn">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e8e2d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="130" y="18" width="140" height="94" fill="#d8c9a3"/><rect x="130" y="62" width="140" height="18" fill="#9c2b1e"/><rect x="150" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="222" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="150" y="88" width="40" height="24" fill="#bcd6e8"/><rect x="215" y="86" width="30" height="26" fill="#6b4a2f"/></svg><span class="area">法拉盛</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">整栋出售</span><div class="price">$5,490,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>3541 156th St, Flushing, NY 11354</div><div class="spec">2 层 + 地下室 7,259 平方英尺 · 10 个车位 · 2016 年建 · 现租户 NNN 月租 $27,500，余约 7 个月租约，成交空置交付</div><div class="tags"><span class="t" style="font-weight:700">类型 · 整栋</span><span class="t">经纪挂牌 Crexi</span></div><div class="note">提醒：2026-11-17 上架，本节最新。</div><div class="why"><b>华人为什么想接：</b>法拉盛 2016 年新楼带 10 车位，面积和停车都够做大型生意或机构。</div><a class="btn" href="http://crexi.com/properties/2810305/new-york-3541-156th-street" target="_blank" rel="noopener">打开 Crexi 原房源</a></div></article>
+
+</div></section>
+
+<!-- 皇后区其他 -->
+<section data-sec="queens"><div class="sec-head"><h2>皇后区其他（32 套）</h2><p>Elmhurst、Jackson Heights、Astoria、Corona、Jamaica、Long Island City、Woodside、Sunnyside、Richmond Hill、Bellerose、College Point、Maspeth、Forest Hills 等皇后区除法拉盛外的盘。节内先按类型排，同类型按价格从低到高。</p></div><div class="grid">
+
+<article class="card" data-type="gas" data-price="700000" data-text="queens 加油站 便利店 三明治 加盟 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dbe7ee"/><rect y="110" width="400" height="40" fill="#6b7a6e"/><rect x="40" y="30" width="200" height="14" fill="#9c2b1e"/><rect x="55" y="44" width="14" height="66" fill="#5a6a60"/><rect x="210" y="44" width="14" height="66" fill="#5a6a60"/><rect x="90" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="150" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="265" y="38" width="95" height="72" fill="#c49a68"/><rect x="265" y="38" width="95" height="16" fill="#74503a"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">出售转让</span><div class="price">$700,000<small> 转让价 · 库存 $110,000 另计</small></div><div class="addr"><span class="alab">地址</span>Queens 品牌加油站 · 地址保密（接洽后经纪给址）</div><div class="spec">品牌站 + 大便利店 + 三明治加盟店 · 1991 年开业 · 甩手经营</div><div class="spec">卖方口径：月卖油 80,000+ 加仑，便利店月销 $70,000+，彩票佣金 $10,000+/月，加盟店净 $6,000+/月，现金流 $250,000/年，营收 $3,435,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 加油站</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="warn">⚠️ 抓取较旧（5 月），先点链接确认还在不在、价格有没有变。</div><div class="why"><b>华人为什么想接：</b>油、电、吃三样收入叠在一起，甩手经营不用天天守店，是华人最认的加油站盘型。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/absentee-operated-gas-station-for-sale/2470626/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="gas" data-price="2350000" data-text="219-25 merrick blvd jamaica 加油站 汽修 出售">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dbe7ee"/><rect y="110" width="400" height="40" fill="#6b7a6e"/><rect x="40" y="30" width="200" height="14" fill="#9c2b1e"/><rect x="55" y="44" width="14" height="66" fill="#5a6a60"/><rect x="210" y="44" width="14" height="66" fill="#5a6a60"/><rect x="90" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="150" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="265" y="38" width="95" height="72" fill="#c49a68"/><rect x="265" y="38" width="95" height="16" fill="#74503a"/></svg><span class="area">Jamaica</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">物业出售</span><div class="price">$2,350,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>219-25 Merrick Blvd, Jamaica, NY 11413</div><div class="spec">建筑 3,782 平方英尺 · 地 8,110 平方英尺 · 经营中加油站 + 汽修，连地连楼一起卖</div><div class="tags"><span class="t" style="font-weight:700">类型 · 加油站</span><span class="t">经纪 RK Capital</span></div><div class="why"><b>华人为什么想接：</b>连地连楼的加油站很少见，买下来地和楼都是自己的，不怕租约到期被赶。</div><a class="btn" href="https://www.loopnet.com/Listing/219-25-Merrick-Blvd-Jamaica-NY/40405910/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="gas" data-price="4599000" data-text="39-04 skillman ave sunnyside 加油站 便利店 出售">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dbe7ee"/><rect y="110" width="400" height="40" fill="#6b7a6e"/><rect x="40" y="30" width="200" height="14" fill="#9c2b1e"/><rect x="55" y="44" width="14" height="66" fill="#5a6a60"/><rect x="210" y="44" width="14" height="66" fill="#5a6a60"/><rect x="90" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="150" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="265" y="38" width="95" height="72" fill="#c49a68"/><rect x="265" y="38" width="95" height="16" fill="#74503a"/></svg><span class="area">Sunnyside</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">物业出售</span><div class="price">$4,599,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>39-04 Skillman Ave, Sunnyside, NY 11104</div><div class="spec">建筑 3,241 平方英尺 · 角位 · 加油站带便利店已出租 + 变速箱维修店出租，双租户收租</div><div class="tags"><span class="t" style="font-weight:700">类型 · 加油站</span><span class="t">经纪 Capri Jet Realty</span></div><div class="warn">⚠️ 抓取较旧，先点链接复核还在不在。</div><div class="why"><b>华人为什么想接：</b>两个租户已经在付租，买下来先收租，适合想稳收租金的买家。</div><a class="btn" href="https://www.murphyrealtygrp.com/listing/963735-39-04-skillman-avenue-sunnyside-ny-11104/brochure" target="_blank" rel="noopener">打开原房源（售楼书）</a></div></article>
+
+<article class="card" data-type="laundry" data-price="300000" data-text="astoria 洗衣房 新装修">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">Astoria</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$300,000<small> 转让价 · 月租 $4,500</small></div><div class="addr"><span class="alab">地址</span>Astoria 洗衣房 · 地址未公开（电话问）</div><div class="spec">14 洗 + 14 烘，Huebsch 全投币 · 设备估值 $65,000–85,000 · 新装修 · 经营 25 年老店</div><div class="spec">卖方口径：营收约 $150,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>25 年老店客源稳，刚装修完不用再投装修钱，接手就能营业。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/astoria-laundromat-newly-renovated-ny/2522558/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="laundry" data-price="335000" data-text="college point 大学点 洗衣 场地">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">College Point 大学点</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让（场地，不带机器）</span><div class="price">$335,000<small> 转让价 · 月租 $20,300 NNN + 税 $2,750</small></div><div class="addr"><span class="alab">地址</span>College Point 大型洗衣场地 · 地址未公开（电话问）</div><div class="spec">6,200 平方英尺 + 停车场可停 15 车 · 水电燃气接口现成，可装 134 台机（机器自备）· 房东给 20 年租约</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="warn">⚠️ 页面写的预计收入是预估数，不是现在的营业额。月租两万多，只推有实力的客户。</div><div class="why"><b>华人为什么想接：</b>大学点少见的大场地加 20 年长约，适合想自己装新机、做大型旗舰洗衣房的行家。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/hookup-laundromat-134-machine-15-parking-20yr-lease-college-point/2525302/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="laundry" data-price="798000" data-text="queens 干洗厂 干洗 退休">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">Queens</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$798,000<small> 转让价 · 可卖方融资</small></div><div class="addr"><span class="alab">地址</span>Queens 干洗厂 · 地址未公开（电话问）</div><div class="spec">干洗、裁缝、衬衫一体，不外包 · 经营 35 年，退休出让 · 长租约可谈</div><div class="spec">卖方口径：现金流 $229,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是干洗类列表页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>干洗是华人传统强项生意，35 年老厂单源稳，还能卖方融资分期付。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/dry-cleaners-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 列表（页内找该条）</a></div></article>
+
+<article class="card" data-type="laundry" data-price="2100000" data-text="richmond hill 洗衣房 dexter 24小时 备选">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">Richmond Hill · 备选</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让 · 备选</span><div class="price">$2,100,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Richmond Hill 大型洗衣房 · 地址未公开（电话问）</div><div class="spec">120 台 Dexter 机器 · 24 小时 · 甩手经营</div><div class="spec">卖方口径：现金流 $300,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span><span class="t backup">备选 · 大盘</span></div><div class="note">提醒：链接是 Queens 洗衣类目页，打开后看置顶那一条。</div><div class="why"><b>华人为什么想接：</b>120 台机的大盘子，24 小时甩手，适合有资金想买现金流的投资者。</div><a class="btn" href="https://www.bizbuysell.com/new-york/queens-county/laundromats-and-coin-laundry-businesses-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 列表（置顶条）</a></div></article>
+
+<article class="card" data-type="car" data-price="0" data-text="4901 northern blvd lic 长岛市 汽修 场地 出租">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Long Island City</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">场地出租</span><div class="price">月租面议<small> Upon Request · NNN</small></div><div class="addr"><span class="alab">地址</span>4901 Northern Blvd, Long Island City, NY 11101</div><div class="spec">建筑 2,000 平方英尺 + 停车 3,200 平方英尺 · 3 工位 · 带小超市和办公室 · 原加油站加汽修场地</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪 Kaplon-Belo</span></div><div class="note">提醒：2026-11-23 刚更新，是这一类里最新的一条。</div><div class="why"><b>华人为什么想接：</b>Northern Blvd 车流主干道，原来就是加油站汽修场地，改起来最省事。</div><a class="btn" href="https://www.loopnet.com/Listing/4901-Northern-Blvd-Long-Island-City-NY/43158318/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="car" data-price="315000" data-text="queens 老牌修车铺 拖车 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$315,000<small> 转让价 · 卖家融资</small></div><div class="addr"><span class="alab">地址</span>Queens 老牌修车铺 · 地址保密（接洽后经纪给址）</div><div class="spec">1,800 平方英尺车间，2 台举升机 + 1,400 平方英尺院子 · 含修车、车行、拖车三张执照 + 2019 GMC 拖车 · 开业 9 年</div><div class="spec">卖方口径：现金流 $80,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪挂牌 BizBuySell</span><span class="t">本类门槛最低</span></div><div class="why"><b>华人为什么想接：</b>三张执照加拖车全打包，还能卖家融资，是汽修类里入场最便宜的一套。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/established-auto-repair-shop-with-growth-potential/2564923/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="car" data-price="385000" data-text="queens 轮胎 修车 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$385,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Queens 轮胎修车店 · 地址保密（接洽后经纪给址）</div><div class="spec">轮胎 + 修车 · 经营 18 年 · 卖方口径：2025 年营收 $700,000，现金流 $180,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是 Astoria 汽修类目页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>轮胎是复购刚需，18 年老店客源稳，现金流数字在同类里算高的（仍要核账）。</div><a class="btn" href="https://www.bizbuysell.com/new-york/astoria/auto-repair-and-service-shops-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 类目页（页内找该条）</a></div></article>
+
+<article class="card" data-type="car" data-price="450000" data-text="corona 修车铺 验车站 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Corona · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$450,000<small> 转让价 · 月租 $13,800，年涨 3.5% · 只收现金</small></div><div class="addr"><span class="alab">地址</span>Corona 修车铺 · 地址保密（接洽后经纪给址） · 近 I-495</div><div class="spec">约 5,400 平方英尺 · 4 台举升机 · 带纽约州验车站资格 · 设备全含 · 租约 5+3 年</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>验车站资格最值钱，设备全包，接手当天就能开工赚钱。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/auto-repair-shop-for-sale-in-queens-new-york/2450762/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="car" data-price="595000" data-text="jamaica queens blvd 钣金 碰撞 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Jamaica · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$595,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Jamaica Queens Blvd 钣金碰撞店 · 地址保密（接洽后经纪给址）</div><div class="spec">钣金碰撞专营 · 经营 40 多年 · 卖方口径：年净利约 $260,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是 Queens 汽修类目页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>40 多年的钣金老店，保险公司单源和口碑都是现成的。</div><a class="btn" href="https://www.bizbuysell.com/new-york/queens-county/auto-repair-and-service-shops-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 类目页（页内找该条）</a></div></article>
+
+<article class="card" data-type="car" data-price="5000000" data-text="maspeth queens 洗车 修车 轮胎 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e6e0d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="30" y="55" width="150" height="55" rx="10" fill="#7e9bb0"/><rect x="45" y="42" width="90" height="30" rx="10" fill="#5f8299"/><circle cx="65" cy="112" r="13" fill="#2e2a26"/><circle cx="145" cy="112" r="13" fill="#2e2a26"/><rect x="215" y="48" width="60" height="62" fill="#8a4b38"/><rect x="290" y="48" width="60" height="62" fill="#a85b3f"/></svg><span class="area">Maspeth, Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$5,000,000<small> 转让价 · 场地月租 $9,500 + 税约 $70,000/年 · 租约到 2051 年</small></div><div class="addr"><span class="alab">地址</span>Maspeth 洗车 + 修车 + 轮胎三合一 · 地址保密（接洽后经纪给址）</div><div class="spec">7,000 平方英尺 · 125 尺洗车隧道 · 卖方口径：年洗 7 万台，营收 $2,100,000，现金流 $750,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗车汽修</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>洗车修车轮胎三份生意一锅端，租约锁到 2051 年，这种长约大盘很少放出来。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/new-exclusive-renovated-car-wash-in-queens-2801/2471456/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="store" data-price="120000" data-text="4014 82nd st elmhurst 便利店 角位 lotto 啤酒">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">Elmhurst</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$120,000<small> 转让价 · 月租未公开</small></div><div class="addr"><span class="alab">地址</span>4014 82nd St, Elmhurst, NY 11373（角位）</div><div class="spec">店 500 平方英尺 + 地下室 500 平方英尺 · 带 Lotto 彩票和啤酒牌 · 11 年长租约 · 房东急卖</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪 A Class Realty</span><span class="t">本类首推</span></div><div class="warn">⚠️ 上架日期旧（1 月），先点链接或打经纪电话确认还在不在，别直接带客户去。</div><div class="why"><b>华人为什么想接：</b>82 街角位人流旺，彩票啤酒牌齐全，12 万门槛低，是华人最爱接的小店型。</div><a class="btn" href="https://www.thomasjmccarthy.com/listing/955267-4014-82nd-street-elmhurst-ny-11373/brochure" target="_blank" rel="noopener">打开原房源（售楼书）</a></div></article>
+
+<article class="card" data-type="store" data-price="198900" data-text="queens 小超市 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$198,900<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Queens 小超市 · 地址保密（接洽后经纪给址）</div><div class="spec">经营 6 年 · 卖方口径：现金流 $120,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是杂货超市列表页，打开后看第 3 条。</div><div class="why"><b>华人为什么想接：</b>20 万以内、经营 6 年的小超市，夫妻店模式最适合华人家庭接手。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/grocery-stores-and-supermarkets-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 列表（第 3 条）</a></div></article>
+
+<article class="card" data-type="store" data-price="200000" data-text="astoria deli 杂货 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">Astoria · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$200,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Astoria 大型 deli 杂货店 · 地址保密（接洽后经纪给址）</div><div class="spec">彩票、香烟、啤酒全牌照</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是杂货超市列表页，打开后翻到第 40 条找这一家。</div><div class="why"><b>华人为什么想接：</b>三张牌全齐的 deli 不用自己跑牌照，接手就能卖高毛利品类。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/grocery-stores-and-supermarkets-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 列表（第 40 条）</a></div></article>
+
+<article class="card" data-type="store" data-price="250000" data-text="queens deli 小超市 冷库 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$250,000<small> 转让价 · 月租 $15,300</small></div><div class="addr"><span class="alab">地址</span>Queens deli 加小超市 · 地址保密（接洽后经纪给址）</div><div class="spec">约 5,500 平方英尺 · 彩票、啤酒、香烟全牌，香烟牌可过户 · 步入式冷库</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪挂牌 BizQuest</span></div><div class="warn">⚠️ 抓取较旧，先点链接复核还在不在。</div><div class="why"><b>华人为什么想接：</b>5,500 尺带冷库能囤货，香烟牌能过户是最难得的一点。</div><a class="btn" href="https://www.bizquest.com/business-for-sale/deli-and-mini-mart-for-sale-in-queens-county-new-york/BW2481750/" target="_blank" rel="noopener">打开 BizQuest 原房源</a></div></article>
+
+<article class="card" data-type="store" data-price="450000" data-text="jackson heights deli 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">Jackson Heights · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$450,000<small> 转让价 FIRM · 月租 $8,000</small></div><div class="addr"><span class="alab">地址</span>Jackson Heights deli · 地址保密（接洽后经纪给址）</div><div class="spec">卖方口径：周销 $25,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是餐饮列表页第 5 页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>周销两万五的 deli 流水实打实，Jackson Heights 人口密、客流稳。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/restaurants-and-food-established-businesses-for-sale/5/" target="_blank" rel="noopener">打开 BizBuySell 列表（页内找该条）</a></div></article>
+
+<article class="card" data-type="food" data-price="15000" data-text="74-10 broadway elmhurst 餐馆 店面 出租 排油烟">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">Elmhurst · Broadway</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">$15,000<small> /月</small></div><div class="addr"><span class="alab">地址</span>74-10 Broadway, Elmhurst, NY 11373</div><div class="spec">一楼 1,000 平方英尺，40 尺门面 + 地下室 600 平方英尺 · 前餐馆，有排油烟和燃气 · 设备自备</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 Weichert</span></div><div class="why"><b>华人为什么想接：</b>正对 74 街地铁枢纽站口，排油烟现成，做餐馆省下最贵的一笔装修。</div><a class="btn" href="https://WWW.WEICHERT.COM/135353968/" target="_blank" rel="noopener">打开 Weichert 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="19000" data-text="83-17 broadway elmhurst 餐馆 店面 出租 大型">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">Elmhurst · Broadway</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">$19,000<small> /月</small></div><div class="addr"><span class="alab">地址</span>83-17 Broadway, Elmhurst, NY 11373</div><div class="spec">餐馆空间约 8,600 平方英尺 · 带地下室、夹层和备餐间</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 Weichert</span></div><div class="why"><b>华人为什么想接：</b>8,600 尺大场子在 Elmhurst 很少见，适合做大型中餐或宴会型餐馆。</div><a class="btn" href="https://www.weichert.com/138795481/" target="_blank" rel="noopener">打开 Weichert 原房源</a></div></article>
+
+<article class="card" data-type="food" data-price="36700" data-text="87-10 northern blvd jackson heights 餐馆 店面 出租 角位">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">Jackson Heights</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">约 $36,700<small> /月 · $100/平方英尺/年 NNN，4,400 平方英尺折算，另加税费</small></div><div class="addr"><span class="alab">地址</span>87-10 Northern Blvd, Jackson Heights, NY 11372</div><div class="spec">4,400 平方英尺 · 角位双门脸 · 现成排风、燃气、冷库、卸货口 · 带代客泊车</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 Showcase</span></div><div class="why"><b>华人为什么想接：</b>角位双门脸曝光最好，厨房硬件全现成，大餐馆接手不用大改。</div><a class="btn" href="https://images1.showcase.com/d2/-lUD3AKieapA_KJDEUJBA-ww0p9BG04Dlcq0o9yusIM/document.pdf" target="_blank" rel="noopener">打开原房源（售楼书）</a></div></article>
+
+<article class="card" data-type="retail" data-price="4845" data-text="2311 31st st astoria 店面 出租 新楼 地铁">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e2e6ef"/><rect y="112" width="400" height="38" fill="#666e7d"/><rect x="45" y="18" width="95" height="94" fill="#8fa9c2"/><rect x="155" y="8" width="95" height="104" fill="#7590ab"/><rect x="265" y="24" width="95" height="88" fill="#9db4c6"/></svg><span class="area">Astoria</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">约 $4,845<small> /月（折算数）· 原标 $77/平方英尺/年，755 平方英尺</small></div><div class="addr"><span class="alab">地址</span>2311 31st St, Astoria, NY 11105</div><div class="spec">755 平方英尺 · 新楼底层 · 紧邻 Ditmars 地铁站</div><div class="tags"><span class="t" style="font-weight:700">类型 · 临街店面</span><span class="t">经纪挂牌 LoopNet</span></div><div class="why"><b>华人为什么想接：</b>新楼门面形象好、地铁口人流稳，适合做品牌小店或连锁加盟点。</div><a class="btn" href="https://www.loopnet.com/Listing/2311-31st-St-Astoria-NY/42149582/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="retail" data-price="7000" data-text="83-08 broadway elmhurst 店面 出租">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e2e6ef"/><rect y="112" width="400" height="38" fill="#666e7d"/><rect x="45" y="18" width="95" height="94" fill="#8fa9c2"/><rect x="155" y="8" width="95" height="104" fill="#7590ab"/><rect x="265" y="24" width="95" height="88" fill="#9db4c6"/></svg><span class="area">Elmhurst · Broadway</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">约 $7,000<small> /月（折算数）· 原标 $84/平方英尺/年，1,000 平方英尺</small></div><div class="addr"><span class="alab">地址</span>83-08 Broadway, Elmhurst, NY 11373</div><div class="spec">1,000 平方英尺店面 · Broadway 华人商圈</div><div class="tags"><span class="t" style="font-weight:700">类型 · 临街店面</span><span class="t">经纪挂牌 LoopNet</span></div><div class="why"><b>华人为什么想接：</b>Broadway 是 Elmhurst 华人消费主街，1,000 尺做奶茶、面包、零售都刚好。</div><a class="btn" href="https://www.loopnet.com/Listing/8308-Broadway-Flushing-NY/41056698/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="retail" data-price="18000" data-text="166-12 166-14 jamaica ave jamaica 店面 出租 房东 facebook">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e2e6ef"/><rect y="112" width="400" height="38" fill="#666e7d"/><rect x="45" y="18" width="95" height="94" fill="#8fa9c2"/><rect x="155" y="8" width="95" height="104" fill="#7590ab"/><rect x="265" y="24" width="95" height="88" fill="#9db4c6"/><rect x="60" y="78" width="65" height="34" fill="#fdf0d3"/><rect x="280" y="78" width="65" height="34" fill="#fdf0d3"/></svg><span class="area">Jamaica · Jamaica Ave</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">店面出租</span><div class="price">$18,000<small> /月（1,600 平方英尺 + 地下室）· 另一间 $15,000/月（1,200 平方英尺 + 地下室）</small></div><div class="addr"><span class="alab">地址</span>166-12 &amp; 166-14 Jamaica Ave, Jamaica, NY 11432</div><div class="spec">两间相邻店面，各带地下室，可分租可合租</div><div class="tags"><span class="t" style="font-weight:700">类型 · 临街店面</span><span class="t">来源 Facebook 帖</span></div><div class="warn">⚠️ 帖子称可直接跟房东谈，但发帖的是营销账号，身份还没核实，只能按「帖子称可直谈房东」理解，联系时先核对方身份再谈钱。帖子是 2026-12-01 当天新发的。</div><div class="why"><b>华人为什么想接：</b>Jamaica Ave 主街两间连着的店面带地下室，做超市或餐馆能打通一起用。</div><a class="btn" href="https://www.facebook.com/MultiTalentedKadij/posts/pfbid02cZf3pQyNECAfyNCgkZM2RnZYtdMtBMZT7pxk3ktwoLXdwMQtUmTXf8E89dmkMfE7l" target="_blank" rel="noopener">打开 Facebook 原帖</a></div></article>
+
+<article class="card" data-type="small" data-price="65000" data-text="24825 union turnpike bellerose 美容 美发 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">Bellerose</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$65,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>24825 Union Turnpike, Bellerose, NY 11426（美容美发）</div><div class="spec">9 年租约剩 3 年 · 半托管经营</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 B Square Realty</span></div><div class="note">提醒：2026-11-23 更新，是本节最新的一条。</div><div class="why"><b>华人为什么想接：</b>6.5 万半托管，适合想兼职经营、慢慢入行的买家。</div><a class="btn" href="https://bsquarerealty.com/listing/1075372/Bellerose/24825-Union-Turnpike/" target="_blank" rel="noopener">打开 B Square Realty 原房源</a></div></article>
+
+<article class="card" data-type="small" data-price="75000" data-text="81-07 37th ave jackson heights 美容 美发 美甲 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">Jackson Heights</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$75,000<small> 转让价 · 月租 $6,180 + 水电</small></div><div class="addr"><span class="alab">地址</span>81-07 37th Ave, Jackson Heights, NY 11372（美容美发）</div><div class="spec">1,200 平方英尺 · 7 个造型位，5 名发型师在职 · 美甲位出租另收 $300/周</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌（售楼书）</span></div><div class="warn">⚠️ 抓取较旧，先确认还在不在。</div><div class="why"><b>华人为什么想接：</b>发型师团队现成，美甲位还能分租收钱，一家店两份收入。</div><a class="btn" href="https://www.thomasjmccarthy.com/listing/989981-81-07-37th-avenue-jackson-heights-ny-11372/brochure" target="_blank" rel="noopener">打开原房源（售楼书）</a></div></article>
+
+<article class="card" data-type="small" data-price="150000" data-text="queens 美甲店 地址保密 保密协议 两价">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">Queens · 地址保密</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$150,000<small> 转让价（见下方两价提醒）</small></div><div class="addr"><span class="alab">地址</span>Queens 美甲店 · 地址保密（接洽后经纪给址）</div><div class="spec">卖方口径：现金流 $140,000 · 卖家融资，50% 首付可谈</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 BusinessesForSale</span></div><div class="warn">⚠️ 两价打架：本平台标 $150,000，另一平台同编号曾标 $240,000。转介前必须先跟经纪核现价，到底哪个价为准。</div><div class="why"><b>华人为什么想接：</b>美甲是华人最经典的小生意，这家还能卖家融资，首付压力小一半。</div><a class="btn" href="https://us.businessesforsale.com/us/established-queens-nail-salon-opportunity.aspx" target="_blank" rel="noopener">打开 BusinessesForSale 原房源</a></div></article>
+
+<article class="card" data-type="small" data-price="150000" data-text="jamaica 99美分店 香烟牌 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">Jamaica · 地址只到区</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$150,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Jamaica 99 美分店 · 地址未公开（电话问）</div><div class="spec">带香烟牌 · 经营 20 年老店</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是 Queens 零售类目页第 1 页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>99 美分店是华人夫妻店经典款，带香烟牌、20 年老客源，进货渠道都现成。</div><a class="btn" href="https://www.bizbuysell.com/new-york/queens-county/retail-businesses-for-sale/1/" target="_blank" rel="noopener">打开 BizBuySell 类目页（页内找该条）</a></div></article>
+
+<article class="card" data-type="small" data-price="1500000" data-text="queens 面包房 咖啡 老字号 转让 地址未公开">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">Queens · 地址未公开</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$1,500,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>Queens 60 年老字号面包房咖啡店 · 地址未公开（电话问）</div><div class="spec">60 年老字号 · 卖方口径：现金流 $487,719</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 BizBuySell</span><span class="t">大盘 · 单独跟进</span></div><div class="note">提醒：链接是 Queens Village 面包房类目页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>60 年品牌本身就是资产，适合有资金、想买老字号招牌的买家单独谈。</div><a class="btn" href="https://www.bizbuysell.com/new-york/queens-village/bakeries-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 类目页（页内找该条）</a></div></article>
+
+<article class="card" data-type="mixed" data-price="999000" data-text="10717 metropolitan ave forest hills 整栋 出售 下店上住">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e8e2d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="130" y="18" width="140" height="94" fill="#d8c9a3"/><rect x="130" y="62" width="140" height="18" fill="#9c2b1e"/><rect x="150" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="222" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="150" y="88" width="40" height="24" fill="#bcd6e8"/><rect x="215" y="86" width="30" height="26" fill="#6b4a2f"/></svg><span class="area">Forest Hills</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">整栋出售</span><div class="price">$999,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>10717 Metropolitan Ave, Forest Hills, NY 11375</div><div class="spec">2 层 2,176 平方英尺 · 一楼商业空置 + 二楼 studio · 整栋空置交付 · 用地 R3-2，下店上住</div><div class="tags"><span class="t" style="font-weight:700">类型 · 整栋</span><span class="t">经纪挂牌 LoopNet</span><span class="t">百万以下门槛最低</span></div><div class="why"><b>华人为什么想接：</b>100 万以下买整栋，下楼开店上楼住，华人最经典的买法，这套门槛最低。</div><a class="btn" href="https://www.loopnet.com/Listing/10717-Metropolitan-Ave-Forest-Hills-NY/40926435/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="mixed" data-price="1675000" data-text="109-08 northern blvd corona 整栋 出售">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e8e2d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="130" y="18" width="140" height="94" fill="#d8c9a3"/><rect x="130" y="62" width="140" height="18" fill="#9c2b1e"/><rect x="150" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="222" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="150" y="88" width="40" height="24" fill="#bcd6e8"/><rect x="215" y="86" width="30" height="26" fill="#6b4a2f"/></svg><span class="area">Corona</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">整栋出售</span><div class="price">$1,675,000<small> 售价</small></div><div class="addr"><span class="alab">地址</span>109-08 Northern Blvd, Corona, NY 11368</div><div class="spec">3 层 3,226 平方英尺 · 2 个商业 + 2 个住宅单元 · 用地 R6A/C2-4 · 有增建潜力</div><div class="spec">页面写的 projected NOI $140,079 是<b>预测数</b>，不是现在的实际收租，谈价时别当现收益算。</div><div class="tags"><span class="t" style="font-weight:700">类型 · 整栋</span><span class="t">经纪挂牌 LoopNet</span></div><div class="why"><b>华人为什么想接：</b>四个单元分散风险，紧挨法拉盛生活圈，还能增建，适合长线持有。</div><a class="btn" href="https://www.loopnet.com/Listing/109-08-Northern-Blvd-Corona-NY/42341208/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+<article class="card" data-type="mixed" data-price="1699999" data-text="16007 hillside ave jamaica 整栋 出售">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#e8e2d2"/><rect y="112" width="400" height="38" fill="#6e6a5e"/><rect x="130" y="18" width="140" height="94" fill="#d8c9a3"/><rect x="130" y="62" width="140" height="18" fill="#9c2b1e"/><rect x="150" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="222" y="30" width="28" height="22" fill="#bcd6e8"/><rect x="150" y="88" width="40" height="24" fill="#bcd6e8"/><rect x="215" y="86" width="30" height="26" fill="#6b4a2f"/></svg><span class="area">Jamaica</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">整栋出售</span><div class="price">$1,699,999<small> 售价</small></div><div class="addr"><span class="alab">地址</span>16007 Hillside Ave, Jamaica, NY 11432</div><div class="spec">3 层 3,300 平方英尺 · 一楼商铺 + 二三楼住宅，已装修、空置 · 后车道 2 个车位</div><div class="tags"><span class="t" style="font-weight:700">类型 · 整栋</span><span class="t">经纪挂牌 LoopNet</span></div><div class="note">提醒：2026-11-12 新上架。</div><div class="why"><b>华人为什么想接：</b>装修好、空置交付，买下来马上能出租或自营，不用等租客搬走。</div><a class="btn" href="https://www.loopnet.com/Listing/16007-Hillside-Ave-Jamaica-NY/43214409/" target="_blank" rel="noopener">打开 LoopNet 原房源</a></div></article>
+
+</div></section>
+
+<!-- 曼哈顿 Manhattan -->
+<section data-sec="manhattan"><div class="sec-head"><h2>曼哈顿 Manhattan（7 套）</h2><p>唐人街、SoHo、下东、Harlem、Washington Heights、Upper West、Midtown、下城等曼哈顿的盘。节内先按类型排，同类型按价格从低到高。</p></div><div class="grid">
+
+<article class="card" data-type="gas" data-price="6100000" data-text="800 st nicholas ave manhattan 曼哈顿 加油站 出售 cbre">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dbe7ee"/><rect y="110" width="400" height="40" fill="#6b7a6e"/><rect x="40" y="30" width="200" height="14" fill="#9c2b1e"/><rect x="55" y="44" width="14" height="66" fill="#5a6a60"/><rect x="210" y="44" width="14" height="66" fill="#5a6a60"/><rect x="90" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="150" y="58" width="34" height="52" rx="4" fill="#e8e3c8"/><rect x="265" y="38" width="95" height="72" fill="#c49a68"/><rect x="265" y="38" width="95" height="16" fill="#74503a"/></svg><span class="area">曼哈顿 · 10031</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">物业出售</span><div class="price">$6,100,000<small> 售价 · 卖方口径回报 5.0%</small></div><div class="addr"><span class="alab">地址</span>800 St Nicholas Ave, Manhattan, NY 10031</div><div class="spec">6 支油枪 + 便利店 + 汽修 2 工位 · NNN 长租到 2033 年、每年涨 2% · 整街区地块</div><div class="tags"><span class="t" style="font-weight:700">类型 · 加油站</span><span class="t">经纪 CBRE 独家</span></div><div class="warn">⚠️ 售楼书约一年前出的，必须先跟 CBRE 再确认价格和租约现状，别按旧售楼书谈。</div><div class="why"><b>华人为什么想接：</b>曼哈顿整街区的加油站地块，长租约锁到 2033 年，收租稳、地段稀缺。</div><a class="btn" href="https://images1.showcase.com/d2/fdZ0kgacgx6dii-tQDrup9lGQHzGh9lvCQyzlDhMZPY/document.pdf" target="_blank" rel="noopener">打开原房源（CBRE 售楼书）</a></div></article>
+
+<article class="card" data-type="laundry" data-price="172400" data-text="manhattan 曼哈顿 upper west 10024 干洗 代洗 broadway">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">曼哈顿 · Upper West</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$172,400<small> 转让价 · 月租 $7,800 含税和水电</small></div><div class="addr"><span class="alab">地址</span>Manhattan Upper West 干洗代洗店, NY 10024 · 地址未公开（电话问）</div><div class="spec">750 平方英尺地面层 · Broadway 沿线 · 租约剩 8 年</div><div class="spec">卖方口径：现金流 $76,008</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="note">提醒：链接是列表页，打开后翻到第 3 页找这一条。</div><div class="why"><b>华人为什么想接：</b>上西 Broadway 富人区干洗客单价高，17 万出头就能进曼哈顿。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/service-businesses-for-sale/3/" target="_blank" rel="noopener">打开 BizBuySell 列表（页内找该条）</a></div></article>
+
+<article class="card" data-type="laundry" data-price="239400" data-text="manhattan 曼哈顿 washington heights 10032 洗衣房">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#dcebe4"/><rect y="112" width="400" height="38" fill="#7d968a"/><rect x="35" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="61" cy="74" r="17" fill="#9fc3d8"/><rect x="100" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="126" cy="74" r="17" fill="#9fc3d8"/><rect x="165" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="191" cy="74" r="17" fill="#9fc3d8"/><rect x="230" y="42" width="52" height="70" rx="6" fill="#fff"/><circle cx="256" cy="74" r="17" fill="#9fc3d8"/><rect x="300" y="30" width="70" height="82" fill="#c49a68"/></svg><span class="area">曼哈顿 · Washington Heights</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$239,400<small> 转让价 · 月租 $6,000 · 只收现金</small></div><div class="addr"><span class="alab">地址</span>Manhattan Washington Heights 洗衣房, NY 10032 · 地址未公开（电话问）</div><div class="spec">1,150 平方英尺 · 50 台机（26 洗 24 烘，机龄 20 年）· 租约剩 7 年，可谈到 20 年</div><div class="spec">卖方口径：现金流 $71,150，营收 $306,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 洗衣房</span><span class="t">经纪挂牌 BizBuySell</span></div><div class="why"><b>华人为什么想接：</b>曼哈顿 50 台机的大店只要 24 万，租约还能谈到 20 年，长做划算。</div><a class="btn" href="https://www.bizbuysell.com/business-opportunity/laundromat-w-i-50-machines-in-manhattan-ny-10032/2464287/" target="_blank" rel="noopener">打开 BizBuySell 原房源</a></div></article>
+
+<article class="card" data-type="store" data-price="358000" data-text="216 centre st manhattan 曼哈顿 唐人街 chinatown 果蔬 批发">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">曼哈顿 · 唐人街</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$358,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>216 Centre St Unit 1FL, Manhattan, NY 10013（唐人街）</div><div class="spec">果蔬批发兼零售 · 店 800+ 平方英尺 + 600 平方英尺冷库 · 老板退休出让</div><div class="spec">卖方口径：年销约 $1,200,000，月净利约 $30,000</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪 E Realty · Carol Jia</span><span class="t">华人适配最高</span></div><div class="why"><b>华人为什么想接：</b>就在唐人街，批发带零售双渠道，华人果蔬生意最对口的一家。</div><a class="btn" href="https://kellernewyork.com/property/OK1059379/216-centre-street-unit-1fl-new-york-manhattan-ny-10013" target="_blank" rel="noopener">打开原房源</a></div></article>
+
+<article class="card" data-type="store" data-price="380000" data-text="east harlem 便利店 deli 备选 地址保密">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#efe6d2"/><rect y="112" width="400" height="38" fill="#7a7264"/><rect x="70" y="28" width="260" height="84" fill="#c49a68"/><rect x="70" y="28" width="260" height="20" fill="#9c2b1e"/><rect x="90" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="240" y="60" width="70" height="52" fill="#bcd6e8"/><rect x="175" y="66" width="50" height="46" fill="#6b4a2f"/></svg><span class="area">East Harlem · 地址保密 · 备选</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让 · 备选</span><div class="price">$380,000<small> 转让价</small></div><div class="addr"><span class="alab">地址</span>East Harlem 便利店 deli · 地址保密（接洽后经纪给址）</div><div class="spec">卖方口径：现金流 $169,225</div><div class="tags"><span class="t" style="font-weight:700">类型 · 便利店</span><span class="t">经纪挂牌 BizBuySell</span><span class="t backup">备选</span></div><div class="note">提醒：链接是杂货超市列表页，打开后看第 4 条。</div><div class="why"><b>华人为什么想接：</b>现金流数字高（卖方口径，要核账），东哈林住宅密、便利店需求稳。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york/grocery-stores-and-supermarkets-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 列表（第 4 条）</a></div></article>
+
+<article class="card" data-type="food" data-price="40000" data-text="26b elizabeth st manhattan 曼哈顿 唐人街 chinatown 寿司 快餐 转让">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f0e2d4"/><rect y="112" width="400" height="38" fill="#7a6a5e"/><rect x="60" y="26" width="280" height="86" fill="#d9a05b"/><rect x="60" y="26" width="280" height="22" fill="#9c2b1e"/><rect x="80" y="60" width="90" height="52" fill="#bcd6e8"/><rect x="230" y="60" width="90" height="52" fill="#bcd6e8"/></svg><span class="area">曼哈顿 · 唐人街</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$40,000<small> 转让价 · 月租 $7,500 全包 · 新约 5+5 年</small></div><div class="addr"><span class="alab">地址</span>26B Elizabeth St, Manhattan, NY 10013（唐人街）</div><div class="spec">750 平方英尺 + 地下室 · 寿司快餐，现成营业（Turnkey）· 业主健康原因出售</div><div class="tags"><span class="t" style="font-weight:700">类型 · 餐馆</span><span class="t">经纪挂牌 NestApple</span><span class="t">本类门槛最低</span></div><div class="why"><b>华人为什么想接：</b>唐人街里 4 万就能接一家现成小餐馆，是曼哈顿门槛最低的餐饮盘。</div><a class="btn" href="https://www.nestapple.com/listing/26b-elizabeth-street-for-sale-onekey-1128312/" target="_blank" rel="noopener">打开 NestApple 原房源</a></div></article>
+
+<article class="card" data-type="small" data-price="50000" data-text="manhattan 曼哈顿 kips bay 美容 美发 转让 地址未公开">
+<div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#f3e4ec"/><rect y="112" width="400" height="38" fill="#7d6a74"/><rect x="80" y="30" width="240" height="82" fill="#e8b4c8"/><rect x="80" y="30" width="240" height="18" fill="#9c2b1e"/><circle cx="140" cy="80" r="20" fill="#fff"/><circle cx="200" cy="80" r="20" fill="#fff"/><circle cx="260" cy="80" r="20" fill="#fff"/></svg><span class="area">曼哈顿 · Kips Bay · 地址未公开</span><span class="tag">类型示意图 · 非房源实拍</span></div>
+<div class="body"><span class="deal">转让</span><div class="price">$50,000<small> 转让价（含设备家具和租约转让）</small></div><div class="addr"><span class="alab">地址</span>Manhattan Kips Bay 美容美发店 · 地址未公开（电话问）</div><div class="spec">设备家具全含，租约一并转让</div><div class="tags"><span class="t" style="font-weight:700">类型 · 小生意</span><span class="t">经纪挂牌 BizBuySell</span><span class="t">曼哈顿入门级</span></div><div class="note">提醒：链接是曼哈顿美容类目页，打开后在页内找这一条。</div><div class="why"><b>华人为什么想接：</b>5 万进曼哈顿开美发店，设备家具全包，是曼哈顿最便宜的入场券。</div><a class="btn" href="https://www.bizbuysell.com/new-york/new-york-county/beauty-and-personal-care-businesses-for-sale/" target="_blank" rel="noopener">打开 BizBuySell 类目页（页内找该条）</a></div></article>
+
+</div></section>
+
+
+<!-- 按种类看：同一批卡片换一种分节，卡片由脚本移入移出 -->
+<section data-sec="t-gas"><div class="sec-head"><h2>加油站（4 套）</h2><p>按种类看：皇后区和曼哈顿的加油站都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-laundry"><div class="sec-head"><h2>洗衣房和干洗（8 套）</h2><p>按种类看：皇后区和曼哈顿的洗衣房、干洗都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-car"><div class="sec-head"><h2>洗车和汽修（6 套）</h2><p>按种类看：皇后区和曼哈顿的洗车、汽修都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-store"><div class="sec-head"><h2>便利店和小超市（7 套）</h2><p>按种类看：皇后区和曼哈顿的便利店、小超市都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-food"><div class="sec-head"><h2>餐馆（9 套）</h2><p>按种类看：皇后区和曼哈顿的餐馆都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-retail"><div class="sec-head"><h2>临街店面（5 套）</h2><p>按种类看：皇后区和曼哈顿的临街店面都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-small"><div class="sec-head"><h2>小生意转让（7 套）</h2><p>按种类看：皇后区和曼哈顿的小生意转让都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<section data-sec="t-mixed"><div class="sec-head"><h2>商住混合整栋（5 套）</h2><p>按种类看：皇后区和曼哈顿的商住混合整栋都在这一节，节内按价格从低到高。</p></div><div class="grid"></div></section>
+
+<div class="empty" id="empty">没有符合条件的房源，换个筛选或清空搜索试试。</div>
+
+<footer class="foot">
+<p>使用提醒：本页全部房源来自公开平台挂牌，核查日期 2026-12-01。现金流、营业额、净利等数字均为卖方口径、未核账；地址保密的转让盘需签保密协议后由经纪提供门牌。转介前请点原链接复核在架状态和现价，并核使用证（CO）、用地性质（zoning）和牌照过户条件后再谈签约。没看房之前不要给任何人汇款。</p>
+</footer>
+</div>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.card'));
+var sections=[].slice.call(document.querySelectorAll('section[data-sec]'));
+var btns=[].slice.call(document.querySelectorAll('.chipbtn'));
+var q=document.getElementById('q'),sort=document.getElementById('sort'),count=document.getElementById('count'),empty=document.getElementById('empty');
+var filter='all';
+function apply(){
+  var term=(q.value||'').trim().toLowerCase();
+  var visible=0;
+  cards.forEach(function(c){
+    var okF=(filter==='all'||c.getAttribute('data-type')===filter);
+    var okQ=(!term||(c.getAttribute('data-text')||'').toLowerCase().indexOf(term)>-1||c.textContent.toLowerCase().indexOf(term)>-1);
+    var show=okF&&okQ;
+    c.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  sections.forEach(function(s){
+    var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return !c.classList.contains('hidden')});
+    s.classList.toggle('hidden',!any);
+  });
+  empty.style.display=visible?'none':'block';
+  count.textContent='当前显示 '+visible+' / '+cards.length+' 套';
+  if(sort.value!=='def'){
+    sections.forEach(function(s){
+      var grid=s.querySelector('.grid');if(!grid)return;
+      var items=[].slice.call(grid.querySelectorAll('.card'));
+      items.sort(function(a,b){
+        var pa=parseFloat(a.getAttribute('data-price'))||0,pb=parseFloat(b.getAttribute('data-price'))||0;
+        return sort.value==='asc'?pa-pb:pb-pa;
+      });
+      items.forEach(function(it){grid.appendChild(it)});
+    });
+  }
+}
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');filter=b.getAttribute('data-f');apply();})});
+q.addEventListener('input',apply);
+sort.addEventListener('change',apply);
+apply();
+})();
+</script>
+<script>
+(function(){
+var pairs=[["gas","t-gas"],["laundry","t-laundry"],["car","t-car"],["store","t-store"],["food","t-food"],["retail","t-retail"],["small","t-small"],["mixed","t-mixed"]];
+var cards=[],homes=[];
+["flushing","queens","manhattan"].forEach(function(sec){
+  var grid=document.querySelector('section[data-sec="'+sec+'"] .grid');
+  if(!grid)return;
+  [].slice.call(grid.querySelectorAll('.card')).forEach(function(c){cards.push(c);homes.push({card:c,grid:grid});});
+});
+var q=document.getElementById('q');
+function refresh(){if(q){q.dispatchEvent(new Event('input',{bubbles:true}));}}
+function toType(){
+  pairs.forEach(function(p){
+    var grid=document.querySelector('section[data-sec="'+p[1]+'"] .grid');
+    if(!grid)return;
+    var list=cards.filter(function(c){return c.getAttribute('data-type')===p[0];});
+    list.sort(function(a,b){var pa=parseFloat(a.getAttribute('data-price'))||0,pb=parseFloat(b.getAttribute('data-price'))||0;return pa-pb;});
+    list.forEach(function(c){grid.appendChild(c);});
+  });
+  refresh();
+}
+function toRegion(){
+  homes.forEach(function(h){h.grid.appendChild(h.card);});
+  refresh();
+}
+var vbtns=[].slice.call(document.querySelectorAll('.vbtn'));
+vbtns.forEach(function(b){b.addEventListener('click',function(){
+  vbtns.forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');
+  if(b.getAttribute('data-v')==='type'){toType();}else{toRegion();}
+});});
+})();
+</script>
+<script>
+(function(){
+var catbtns=[].slice.call(document.querySelectorAll('.catbtn'));
+function scrollToEl(el){if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}}
+catbtns.forEach(function(b){b.addEventListener('click',function(){
+  catbtns.forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');
+  var cat=b.getAttribute('data-cat');
+  if(cat==='nokey'){scrollToEl(document.getElementById('nokey-top'));return;}
+  if(cat==='owner'){scrollToEl(document.getElementById('owner-top'));return;}
+  if(cat==='all'){
+    var all=document.querySelector('.chipbtn[data-f="all"]');
+    if(all){all.click();}
+    scrollToEl(document.getElementById('nokey-top'));
+    return;
+  }
+  var rv=document.querySelector('.vbtn[data-v="region"]');
+  if(rv&&!rv.classList.contains('on')){rv.click();}
+  var chip=document.querySelector('.chipbtn[data-f="'+cat+'"]');
+  if(chip){chip.click();}
+  scrollToEl(document.querySelector('.tools'));
+});});
+})();
+</script>
+</body>
+</html>
