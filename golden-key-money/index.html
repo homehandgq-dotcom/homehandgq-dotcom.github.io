@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>金钥匙执行收费账</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#211f1a;
+    --muted:#5f5a4f;
+    --faint:#8a8477;
+    --line:#e8e1d3;
+    --line-strong:#d8cdb4;
+    --gold:#a9852f;
+    --gold-dark:#7d621f;
+    --gold-soft:#faf6ec;
+    --gold-mid:#f3ead3;
+    --green:#2f6b4f;
+    --green-soft:#eef6f1;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.65;
+  }
+  a{color:var(--gold-dark)}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 18px 56px}
+  /* ---------- header ---------- */
+  .kicker{font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;max-width:640px}
+  .notice{
+    border:1px solid var(--line-strong); background:var(--gold-soft);
+    border-radius:var(--radius); padding:16px 18px; margin:0 0 14px;
+  }
+  .notice strong{color:var(--gold-dark)}
+  .notice p{margin:0;font-size:15.5px}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
+  .principle{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .principle b{display:block;font-size:16px;margin-bottom:2px}
+  .principle span{font-size:15px;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+  .tag i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .tag.jy{color:var(--gold-dark);background:var(--gold-soft)} .tag.jy i{background:var(--gold)}
+  .tag.xh{color:var(--green);background:var(--green-soft)} .tag.xh i{background:var(--green)}
+  /* ---------- sections ---------- */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+  .sec-no{font-size:15px;font-weight:800;color:#fff;background:var(--gold);border-radius:8px;padding:3px 10px;white-space:nowrap}
+  h2{font-size:23px;margin:0;line-height:1.3}
+  .sec-desc{color:var(--muted);font-size:15.5px;margin:0 0 16px}
+  /* ---------- tables ---------- */
+  .table-box{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:var(--gold-soft);font-size:15px;color:var(--gold-dark);white-space:nowrap;border-bottom:1px solid var(--line-strong)}
+  tbody tr:last-child td{border-bottom:none}
+  td.money,th.money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.money{font-weight:700}
+  .free{color:var(--green);font-weight:800}
+  .owner{white-space:nowrap;font-weight:700;font-size:14.5px}
+  .owner.jy{color:var(--gold-dark)} .owner.xh{color:var(--green)}
+  .incl{color:var(--muted);font-size:15px;min-width:200px}
+  tr.total td{background:var(--gold-mid);font-weight:800;border-top:2px solid var(--line-strong)}
+  tr.subtotal td{background:#fcfaf3;font-weight:700}
+  .scroll-hint{font-size:13.5px;color:var(--faint);margin:6px 2px 0}
+  /* ---------- week cards ---------- */
+  .weeks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .week{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff}
+  .week-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .week-head b{font-size:17px}
+  .week-total{font-size:20px;font-weight:800;color:var(--gold-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .week ul{margin:0;padding:0;list-style:none}
+  .week li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  .week li:last-child{border-bottom:none}
+  .week li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  .formula{font-size:14.5px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+  /* ---------- split summary ---------- */
+  .split{border:1px solid var(--line-strong);border-radius:var(--radius);padding:18px;background:var(--gold-soft);margin-top:14px}
+  .split h3{margin:0 0 12px;font-size:18px}
+  .split-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line-strong);font-size:16px}
+  .split-row:last-of-type{border-bottom:none}
+  .split-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .split-row .calc{color:var(--muted);font-size:14.5px}
+  .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line-strong)}
+  .bar .b-jy{background:var(--gold);width:37.9%}
+  .bar .b-xh{background:var(--green);width:62.1%}
+  .bar-labels{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+  .grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
+  .grand span{font-size:17px;font-weight:800}
+  .grand b{font-size:26px;color:var(--gold-dark);font-variant-numeric:tabular-nums}
+  /* ---------- callouts / steps ---------- */
+  .callout{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px;background:#fff}
+  .callout h3{margin:0 0 8px;font-size:17px}
+  .callout p{margin:0 0 8px;font-size:15.5px;color:var(--ink)}
+  .callout p:last-child{margin-bottom:0}
+  .callout .dim{color:var(--muted)}
+  .steps{margin:0;padding-left:20px}
+  .steps li{margin-bottom:6px;font-size:15.5px}
+  .steps li:last-child{margin-bottom:0}
+  /* ---------- calculator ---------- */
+  .calc-box{border:1px solid var(--line-strong);border-radius:var(--radius);padding:18px;background:var(--gold-soft);margin-top:14px}
+  .calc-box h3{margin:0 0 4px;font-size:17px}
+  .calc-box p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+  .calc-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .calc-btn{min-width:44px;min-height:44px;border:1px solid var(--line-strong);background:#fff;border-radius:10px;font-size:20px;font-weight:800;color:var(--gold-dark);cursor:pointer;padding:6px 10px}
+  .calc-btn:active{background:var(--gold-mid)}
+  .calc-num{font-size:22px;font-weight:800;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+  .calc-result{margin-top:14px;font-size:16px}
+  .calc-result b{font-size:24px;color:var(--gold-dark);font-variant-numeric:tabular-nums}
+  .calc-result .calc-line{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  /* ---------- footer ---------- */
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:15px}
+  footer .sign{font-size:16px;color:var(--ink);font-weight:700}
+  footer p{margin:4px 0}
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 44px}
+    h1{font-size:28px}
+    .principles{grid-template-columns:1fr}
+    .weeks{grid-template-columns:1fr}
+    table{min-width:600px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">金钥匙合作 · 执行收费</p>
+    <h1>金钥匙执行收费账</h1>
+    <p class="sub">从金钥匙合作提案里单独拆出来的一本账：每一项多少钱、包含什么、归谁收，逐周算清，谈的时候照着这本账对。</p>
+
+    <div class="notice">
+      <p><strong>先说清：</strong>本账是<strong>建议试行价，不是金钥匙已确认价</strong>，谈的时候可以改。原则只有一条——<strong>按周交付、按周清单结算，一周交多少算多少</strong>，不预收全年、不吃大锅饭。每一项都标明归谁收：金钥匙执行项 / 星辉规划运营项。</p>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><b>按周交付</b><span>活拆到周，每周有交付清单</span></div>
+      <div class="principle"><b>按周结算</b><span>清单验收后结当周的钱</span></div>
+      <div class="principle"><b>各自计价</b><span>谁的项谁收钱，合并报价给客户</span></div>
+    </div>
+
+    <div class="legend">
+      <span class="tag jy"><i></i>金钥匙收 · 执行项</span>
+      <span class="tag xh"><i></i>星辉收 · 规划运营项</span>
+    </div>
+  </header>
+
+  <!-- 一、价目表 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">一</span><h2>标准单项价目表（建议价）</h2></div>
+    <p class="sec-desc">所有合作都从这张表里拼：客户要哪几项，就按哪几项算钱。网站和 SEO 两项对齐金钥匙的公开价起步口径，拍摄按星辉现行价。</p>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th>项目</th><th>包含什么</th><th>归谁收</th><th class="money">建议价</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>全案诊断</strong></td>
+            <td class="incl">看商户页、网站、评价、排名现状，出一页纸冲榜路线。流失客户敲门专用，先免费做，用诊断换一次谈话机会</td>
+            <td class="owner xh">星辉（敲门项）</td>
+            <td class="money free">免费</td>
+          </tr>
+          <tr>
+            <td><strong>Google 商户页完善</strong></td>
+            <td class="incl">类别、简介、服务项目、营业时间、照片一次补齐，关键词按品类词＋地段词填</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$299 / 次</td>
+          </tr>
+          <tr>
+            <td><strong>网站一页优化</strong></td>
+            <td class="incl">一页的标题、正文、图片和站内链接优化（对齐金钥匙公开网站价起步口径）</td>
+            <td class="owner jy">金钥匙</td>
+            <td class="money">$199 / 页</td>
+          </tr>
+          <tr>
+            <td><strong>SEO 基础维护</strong></td>
+            <td class="incl">关键词维护、基础排名跟踪、每月一份小结（对齐金钥匙公开 SEO 价）</td>
+            <td class="owner jy">金钥匙</td>
+            <td class="money">$300 / 月</td>
+          </tr>
+          <tr>
+            <td><strong>老外平台入驻</strong></td>
+            <td class="incl">一个平台的账号开设、资料填写、首批内容上架，星辉主导</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$299 / 个平台</td>
+          </tr>
+          <tr>
+            <td><strong>英文内容适配</strong></td>
+            <td class="incl">一页内容的英文改写，改成老外看得懂、搜得到的说法，含图片说明</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$149 / 页</td>
+          </tr>
+          <tr>
+            <td><strong>评价回复包</strong></td>
+            <td class="incl">Google 等平台的评价监测和逐条回复，好评差评都有回应</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$199 / 月</td>
+          </tr>
+          <tr>
+            <td><strong>拍摄交付包</strong></td>
+            <td class="incl">双机位拍摄、精选修图交付，图片直播免费（星辉现行价，短活动 2 小时）</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$699 起 / 场</td>
+          </tr>
+          <tr>
+            <td><strong>开业活动包</strong></td>
+            <td class="incl">开业活动拍摄，加易拉宝、背景板等物料设计打包（星辉抢单价口径）</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$1,299 起 / 场</td>
+          </tr>
+          <tr>
+            <td><strong>平台后续维护</strong></td>
+            <td class="incl">已入驻平台的内容更新、评价跟进、每月数据小结</td>
+            <td class="owner xh">星辉</td>
+            <td class="money">$199 / 月 / 平台</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
+  </section>
+
+  <!-- 二、现役客户示例账 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">二</span><h2>现役客户示例账：一家店第一个月</h2></div>
+    <p class="sec-desc">拿一家现役客户的店举例，第一个月 4 周逐周列账。每周交什么、收什么，一笔一笔对得上。</p>
+
+    <div class="weeks">
+      <div class="week">
+        <div class="week-head"><b>第 1 周 · 先补门面</b><span class="week-total">$498</span></div>
+        <ul>
+          <li><span>全案诊断（敲门项）</span><span>免费</span></li>
+          <li><span>Google 商户页完善 · 星辉</span><span>$299</span></li>
+          <li><span>网站一页优化 · 金钥匙</span><span>$199</span></li>
+        </ul>
+        <p class="formula">0 ＋ 299 ＋ 199 ＝ 498</p>
+      </div>
+      <div class="week">
+        <div class="week-head"><b>第 2 周 · 上老外平台</b><span class="week-total">$448</span></div>
+        <ul>
+          <li><span>老外平台入驻（1 个）· 星辉</span><span>$299</span></li>
+          <li><span>英文内容适配（1 页）· 星辉</span><span>$149</span></li>
+        </ul>
+        <p class="formula">299 ＋ 149 ＝ 448</p>
+      </div>
+      <div class="week">
+        <div class="week-head"><b>第 3 周 · 补口碑和网站</b><span class="week-total">$398</span></div>
+        <ul>
+          <li><span>评价回复包 · 星辉</span><span>$199</span></li>
+          <li><span>网站一页优化 · 金钥匙</span><span>$199</span></li>
+        </ul>
+        <p class="formula">199 ＋ 199 ＝ 398</p>
+      </div>
+      <div class="week">
+        <div class="week-head"><b>第 4 周 · 转入维护</b><span class="week-total">$499</span></div>
+        <ul>
+          <li><span>SEO 基础维护（月费）· 金钥匙</span><span>$300</span></li>
+          <li><span>平台后续维护 · 星辉</span><span>$199</span></li>
+        </ul>
+        <p class="formula">300 ＋ 199 ＝ 499</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <h3>第一个月合计与分成</h3>
+      <div class="split-row"><span>第 1 周 ＋ 第 2 周 ＋ 第 3 周 ＋ 第 4 周</span><b>498 ＋ 448 ＋ 398 ＋ 499 ＝ $1,843</b></div>
+      <div class="split-row"><span>金钥匙收（执行项）<span class="calc">网站一页 199 ＋ 网站一页 199 ＋ SEO 月费 300</span></span><b>$698</b></div>
+      <div class="split-row"><span>星辉收（规划运营项）<span class="calc">商户页 299 ＋ 平台入驻 299 ＋ 英文内容 149 ＋ 评价包 199 ＋ 平台维护 199</span></span><b>$1,145</b></div>
+      <div class="bar" aria-hidden="true"><div class="b-jy"></div><div class="b-xh"></div></div>
+      <div class="bar-labels"><span>金钥匙 $698（约 38%）</span><span>星辉 $1,145（约 62%）</span></div>
+      <div class="grand"><span>月合计</span><b>$1,843</b></div>
+      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">核对：698 ＋ 1,145 ＝ 1,843，和逐周合计一致。两边各自的项各自开票收钱，合并成一张报价给客户。</p>
+    </div>
+  </section>
+
+  <!-- 三、流失客户试点账 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">三</span><h2>流失客户试点账：先 90 天，不签年包</h2></div>
+    <p class="sec-desc">金钥匙以前没续费的客户，直接推年包推不动。打法是先免费诊断敲门，再签 90 天试点，只收前几阶段的周交付费。</p>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th>试点周次</th><th>交付什么</th><th class="money">当周收费</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>敲门</strong></td><td>全案诊断 ＋ 一页纸冲榜路线</td><td class="money free">免费</td></tr>
+          <tr><td><strong>第 1 周</strong></td><td>商户页完善 299 ＋ 网站一页 199</td><td class="money">$498</td></tr>
+          <tr><td><strong>第 2 周</strong></td><td>老外平台入驻 299 ＋ 英文内容 149</td><td class="money">$448</td></tr>
+          <tr><td><strong>第 3 周</strong></td><td>评价回复包 199 ＋ 网站一页 199</td><td class="money">$398</td></tr>
+          <tr><td><strong>第 4 周</strong></td><td>SEO 月费 300 ＋ 平台维护 199</td><td class="money">$499</td></tr>
+          <tr class="total"><td colspan="2">试点前 4 周门槛合计（之后按周清单继续，不预收）</td><td class="money">$1,843</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
+    <div class="callout">
+      <h3>试点怎么转正式</h3>
+      <ol class="steps">
+        <li><strong>门槛先降下来：</strong>试点只付做到哪周的钱，总门槛远低于一上来就签年包，客户容易点头。</li>
+        <li><strong>用进度说话：</strong>90 天里看到往区域前 3 走的进度（排名、评价、咨询量逐项对清单验收），再谈转正式续约。</li>
+        <li><strong>正式后按月账走：</strong>续约后回到第二节那种逐周清单、按月汇总的走法，不另起一套价。</li>
+        <li><strong>分成提前说清：</strong>星辉谈回来的单，星辉在共同服务里占主导分成；金钥匙拿回本来已经是零的执行收入。具体比例试点签约前写进约定，<strong>谈时确认，本账不编死</strong>。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 四、新品类账 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">四</span><h2>新品类账：老外专业网站上架</h2></div>
+    <p class="sec-desc">新品类单独计价，不含在老合同里。按单个平台算一笔账，客户看懂了再扩，不打包硬卖。</p>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th>单项</th><th>说明</th><th class="money">金额</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>平台入驻</strong></td><td>账号开设、资料填写、首批内容上架</td><td class="money">$299</td></tr>
+          <tr><td><strong>英文内容适配</strong></td><td>首批页面英文改写与图片说明</td><td class="money">$149</td></tr>
+          <tr><td><strong>首月维护</strong></td><td>内容更新、评价跟进、数据小结</td><td class="money">$199</td></tr>
+          <tr class="total"><td colspan="2">单个平台首月合计：299 ＋ 149 ＋ 199</td><td class="money">$647 / 平台</td></tr>
+          <tr class="subtotal"><td colspan="2">扩到 3 个平台：647 × 3</td><td class="money">$1,941</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
+
+    <div class="calc-box">
+      <h3>扩平台试算</h3>
+      <p>按每个平台首月 $647 算，点加减换平台数，下面自动算总价。先试 1 个、跑出咨询再扩，就是这个节奏。</p>
+      <div class="calc-controls">
+        <button class="calc-btn" id="calcMinus" type="button" aria-label="减少平台数">−</button>
+        <span class="calc-num"><span id="calcCount">1</span> 个</span>
+        <button class="calc-btn" id="calcPlus" type="button" aria-label="增加平台数">＋</button>
+      </div>
+      <div class="calc-result">
+        首月合计 <b id="calcTotal">$647</b>
+        <span class="calc-line" id="calcLine">647 × 1 ＝ 647（入驻 299 ＋ 英文内容 149 ＋ 首月维护 199）</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>推进节奏：</strong>先上 1 个平台试，647 美元把入驻、内容、首月维护跑通；有咨询、有数据了，再按同样的单价扩到第 2、第 3 个。两边的现役客户都能加购这一项，按客户来源记账分成。</p>
+    </div>
+  </section>
+
+  <!-- 五、多一个服务对象 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">五</span><h2>每个客户多一个服务对象，怎么变成钱</h2></div>
+    <p class="sec-desc">不只追客户数量。金钥匙现有的每个客户，原来只买一样，就给他多加一个服务对象——客单提上来，续约也更稳。这笔增收账这样算：</p>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th>客户原来只买</th><th>加什么（多一个服务对象）</th><th>算式</th><th class="money">多收</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>只买网站</strong></td>
+            <td>加 Google 商户页完善 ＋ 评价回复包</td>
+            <td>299 ＋ 199</td>
+            <td class="money">每月多 $498 起</td>
+          </tr>
+          <tr>
+            <td><strong>只买 SEO</strong></td>
+            <td>加老外平台入驻 ＋ 平台后续维护</td>
+            <td>299 ＋ 199</td>
+            <td class="money">首月多 $498</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
+    <div class="callout">
+      <h3>质量清单一起验收</h3>
+      <p>每个客户建一张四项质量清单，阶段验收时一起看，不只看做了多少，还看质量涨没涨：</p>
+      <ol class="steps">
+        <li><strong>排名</strong>——目标词在区域内的位置，往区域前 3、全市前 3 到 5 走。</li>
+        <li><strong>评价</strong>——评分和评价数，回复是否条条跟上。</li>
+        <li><strong>内容完整度</strong>——商户页、网站、老外平台的资料是否补齐、英文是否到位。</li>
+        <li><strong>复购</strong>——维护项是否续上，客户有没有加购下一个服务对象。</li>
+      </ol>
+      <p class="dim" style="margin-top:10px">增项都从第一节价目表里取价，不另编价。客户质量上去了，单客收入和续约率一起涨，这就是这条线的钱。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sign">星辉小强</p>
+    <p>星辉传媒 出品 · Produced by New Starlight Media</p>
+    <p>本账为建议试行价，具体价格与分成比例以与金钥匙（Go Engine Data）面谈确认的标准化清单为准。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var PER = 647, count = 1;
+  var elCount = document.getElementById('calcCount');
+  var elTotal = document.getElementById('calcTotal');
+  var elLine  = document.getElementById('calcLine');
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+  function render(){
+    elCount.textContent = count;
+    elTotal.textContent = fmt(PER * count);
+    elLine.textContent = '647 × ' + count + ' ＝ ' + (PER*count).toLocaleString('en-US') + '（每个平台：入驻 299 ＋ 英文内容 149 ＋ 首月维护 199）';
+  }
+  document.getElementById('calcMinus').addEventListener('click', function(){
+    if (count > 1) { count--; render(); }
+  });
+  document.getElementById('calcPlus').addEventListener('click', function(){
+    if (count < 10) { count++; render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
