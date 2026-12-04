@@ -34,7 +34,7 @@
   /* ---------- header ---------- */
   .kicker{font-size:15px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:0 0 8px}
   h1{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
-  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;max-width:640px}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;max-width:660px}
   .notice{
     border:1px solid var(--line-strong); background:var(--gold-soft);
     border-radius:var(--radius); padding:16px 18px; margin:0 0 14px;
@@ -56,6 +56,15 @@
   .sec-no{font-size:15px;font-weight:800;color:#fff;background:var(--gold);border-radius:8px;padding:3px 10px;white-space:nowrap}
   h2{font-size:23px;margin:0;line-height:1.3}
   .sec-desc{color:var(--muted);font-size:15.5px;margin:0 0 16px}
+  /* ---------- service scope ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .svc{border:1px solid var(--line-strong);border-radius:var(--radius);padding:18px;background:#fff}
+  .svc h3{margin:0 0 8px;font-size:19px;color:var(--green)}
+  .svc p{margin:0 0 8px;font-size:15.5px}
+  .svc p:last-child{margin-bottom:0}
+  .svc ul{margin:0;padding-left:20px;font-size:15.5px}
+  .svc li{margin-bottom:4px}
+  .svc li:last-child{margin-bottom:0}
   /* ---------- tables ---------- */
   .table-box{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
   table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
@@ -64,24 +73,18 @@
   tbody tr:last-child td{border-bottom:none}
   td.money,th.money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   td.money{font-weight:700}
-  .free{color:var(--green);font-weight:800}
-  .owner{white-space:nowrap;font-weight:700;font-size:14.5px}
-  .owner.jy{color:var(--gold-dark)} .owner.xh{color:var(--green)}
+  .pct{font-size:19px;font-weight:800;color:var(--gold-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pct-tbd{font-weight:800;color:var(--green);white-space:nowrap}
   .incl{color:var(--muted);font-size:15px;min-width:200px}
-  tr.total td{background:var(--gold-mid);font-weight:800;border-top:2px solid var(--line-strong)}
-  tr.subtotal td{background:#fcfaf3;font-weight:700}
   .scroll-hint{font-size:13.5px;color:var(--faint);margin:6px 2px 0}
-  /* ---------- week cards ---------- */
-  .weeks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .week{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff}
-  .week-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-  .week-head b{font-size:17px}
-  .week-total{font-size:20px;font-weight:800;color:var(--gold-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .week ul{margin:0;padding:0;list-style:none}
-  .week li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
-  .week li:last-child{border-bottom:none}
-  .week li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-  .formula{font-size:14.5px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+  /* ---------- flow cards ---------- */
+  .flows{display:grid;grid-template-columns:1fr;gap:12px}
+  .flow{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff}
+  .flow-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .flow-head b{font-size:17px}
+  .flow p{margin:0 0 8px;font-size:15.5px}
+  .flow p:last-child{margin-bottom:0}
+  .flow .dim{color:var(--muted)}
   /* ---------- split summary ---------- */
   .split{border:1px solid var(--line-strong);border-radius:var(--radius);padding:18px;background:var(--gold-soft);margin-top:14px}
   .split h3{margin:0 0 12px;font-size:18px}
@@ -89,13 +92,6 @@
   .split-row:last-of-type{border-bottom:none}
   .split-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
   .split-row .calc{color:var(--muted);font-size:14.5px}
-  .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line-strong)}
-  .bar .b-jy{background:var(--gold);width:37.9%}
-  .bar .b-xh{background:var(--green);width:62.1%}
-  .bar-labels{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
-  .grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
-  .grand span{font-size:17px;font-weight:800}
-  .grand b{font-size:26px;color:var(--gold-dark);font-variant-numeric:tabular-nums}
   /* ---------- callouts / steps ---------- */
   .callout{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px;background:#fff}
   .callout h3{margin:0 0 8px;font-size:17px}
@@ -112,7 +108,7 @@
   .calc-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .calc-btn{min-width:44px;min-height:44px;border:1px solid var(--line-strong);background:#fff;border-radius:10px;font-size:20px;font-weight:800;color:var(--gold-dark);cursor:pointer;padding:6px 10px}
   .calc-btn:active{background:var(--gold-mid)}
-  .calc-num{font-size:22px;font-weight:800;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+  .calc-num{font-size:22px;font-weight:800;min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
   .calc-result{margin-top:14px;font-size:16px}
   .calc-result b{font-size:24px;color:var(--gold-dark);font-variant-numeric:tabular-nums}
   .calc-result .calc-line{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
@@ -124,7 +120,7 @@
     .wrap{padding:22px 14px 44px}
     h1{font-size:28px}
     .principles{grid-template-columns:1fr}
-    .weeks{grid-template-columns:1fr}
+    .duo{grid-template-columns:1fr}
     table{min-width:600px}
   }
 </style>
@@ -133,366 +129,228 @@
 <div class="wrap">
 
   <header>
-    <p class="kicker">金钥匙合作 · 执行收费</p>
+    <p class="kicker">金钥匙合作 · 分成账</p>
     <h1>金钥匙执行收费账</h1>
-    <p class="sub">策划只与金钥匙合作。这本账从合作提案里单独拆出来：每一项多少钱、包含什么、归谁收，逐周算清，谈的时候照着这本账对。</p>
+    <p class="sub">这本账不按项定价，没有单项价目表。合作只按单走百分比：谁的单子、谁来做、按谈定的百分比给谁，逐单算清，谈的时候照着这本账对。</p>
 
     <div class="notice">
-      <p><strong>先说清：</strong>本账是<strong>建议试行价，不是金钥匙已确认价</strong>，谈的时候可以改。原则只有一条——<strong>按周交付、按周清单结算，一周交多少算多少</strong>，不预收全年、不吃大锅饭。每一项都标明归谁收：金钥匙执行项 / 策划方（小强）规划运营项。</p>
+      <p><strong>先说清模式：</strong>不做定价模式——不列单项价格、不按项拼价。每一单进来，先看单子是谁的、里面哪部分活归谁做，再按<strong>百分比</strong>分。只有一个数是明说的：<strong>策划方（小强）的单子给金钥匙，金钥匙拿 20%</strong>。其余百分比<strong>每单谈定</strong>，谈定多少写进登记，不在本页预设。</p>
     </div>
 
     <div class="principles">
-      <div class="principle"><b>按周交付</b><span>活拆到周，每周有交付清单</span></div>
-      <div class="principle"><b>按周结算</b><span>清单验收后结当周的钱</span></div>
-      <div class="principle"><b>各自计价</b><span>谁的项谁收钱，合并报价给客户</span></div>
+      <div class="principle"><b>不按项标价</b><span>没有价目表，不逐项拼钱</span></div>
+      <div class="principle"><b>按单算百分比</b><span>一单一个口径，谈定再做</span></div>
+      <div class="principle"><b>谁的活谁拿钱</b><span>按各自做的那部分分，不吃大锅饭</span></div>
     </div>
 
     <div class="legend">
-      <span class="tag jy"><i></i>金钥匙收 · 执行项</span>
-      <span class="tag xh"><i></i>策划方（小强）收 · 规划运营项</span>
+      <span class="tag jy"><i></i>金钥匙 · 网站 / SEO / 广告等执行</span>
+      <span class="tag xh"><i></i>策划方（小强）· 上老外平台 / 定位策划 / 阶段性梳理 / 战略梳理</span>
     </div>
   </header>
 
-  <!-- 一、价目表 -->
+  <!-- 一、服务范围 -->
   <section>
-    <div class="sec-head"><span class="sec-no">一</span><h2>标准单项价目表（建议价）</h2></div>
-    <p class="sec-desc">所有合作都从这张表里拼：客户要哪几项，就按哪几项算钱。网站和 SEO 两项对齐金钥匙的公开价起步口径。</p>
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr><th>项目</th><th>包含什么</th><th>归谁收</th><th class="money">建议价</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>全案诊断</strong></td>
-            <td class="incl">看商户页、网站、评价、排名现状，出一页纸冲榜路线。流失客户敲门专用，先免费做，用诊断换一次谈话机会</td>
-            <td class="owner xh">策划方（小强）（敲门项）</td>
-            <td class="money free">免费</td>
-          </tr>
-          <tr>
-            <td><strong>Google 商户页完善</strong></td>
-            <td class="incl">类别、简介、服务项目、营业时间、照片一次补齐，关键词按品类词＋地段词填</td>
-            <td class="owner xh">策划方（小强）</td>
-            <td class="money">$299 / 次</td>
-          </tr>
-          <tr>
-            <td><strong>网站一页优化</strong></td>
-            <td class="incl">一页的标题、正文、图片和站内链接优化（对齐金钥匙公开网站价起步口径）</td>
-            <td class="owner jy">金钥匙</td>
-            <td class="money">$199 / 页</td>
-          </tr>
-          <tr>
-            <td><strong>SEO 基础维护</strong></td>
-            <td class="incl">关键词维护、基础排名跟踪、每月一份小结（对齐金钥匙公开 SEO 价）</td>
-            <td class="owner jy">金钥匙</td>
-            <td class="money">$300 / 月</td>
-          </tr>
-          <tr>
-            <td><strong>老外平台入驻</strong></td>
-            <td class="incl">一个平台的账号开设、资料填写、首批内容上架，策划方主导</td>
-            <td class="owner xh">策划方（小强）</td>
-            <td class="money">$299 / 个平台</td>
-          </tr>
-          <tr>
-            <td><strong>英文内容适配</strong></td>
-            <td class="incl">一页内容的英文改写，改成老外看得懂、搜得到的说法，含图片说明</td>
-            <td class="owner xh">策划方（小强）</td>
-            <td class="money">$149 / 页</td>
-          </tr>
-          <tr>
-            <td><strong>评价回复包</strong></td>
-            <td class="incl">Google 等平台的评价监测和逐条回复，好评差评都有回应</td>
-            <td class="owner xh">策划方（小强）</td>
-            <td class="money">$199 / 月</td>
-          </tr>
-          <tr>
-            <td><strong>平台后续维护</strong></td>
-            <td class="incl">已入驻平台的内容更新、评价跟进、每月数据小结</td>
-            <td class="owner xh">策划方（小强）</td>
-            <td class="money">$199 / 月 / 平台</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
-  </section>
-
-  <!-- 二、现役客户示例账 -->
-  <section>
-    <div class="sec-head"><span class="sec-no">二</span><h2>现役客户示例账：一家店第一个月</h2></div>
-    <p class="sec-desc">拿一家现役客户的店举例，第一个月 4 周逐周列账。每周交什么、收什么，一笔一笔对得上。</p>
-
-    <div class="weeks">
-      <div class="week">
-        <div class="week-head"><b>第 1 周 · 先补门面</b><span class="week-total">$498</span></div>
+    <div class="sec-head"><span class="sec-no">一</span><h2>策划方（小强）的服务范围：四块</h2></div>
+    <p class="sec-desc">先把边界划清：策划方只做这四块，不碰金钥匙的执行活。任何一单里，需要这四块的部分，就归策划方做、按百分比给策划方。</p>
+    <div class="duo">
+      <div class="svc">
+        <h3>1 · 上老外平台</h3>
+        <p>把华人客户的店送进老外用的平台和渠道，让老外客人搜得到、看得懂、能下单咨询。</p>
         <ul>
-          <li><span>全案诊断（敲门项）</span><span>免费</span></li>
-          <li><span>Google 商户页完善 · 策划方</span><span>$299</span></li>
-          <li><span>网站一页优化 · 金钥匙</span><span>$199</span></li>
+          <li>选平台：按行业挑对的老外专业平台，不撒网</li>
+          <li>开账号、填资料、首批内容上架</li>
+          <li>英文内容适配：改成老外看得懂、搜得到的说法</li>
+          <li>上架后跟进：内容更新、评价跟进、数据回看</li>
         </ul>
-        <p class="formula">0 ＋ 299 ＋ 199 ＝ 498</p>
       </div>
-      <div class="week">
-        <div class="week-head"><b>第 2 周 · 上老外平台</b><span class="week-total">$448</span></div>
+      <div class="svc">
+        <h3>2 · 定位策划</h3>
+        <p>全案定位与冲榜规划：先定这家店打什么、冲到哪，再排路线。</p>
         <ul>
-          <li><span>老外平台入驻（1 个）· 策划方</span><span>$299</span></li>
-          <li><span>英文内容适配（1 页）· 策划方</span><span>$149</span></li>
+          <li>定位诊断：看商户页、网站、评价、排名现状</li>
+          <li>定目标：先区域前 3，再全市前 3 到 5</li>
+          <li>出路线：一页纸讲清先做什么、后做什么</li>
+          <li>规划运营跟进：按周交付清单推进、验收</li>
         </ul>
-        <p class="formula">299 ＋ 149 ＝ 448</p>
       </div>
-      <div class="week">
-        <div class="week-head"><b>第 3 周 · 补口碑和网站</b><span class="week-total">$398</span></div>
+      <div class="svc">
+        <h3>3 · 阶段性梳理</h3>
+        <p>每到一个阶段，把这家店的现状和进度梳理一遍：做完了什么、卡在哪里、下一阶段先动哪几件。</p>
         <ul>
-          <li><span>评价回复包 · 策划方</span><span>$199</span></li>
-          <li><span>网站一页优化 · 金钥匙</span><span>$199</span></li>
+          <li>阶段复盘：排名、评价、咨询量逐项对清单看</li>
+          <li>问题清单：把卡住的事挑出来、排先后</li>
+          <li>下一阶段动作：定先做什么、后做什么、谁来做</li>
+          <li>阶段验收：做没做到当场对清，再进下一阶段</li>
         </ul>
-        <p class="formula">199 ＋ 199 ＝ 398</p>
       </div>
-      <div class="week">
-        <div class="week-head"><b>第 4 周 · 转入维护</b><span class="week-total">$499</span></div>
+      <div class="svc">
+        <h3>4 · 战略梳理</h3>
+        <p>把客户的整体打法梳理清：打什么客群、靠什么跟同行拉开差距、长期往哪走。</p>
         <ul>
-          <li><span>SEO 基础维护（月费）· 金钥匙</span><span>$300</span></li>
-          <li><span>平台后续维护 · 策划方</span><span>$199</span></li>
+          <li>客群与定位：主要客人是谁、主打什么</li>
+          <li>差异化：跟同行比，靠哪一点赢</li>
+          <li>路线取舍：哪些先做、哪些不做，当场定下来</li>
+          <li>长期目标：区域、全市的排名目标怎么分阶段够</li>
         </ul>
-        <p class="formula">300 ＋ 199 ＝ 499</p>
       </div>
     </div>
-
-    <div class="split">
-      <h3>第一个月合计与分成</h3>
-      <div class="split-row"><span>第 1 周 ＋ 第 2 周 ＋ 第 3 周 ＋ 第 4 周</span><b>498 ＋ 448 ＋ 398 ＋ 499 ＝ $1,843</b></div>
-      <div class="split-row"><span>金钥匙收（执行项）<span class="calc">网站一页 199 ＋ 网站一页 199 ＋ SEO 月费 300</span></span><b>$698</b></div>
-      <div class="split-row"><span>策划方收（规划运营项）<span class="calc">商户页 299 ＋ 平台入驻 299 ＋ 英文内容 149 ＋ 评价包 199 ＋ 平台维护 199</span></span><b>$1,145</b></div>
-      <div class="bar" aria-hidden="true"><div class="b-jy"></div><div class="b-xh"></div></div>
-      <div class="bar-labels"><span>金钥匙 $698（约 38%）</span><span>策划方 $1,145（约 62%）</span></div>
-      <div class="grand"><span>月合计</span><b>$1,843</b></div>
-      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">核对：698 ＋ 1,145 ＝ 1,843，和逐周合计一致。两边各自的项各自开票收钱，合并成一张报价给客户。</p>
+    <div class="callout">
+      <p><strong>不在这四块里的活不归策划方：</strong>网站建设、SEO 执行、广告投放这类执行项是金钥匙的活。单子里有这些部分，归金钥匙做；有上面四块的部分，归策划方做。两边各做各的，按单谈定的百分比各拿各的。</p>
     </div>
   </section>
 
-  <!-- 三、流失客户试点账 -->
+  <!-- 二、三条流向 -->
   <section>
-    <div class="sec-head"><span class="sec-no">三</span><h2>流失客户试点账：先 90 天，不签年包</h2></div>
-    <p class="sec-desc">金钥匙以前没续费（流失）的客户，直接推年包推不动。打法是先免费诊断敲门，再签 90 天试点，只收前几阶段的周交付费。<strong>这些客户由策划方（小强）来开发、来做服务，金钥匙是客户来源方；策划方按这些客户实际收到的服务费的 20% 付给金钥匙作介绍费——这 20% 是已定的数，不是建议口径。</strong></p>
-    <div class="table-box">
+    <div class="sec-head"><span class="sec-no">二</span><h2>三条流向：单子从哪来，百分比怎么分</h2></div>
+    <p class="sec-desc">合作就三条流向，每条都只讲百分比，不讲单价。</p>
+
+    <div class="flows">
+      <div class="flow">
+        <div class="flow-head"><b>流向一 · 策划方的单子 → 给金钥匙</b><span class="pct">金钥匙拿 20%</span></div>
+        <p>策划方手里有单子，交给金钥匙的，按<strong>该单金额的 20%</strong> 给金钥匙。这是全账唯一写死的百分比。</p>
+        <p class="dim">算法演示见第三节：只演示怎么算，不是价目。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-head"><b>流向二 · 金钥匙的单子 → 给策划方</b><span class="pct-tbd">百分比每单谈定</span></div>
+        <p>金钥匙有单子给策划方做的，百分比每单谈定。重点是两摊：<strong>他不续费的客户，由策划方帮他成交</strong>；<strong>他现有的客户群，由策划方来开发</strong>。开发动作和步骤见第四节。</p>
+        <p><strong>分成是双向的：</strong>金钥匙的客户经策划方成交的，策划方也分一份给金钥匙——客户是他的，成交有他一份。这一份的百分比同样每单谈定。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-head"><b>流向三 · 双方单子里需要策划方的部分</b><span class="pct-tbd">百分比每单谈定</span></div>
+        <p>不管单子是金钥匙的还是策划方的，单子里只要有<strong>需要策划方服务的部分</strong>——上老外平台、定位策划、阶段性梳理、战略梳理——这部分就<strong>按谈定的百分比给策划方，由策划方来做</strong>。百分比在开单时谈定、写进登记，做的时候不再扯皮。</p>
+      </div>
+    </div>
+
+    <div class="table-box" style="margin-top:14px">
       <table>
         <thead>
-          <tr><th>试点周次</th><th>交付什么</th><th class="money">当周收费</th></tr>
+          <tr><th>流向</th><th>单子从哪来</th><th>谁来做</th><th class="money">百分比</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>敲门</strong></td><td>全案诊断 ＋ 一页纸冲榜路线</td><td class="money free">免费</td></tr>
-          <tr><td><strong>第 1 周</strong></td><td>商户页完善 299 ＋ 网站一页 199</td><td class="money">$498</td></tr>
-          <tr><td><strong>第 2 周</strong></td><td>老外平台入驻 299 ＋ 英文内容 149</td><td class="money">$448</td></tr>
-          <tr><td><strong>第 3 周</strong></td><td>评价回复包 199 ＋ 网站一页 199</td><td class="money">$398</td></tr>
-          <tr><td><strong>第 4 周</strong></td><td>SEO 月费 300 ＋ 平台维护 199</td><td class="money">$499</td></tr>
-          <tr class="total"><td colspan="2">试点前 4 周门槛合计（之后按周清单继续，不预收）</td><td class="money">$1,843</td></tr>
+          <tr>
+            <td><strong>一</strong></td>
+            <td>策划方（小强）的单子</td>
+            <td>交给金钥匙</td>
+            <td class="money"><span class="pct">给金钥匙 20%</span></td>
+          </tr>
+          <tr>
+            <td><strong>二</strong></td>
+            <td>金钥匙的单子，含不续费客户与现有客户群</td>
+            <td>策划方帮成交、来开发</td>
+            <td class="money"><span class="pct-tbd">每单谈定</span></td>
+          </tr>
+          <tr>
+            <td><strong>三</strong></td>
+            <td>双方任何一单里的服务部分</td>
+            <td>需要策划方服务（上老外平台 / 定位策划 / 阶段性梳理 / 战略梳理）的部分，策划方来做</td>
+            <td class="money"><span class="pct-tbd">每单谈定</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
     <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
     <div class="callout">
-      <h3>试点怎么转正式</h3>
-      <ol class="steps">
-        <li><strong>门槛先降下来：</strong>试点只付做到哪周的钱，总门槛远低于一上来就签年包，客户容易点头。</li>
-        <li><strong>用进度说话：</strong>90 天里看到往区域前 3 走的进度（排名、评价、咨询量逐项对清单验收），再谈转正式续约。</li>
-        <li><strong>正式后按月账走：</strong>续约后回到第二节那种逐周清单、按月汇总的走法，不另起一套价。</li>
-        <li><strong>介绍费提前说清（已定）：</strong>流失客户由策划方（小强）开发并做服务，金钥匙只作客户来源方。策划方按这些客户<strong>实际收到的服务费的 20%</strong>付给金钥匙作介绍费，按月对账结算。这条覆盖之前「流失客户不另抽提成」的说法，以本条为准。</li>
-      </ol>
-    </div>
-    <div class="split">
-      <h3>算例：试点首月介绍费怎么分</h3>
-      <div class="split-row"><span>试点首月实际收到服务费</span><b>$1,843</b></div>
-      <div class="split-row"><span>金钥匙介绍费<span class="calc">1,843 × 20%，金钥匙为客户来源方</span></span><b>约 $369</b></div>
-      <div class="split-row"><span>策划方留<span class="calc">1,843 － 369，策划方开发并做服务</span></span><b>$1,474</b></div>
-      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">核对：369 ＋ 1,474 ＝ 1,843。之后每个月都按当月实际收到的服务费 × 20% 算介绍费，收到多少算多少，没收到不算。</p>
+      <p><strong>分成是双向的，不只单向给：</strong>策划方的单子给金钥匙，金钥匙拿 20%；反过来，金钥匙的客户——不管是不续费客户还是现有客户群——经策划方成交的，策划方也分一份给金钥匙。谁的客户，谁就有一份；除明说的 20% 外，其余百分比每单谈定、写进登记。</p>
     </div>
   </section>
 
-  <!-- 四、新品类账 -->
+  <!-- 三、算例 -->
   <section>
-    <div class="sec-head"><span class="sec-no">四</span><h2>新品类账：老外专业网站上架</h2></div>
-    <p class="sec-desc">新品类单独计价，不含在老合同里。按单个平台算一笔账，客户看懂了再扩，不打包硬卖。</p>
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr><th>单项</th><th>说明</th><th class="money">金额</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>平台入驻</strong></td><td>账号开设、资料填写、首批内容上架</td><td class="money">$299</td></tr>
-          <tr><td><strong>英文内容适配</strong></td><td>首批页面英文改写与图片说明</td><td class="money">$149</td></tr>
-          <tr><td><strong>首月维护</strong></td><td>内容更新、评价跟进、数据小结</td><td class="money">$199</td></tr>
-          <tr class="total"><td colspan="2">单个平台首月合计：299 ＋ 149 ＋ 199</td><td class="money">$647 / 平台</td></tr>
-          <tr class="subtotal"><td colspan="2">扩到 3 个平台：647 × 3</td><td class="money">$1,941</td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><span class="sec-no">三</span><h2>算例：20% 怎么算（只演示算法）</h2></div>
+    <p class="sec-desc">下面用一个整数示例单演示流向一的算法。<strong>示例金额只是为了把算法讲清，不是价目、不是任何服务的定价。</strong></p>
+
+    <div class="split">
+      <h3>示例：策划方一单 10,000 美元，给金钥匙</h3>
+      <div class="split-row"><span>示例单金额</span><b>$10,000</b></div>
+      <div class="split-row"><span>金钥匙拿<span class="calc">10,000 × 20%</span></span><b>$2,000</b></div>
+      <div class="split-row"><span>算法</span><b>单子金额 × 20% ＝ 金钥匙所得</b></div>
+      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">流向二、流向三不套这个数：那两条的百分比每单谈定，谈定后同样是「金额 × 谈定百分比」这样算。</p>
     </div>
-    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
 
     <div class="calc-box">
-      <h3>扩平台试算</h3>
-      <p>按每个平台首月 $647 算，点加减换平台数，下面自动算总价。先试 1 个、跑出咨询再扩，就是这个节奏。</p>
+      <h3>百分比试算（流向一）</h3>
+      <p>换一个单子金额，下面自动按 20% 算金钥匙拿多少。金额是试算用的示例数，不是报价。</p>
       <div class="calc-controls">
-        <button class="calc-btn" id="calcMinus" type="button" aria-label="减少平台数">−</button>
-        <span class="calc-num"><span id="calcCount">1</span> 个</span>
-        <button class="calc-btn" id="calcPlus" type="button" aria-label="增加平台数">＋</button>
+        <button class="calc-btn" id="calcMinus" type="button" aria-label="减少单子金额">−</button>
+        <span class="calc-num" id="calcAmount">$10,000</span>
+        <button class="calc-btn" id="calcPlus" type="button" aria-label="增加单子金额">＋</button>
       </div>
       <div class="calc-result">
-        首月合计 <b id="calcTotal">$647</b>
-        <span class="calc-line" id="calcLine">647 × 1 ＝ 647（入驻 299 ＋ 英文内容 149 ＋ 首月维护 199）</span>
+        金钥匙拿 <b id="calcShare">$2,000</b>
+        <span class="calc-line" id="calcLine">10,000 × 20% ＝ 2,000（流向一：策划方的单子给金钥匙）</span>
       </div>
-    </div>
-
-    <div class="callout">
-      <p><strong>推进节奏：</strong>先上 1 个平台试，647 美元把入驻、内容、首月维护跑通；有咨询、有数据了，再按同样的单价扩到第 2、第 3 个。两边的现役客户都能加购这一项，按客户来源记账分成。</p>
     </div>
   </section>
 
-  <!-- 五、多一个服务对象 -->
+  <!-- 四、流向二怎么做 -->
   <section>
-    <div class="sec-head"><span class="sec-no">五</span><h2>每个客户多一个服务对象，怎么变成钱</h2></div>
-    <p class="sec-desc">不只追客户数量。金钥匙现有的每个客户，原来只买一样，就给他多加一个服务对象——客单提上来，续约也更稳。这笔增收账这样算：</p>
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr><th>客户原来只买</th><th>加什么（多一个服务对象）</th><th>算式</th><th class="money">多收</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>只买网站</strong></td>
-            <td>加 Google 商户页完善 ＋ 评价回复包</td>
-            <td>299 ＋ 199</td>
-            <td class="money">每月多 $498 起</td>
-          </tr>
-          <tr>
-            <td><strong>只买 SEO</strong></td>
-            <td>加老外平台入驻 ＋ 平台后续维护</td>
-            <td>299 ＋ 199</td>
-            <td class="money">首月多 $498</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
+    <div class="sec-head"><span class="sec-no">四</span><h2>流向二怎么做：帮他成交不续费客户，开发他现有客户群</h2></div>
+    <p class="sec-desc">金钥匙的单子给到策划方，重点落在两摊存量上。这两摊原来对金钥匙是零收入或闲置资产，策划方接过来做，百分比每单谈定。</p>
+
     <div class="callout">
-      <h3>质量清单一起验收</h3>
-      <p>每个客户建一张四项质量清单，阶段验收时一起看，不只看做了多少，还看质量涨没涨：</p>
+      <h3>第一摊 · 不续费客户：策划方帮他成交</h3>
       <ol class="steps">
-        <li><strong>排名</strong>——目标词在区域内的位置，往区域前 3、全市前 3 到 5 走。</li>
-        <li><strong>评价</strong>——评分和评价数，回复是否条条跟上。</li>
-        <li><strong>内容完整度</strong>——商户页、网站、老外平台的资料是否补齐、英文是否到位。</li>
-        <li><strong>复购</strong>——维护项是否续上，客户有没有加购下一个服务对象。</li>
+        <li><strong>金钥匙给名单：</strong>以前合作过、后来没续费的客户名单交出来，策划方接手跟进。</li>
+        <li><strong>策划方先敲门：</strong>用定位策划开路——先给一页纸定位诊断和冲榜路线，让客户看到重新做的理由，再谈合作。</li>
+        <li><strong>微信联系为主：</strong>策划方跟客户不见面，日常全走微信联系，有需要时才过去当面处理。</li>
+        <li><strong>成交后按单算，分成双向：</strong>谈回来一单算一单；这是金钥匙的客户，策划方成交后也分一份给金钥匙，单子里金钥匙执行的部分归金钥匙，策划方服务的部分按谈定百分比给策划方。</li>
       </ol>
-      <p class="dim" style="margin-top:10px">增项都从第一节价目表里取价，不另编价。客户质量上去了，单客收入和续约率一起涨，这就是这条线的钱。</p>
+    </div>
+
+    <div class="callout">
+      <h3>第二摊 · 现有客户群：策划方来开发</h3>
+      <ol class="steps">
+        <li><strong>逐户过一遍：</strong>金钥匙现有客户里，哪些还没上老外平台、哪些定位没做清，一户一户筛出来。</li>
+        <li><strong>给每个客户多一个服务对象：</strong>原来只买金钥匙执行的客户，把上老外平台、定位策划作为新增服务对象递进去，客单和续约一起往上走。</li>
+        <li><strong>需要策划方的部分归策划方做：</strong>开发出的单子里，上老外平台、定位策划、阶段性梳理、战略梳理由策划方做，按流向三的口径、每单谈定的百分比给策划方；成交的是金钥匙的客户，策划方同样分一份给金钥匙。</li>
+        <li><strong>质量一起验收：</strong>每个客户建一张四项质量清单——排名、评价、内容完整度、复购，阶段验收时一起看，质量涨了，开发才算数。</li>
+      </ol>
     </div>
   </section>
 
-  <!-- 六、互相引流提成账 -->
+  <!-- 五、登记与对账 -->
   <section>
-    <div class="sec-head"><span class="sec-no">六</span><h2>互相引流提成账：谁介绍，谁拿提成</h2></div>
-    <p class="sec-desc">两边客户互相导流是这条合作的增量来源，但提成只算在该算的地方。本节第 1 至 3 条的百分比是<strong>建议口径，不是已确认比例</strong>，正式执行前在签约时谈定确认，谈的时候可以改。<strong>只有第 4 条流失客户的 20% 介绍费是已定的数</strong>，不要和建议口径混在一起。</p>
-
-    <div class="notice">
-      <p><strong>先把最容易误会的一条讲清：</strong>共同服务的单<strong>不抽提成</strong>。一起服务同一个客户时，钱已经按项分别计价、分别结算了——金钥匙收执行项、策划方收规划运营项（见第一节、第二节），同一笔钱不再重复抽成。提成出现在下面第 2、3 条那种<strong>单方承接的引流单</strong>上；<strong>第 4 条流失客户另按已定的 20% 介绍费算</strong>，因为那类客户由策划方单独开发、单独做服务，金钥匙只作来源方，不属于共同服务。</p>
-    </div>
-
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr><th>情形</th><th>怎么算</th><th>提成 / 介绍费</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1 · 共同服务</strong></td>
-            <td class="incl">两边一起服务同一个客户，已按项分别计价结算，不重复抽成</td>
-            <td class="money free">不抽提成</td>
-          </tr>
-          <tr>
-            <td><strong>2 · 单方承接的引流单</strong></td>
-            <td class="incl">一方把客户介绍给另一方单独做：金钥匙介绍给策划方单独做全案策划 / 商户页 / 评价 / 老外平台，或策划方介绍给金钥匙单独做网站 / SEO / 广告，承接方付介绍方提成</td>
-            <td class="money">首单 20% · 续单 10%</td>
-          </tr>
-          <tr>
-            <td><strong>3 · 存量客户开发</strong></td>
-            <td class="incl">策划方开发金钥匙老客户的新品类（老外平台、商户页、评价、全案策划），做服务的拿主项收入，客户来源方按引流单口径拿提成；反过来金钥匙开发策划方客户，同理</td>
-            <td class="money">首单 20% · 续单 10%</td>
-          </tr>
-          <tr>
-            <td><strong>4 · 流失（没续费）客户</strong></td>
-            <td class="incl">金钥匙没续费的客户，由策划方（小强）来开发、来做服务，金钥匙是客户来源方。策划方按这些客户实际收到的服务费付 20% 介绍费给金钥匙（已定数，见第三节算例：首月收 1,843，介绍费约 369，策划方留 1,474），账上单独标记「金钥匙流失客户」</td>
-            <td class="money">介绍费 20%（已定）</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="scroll-hint">表格在手机上可以左右滑动查看，只在表格框内滑动，正文不晃。</p>
-
-    <div class="callout">
-      <h3>提成口径细则（流失客户 20% 为已定数，其余为建议，谈时确认）</h3>
-      <ol class="steps">
-        <li><strong>流失客户介绍费 20%（已定）：</strong>金钥匙没续费客户由策划方开发并做服务，按实际收到的服务费 × 20% 付金钥匙介绍费，不套用下面的首单 / 续单建议口径；收到多少算多少，客户付款到账后计入当月对账。</li>
-        <li><strong>首单 20%（其他引流单，建议）：</strong>引流单首单成交额的 20% 给介绍方，客户付款到账后计入当月对账。</li>
-        <li><strong>续单 10%，不设期限、不设上限：</strong>之后这个客户每次续单，介绍方继续拿续单额的 10%，不因为金额累计多了就停付，也不设到期日——这是提案方一贯主张的续单口径，最终以签约确认的版本为准。</li>
-        <li><strong>只认登记过的来源：</strong>没有在来源登记里记过的客户，不事后补认提成，避免两边各说各话。</li>
-        <li><strong>退单怎么处理：</strong>客户退款或坏账的单，对应提成在下一次对账里冲回，规则签约时一并写清。</li>
-      </ol>
-    </div>
-
-    <h3 style="font-size:18px;margin:22px 0 12px">算例：两个方向各算一笔</h3>
-    <div class="weeks">
-      <div class="week">
-        <div class="week-head"><b>算例 A · 策划方 → 金钥匙</b><span class="week-total">提成 $760</span></div>
-        <ul>
-          <li><span>策划方介绍客户给金钥匙，单独做网站 ＋ SEO，首单成交</span><span>$2,000</span></li>
-          <li><span>首单提成：2,000 × 20%，金钥匙付策划方</span><span>$400</span></li>
-          <li><span>次年客户续 SEO 一年</span><span>$3,600</span></li>
-          <li><span>续单提成：3,600 × 10%，金钥匙付策划方</span><span>$360</span></li>
-        </ul>
-        <p class="formula">首单 400 ＋ 续单 360 ＝ 760，之后每次续单继续按 10% 记</p>
-      </div>
-      <div class="week">
-        <div class="week-head"><b>算例 B · 金钥匙 → 策划方</b><span class="week-total">提成 $600</span></div>
-        <ul>
-          <li><span>金钥匙介绍客户给策划方，单独做全案策划单，首单成交</span><span>$3,000</span></li>
-          <li><span>首单提成：3,000 × 20%，策划方付金钥匙</span><span>$600</span></li>
-          <li><span>这个客户之后再续单 / 复购</span><span>按续单额 × 10%</span></li>
-        </ul>
-        <p class="formula">3,000 × 20% ＝ 600，续单同理按 10%、不设期限不设上限</p>
-      </div>
-    </div>
-
+    <div class="sec-head"><span class="sec-no">五</span><h2>逐单登记与对账</h2></div>
+    <p class="sec-desc">百分比模式最怕口头说完就忘，所以每一单都登记、对账照登记走。</p>
     <div class="split">
-      <h3>来源登记与月度对账</h3>
-      <div class="split-row"><span>每个引流客户建一张来源登记</span><b>一户一档</b></div>
-      <div class="split-row"><span>登记内容<span class="calc">客户名 · 介绍方 · 承接方 · 首单日期 · 首单金额 · 每笔续单日期与金额 · 提成结算状态；流失客户单独标记「金钥匙流失客户」，并记每期实际收到的服务费与 20% 介绍费</span></span></div>
-      <div class="split-row"><span>对账节奏<span class="calc">提成不逐单现结，跟着月度对账一起结：其他引流单当月新首单按 20%、当月续单按 10% 汇总；流失客户按当月实际收到的服务费 × 20% 汇总介绍费，两边对完登记再付款</span></span><b>按月结</b></div>
-      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">这样账上有三个好处：介绍方敢放心把客户交出来，承接方不用担心重复付费，续单提成多年后也查得到出处。</p>
+      <h3>每一单登记四样</h3>
+      <div class="split-row"><span>单子来源<span class="calc">策划方的单 / 金钥匙的单 / 双方单子里的服务部分</span></span><b>记来源</b></div>
+      <div class="split-row"><span>单子金额<span class="calc">这一单总共多少钱</span></span><b>记金额</b></div>
+      <div class="split-row"><span>谈定百分比<span class="calc">流向一固定 20% 给金钥匙；流向二、三为这一单谈定的百分比</span></span><b>记百分比</b></div>
+      <div class="split-row"><span>谁做哪部分<span class="calc">金钥匙做执行的部分、策划方做上老外平台 / 定位策划 / 阶段性梳理 / 战略梳理的部分，分开写清</span></span><b>记分工</b></div>
+      <p style="margin:10px 0 0;font-size:15px;color:var(--muted)">对账时照登记算：金额 × 登记的百分比 ＝ 该付给谁多少。没有登记过的单，不事后补认百分比；客户退款或坏账的单，对应分成在下一次对账里冲回。</p>
+    </div>
+    <div class="callout">
+      <p><strong>为什么这样对两边都好：</strong>金钥匙把不续费客户和现有客户群交出来不吃亏——策划方做成的部分，他按登记拿他那份；策划方也不白忙——单子里需要他的部分，百分比先谈定再动手。账清，合作才长。</p>
     </div>
   </section>
 
   <footer>
     <p class="sign">提案人小强</p>
-    <p>本账为建议试行价，具体价格与分成比例以与金钥匙（Go Engine Data）面谈确认的标准化清单为准；流失客户 20% 介绍费为已定口径，不在此列。</p>
+    <p>本账为按单百分比的分成说明：不设单项定价；除流向一「策划方的单子给金钥匙 20%」为明说口径外，其余百分比每单谈定、以逐单登记为准。</p>
   </footer>
 
 </div>
 
 <script>
 (function(){
-  var PER = 647, count = 1;
-  var elCount = document.getElementById('calcCount');
-  var elTotal = document.getElementById('calcTotal');
-  var elLine  = document.getElementById('calcLine');
+  var RATE = 0.20, STEP = 1000, amount = 10000;
+  var elAmount = document.getElementById('calcAmount');
+  var elShare  = document.getElementById('calcShare');
+  var elLine   = document.getElementById('calcLine');
   function fmt(n){ return '$' + n.toLocaleString('en-US'); }
   function render(){
-    elCount.textContent = count;
-    elTotal.textContent = fmt(PER * count);
-    elLine.textContent = '647 × ' + count + ' ＝ ' + (PER*count).toLocaleString('en-US') + '（每个平台：入驻 299 ＋ 英文内容 149 ＋ 首月维护 199）';
+    var share = Math.round(amount * RATE);
+    elAmount.textContent = fmt(amount);
+    elShare.textContent = fmt(share);
+    elLine.textContent = amount.toLocaleString('en-US') + ' × 20% ＝ ' + share.toLocaleString('en-US') + '（流向一：策划方的单子给金钥匙）';
   }
   document.getElementById('calcMinus').addEventListener('click', function(){
-    if (count > 1) { count--; render(); }
+    if (amount > STEP) { amount -= STEP; render(); }
   });
   document.getElementById('calcPlus').addEventListener('click', function(){
-    if (count < 10) { count++; render(); }
+    if (amount < 100000) { amount += STEP; render(); }
   });
   render();
 })();
