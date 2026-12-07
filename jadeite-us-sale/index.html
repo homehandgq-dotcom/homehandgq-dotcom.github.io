@@ -212,6 +212,47 @@
   dialog#lightbox button{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border:0;
     border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
 
+  /* ===== second-level detail pages ===== */
+  .detail-cta{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;
+    font-size:14.5px;color:var(--jade);min-height:36px}
+  .card.clickable,.tier.clickable,.step.clickable{cursor:pointer}
+  .card.clickable:hover,.tier.clickable:hover,.step.clickable:hover{border-color:var(--jade)}
+  .card.clickable:focus-visible,.tier.clickable:focus-visible,.step.clickable:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .detail-view{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+  .detail-view.open{display:block}
+  .detail-top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+  .detail-top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .detail-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-family:inherit;
+    font-weight:700;font-size:15px;cursor:pointer;flex:none}
+  .detail-back:hover{background:var(--jade-soft)}
+  .detail-back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .detail-crumb{font-size:13px;color:var(--ink2);line-height:1.45}
+  .detail-inner{max-width:880px;padding-top:22px;padding-bottom:60px}
+  .detail-hero{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:20px;background:var(--surface2)}
+  .detail-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .detail-inner h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0 0 4px}
+  .detail-inner .d-en{font-size:14px;color:var(--ink2);letter-spacing:.03em;margin:0 0 6px}
+  .detail-inner .d-sub{font-size:17px;font-weight:700;margin:0 0 6px;font-family:"Noto Serif SC",serif}
+  .detail-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+  .detail-sec{margin:0 0 24px}
+  .detail-sec h3{font-size:18px;color:var(--jade-deep);margin:0 0 8px}
+  @media (prefers-color-scheme: dark){.detail-sec h3{color:var(--jade)}}
+  .detail-sec p{margin:0 0 8px;font-size:15.5px;color:var(--ink2)}
+  .detail-sec ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15.5px}
+  .detail-sec li{margin-bottom:5px}
+  .detail-sec li b,.detail-sec p b{color:var(--ink)}
+  .detail-fee{font-weight:700;color:var(--red);font-size:15.5px}
+  .detail-links{display:grid;gap:4px}
+  .detail-links a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
+  .detail-addr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+  @media (max-width:768px){
+    .detail-inner{padding-top:16px}
+    .detail-hero img{aspect-ratio:4/3}
+    .detail-sec p,.detail-sec ul{font-size:15px}
+  }
+
   /* contact */
   .contact{background:var(--jade-deep);color:#eef3ee;border-radius:16px;padding:28px 24px;margin:10px 0 40px}
   .contact h2{color:#fff}
@@ -1074,6 +1115,16 @@ Tags: jadeite pendant, fei cui, jade necklace, buddha pendant, pixiu charm, chin
   </div>
 </footer>
 
+<div class="detail-view" id="detailView" role="dialog" aria-modal="true" aria-hidden="true" aria-label="详细介绍页">
+  <div class="detail-top">
+    <div class="wrap">
+      <button class="detail-back" id="detailBack" type="button">← 返回总览</button>
+      <span class="detail-crumb" id="detailCrumb"></span>
+    </div>
+  </div>
+  <div class="wrap detail-inner" id="detailContent"></div>
+</div>
+
 <dialog id="lightbox" aria-label="照片大图">
   <button id="lb-close" aria-label="关闭">✕</button>
   <img id="lb-img" alt="" />
@@ -1147,6 +1198,276 @@ Tags: jadeite pendant, fei cui, jade necklace, buddha pendant, pixiu charm, chin
       }
     });
   });
+
+  /* ===== second-level detail pages: every card opens a full detail view ===== */
+  var detailView = document.getElementById('detailView');
+  var detailContent = document.getElementById('detailContent');
+  var detailCrumb = document.getElementById('detailCrumb');
+  var detailBackBtn = document.getElementById('detailBack');
+  var detailRegistry = {};
+  var currentDetail = null;
+  var savedScrollY = 0;
+  var returnHash = '#lot-price';
+
+  function pillHTML(card){
+    var pills = card.querySelectorAll('.pill');
+    if (!pills.length) return '';
+    var h = '<div class="detail-meta">';
+    pills.forEach(function(p){ h += '<span class="' + p.className + '">' + p.textContent + '</span>'; });
+    return h + '</div>';
+  }
+  function secList(h, items){
+    if (!items || !items.length) return '';
+    var s = '<div class="detail-sec"><h3>' + h + '</h3><ul>';
+    items.forEach(function(it){ s += '<li>' + it + '</li>'; });
+    return s + '</ul></div>';
+  }
+  function secText(h, paras){
+    if (!paras || !paras.length) return '';
+    var s = '<div class="detail-sec"><h3>' + h + '</h3>';
+    paras.forEach(function(p){ s += '<p>' + p + '</p>'; });
+    return s + '</div>';
+  }
+
+  /* hand-written detail content for the 9 inventory categories, in page order.
+     All figures reuse the prices and counts already shown on the cards. */
+  var CAT = {
+    giftbox: [
+      ['里面有什么', ['珠链 1 条','山水挂牌 2 件、花件挂牌','镂空雕圆牌 2 枚','圆形大牌 1 件（平安扣式大圆绿牌）','乌鸡料龙牌','青金石方牌（配货，不是翡翠）','钟形牌等其余格件','全盒共 15 格，件件都在照片里数得出来']],
+      ['价格怎么算', ['整盒参考 <b>$1,200 – $2,600</b>，本类共计就是整盒价','拆开单卖总价可能更高，但出货慢；先整盒挂高价试水两周，无人问再拆','整盒价能不能站住，主要看里面两件重点绿牌的鉴定结果']],
+      ['怎么卖', ['线下寄卖和私享看货为主：礼盒适合当面看、当面成交','Etsy 只整盒挂售试水，不拆开零售','圣诞、母亲节、春节是礼品季窗口，提前上架']],
+      ['证书怎么办', ['礼盒里的大圆绿牌和右上角镂空绿圆牌已列入第一批送美验 10 件（清单第 1、2 件）','两件出报告后，整盒 15 件的价格才立得住','青金石方牌不是翡翠，不送翡翠检测']],
+      ['先做什么', ['整盒逐格编号（G-01 到 G-15），拍照存档','两件重点绿牌先取下去送检','整盒先挂价试水，不急着拆']]
+    ],
+    plaques: [
+      ['里面有什么', ['山水牌、无事牌、龙牌、悟道题材','大平安扣（带黄翡色）','葫芦、佛公、貔貅大件','扳指和带雕工的戒圈','约 20 件，用料比小件足']],
+      ['价格怎么算', ['单件参考 <b>$220 – $950</b>，本类共计 <b>$4,400 – $19,000</b>','是全盘金额最大的一类，也是最有希望摸到中高价位的部分','适合单独出证、单独定价，不跟小件混着卖']],
+      ['怎么卖', ['出证后在 Etsy 提价单卖，进精品区','线下寄卖同步：唐人街 Top Master、法拉盛 Rim\'s 这类懂行的店可以拿去谈','鉴定优先级全盘排第一']],
+      ['证书怎么办', ['重点件送 Mason-Kay，打印报告 $110 / 件','出 A 货报告后补证书图、按带证同类价上调重挂']],
+      ['先做什么', ['逐件量尺寸、称重、编号','按题材分组拍照（白底、上手、透光、瑕疵四件套）','最贵的几件先送检']]
+    ],
+    bangles: [
+      ['里面有什么', ['红板成排 11 只','单只透明架单独展示的淡果绿手镯 1 只','花青料手镯 1 只','约 13 只；颜色以白底、青白、淡果绿为主，水头偏糯、豆']],
+      ['价格怎么算', ['单只参考 <b>$180 – $680</b>，本类共计 <b>$2,340 – $8,840</b>','成排那盘中间的果绿手镯代表整盘种水上限，它的价格段决定其余手镯敢标到哪一段']],
+      ['怎么卖', ['Etsy 主挂，标题必须写内径毫米数——手镯不量圈口没法卖','线下同步放法拉盛、唐人街柜台寄卖：手镯吃试戴，线上看图下不了手，上手才成交','唐人街 Ling Ling Wu 专卖翡翠手镯，13 只可以拿去逐只比价']],
+      ['证书怎么办', ['单只展示的淡果绿手镯和手镯盘中间的果绿手镯已列入第一批送美验 10 件（清单第 3、4 件）','淡果绿那只建议另补 GIA，约 $168 – $210 / 件']],
+      ['先做什么', ['逐只量内径、条宽、厚度，编号 B-01 起','按圈口分组拍照存档','两只重点件先送检，其余等结果定价段']]
+    ],
+    carvings: [
+      ['里面有什么', ['粉晶金蟾大摆件（粉晶，不是翡翠，招财题材）','绿雕缠枝摆件','翡翠梳子（配木雕底座）','花青料小水盂','木雕龙牌挂件一对（木质）','红木珠手串','约 8 件']],
+      ['价格怎么算', ['单件参考 <b>$120 – $650</b>，本类共计 <b>$960 – $5,200</b>','按家居装饰和风水用品定价，不按翡翠首饰定价']],
+      ['怎么卖', ['Etsy 家居装饰类上架','线下风水用品店寄卖：法拉盛东西坊、Magic Jewelry 这类店对路','粉晶金蟾在美国风水用品店和 Etsy 家居类都有现成市场']],
+      ['证书怎么办', ['Mason-Kay 不收摆件和雕像类，这一类不送检','粉晶、木雕本来就不是翡翠，材质如实标注即可']],
+      ['先做什么', ['逐件量尺寸、称重','按材质分开标注：粉晶写粉晶、木雕写木雕，不标成翡翠','拍家居场景图，不只拍白底']]
+    ],
+    necklaces: [
+      ['里面有什么', ['白色大珠项链（配虎眼石隔珠和貔貅尾坠）','深灰细珠长链','油青长珠链，108 颗式（配青金石与南红隔珠）','灰青大珠手串 3 串','竹节手串一对','约 9 串']],
+      ['价格怎么算', ['单串参考 <b>$89 – $420</b>，本类共计 <b>$801 – $3,780</b>','珠串买家最在意珠径和颗数，这两个数比讲故事管用']],
+      ['怎么卖', ['Etsy 上架加线下寄卖','珠链配珍珠成套可以谈 47 街 Pearls Market 和法拉盛 New York Pearl Shop，它们的客群现成','整串卖，不拆颗']],
+      ['证书怎么办', ['深绿 108 珠链和灰绿大珠手串里最大最绿的一条已列入第一批送美验 10 件（清单第 5、6 件）','整串出报告后按带证价走 Etsy 精品区，比按颗拆卖值钱；送检的那条手串是另外两串的定价锚']],
+      ['先做什么', ['逐串量珠径、数颗数、量总长','三串大珠手串先挑最大最绿的一条送检','每串单独编号拍照']]
+    ],
+    whitejade: [
+      ['里面有什么', ['白色软玉质感的貔貅手把绳','椭圆白玉牌配白珠链','红色大椭圆吊坠','绿松石雕花吊坠（不是翡翠）','碧玉色水滴吊坠 2 件','冰紫水滴吊坠','约 10 件，材质各不相同']],
+      ['价格怎么算', ['单件参考 <b>$59 – $380</b>，本类共计 <b>$590 – $3,800</b>','这一类必须逐件鉴定后再定名定价，价格带只是暂定范围']],
+      ['怎么卖', ['鉴定确认材质后上 Etsy，线下同步分流','在美国把软玉标成翡翠、把染色料标成天然，会直接触发平台下架和退货纠纷，材质名没确认前不写死']],
+      ['证书怎么办', ['白珠链配的白色大椭圆吊坠和红色大椭圆吊坠已列入第一批送美验 10 件（清单第 7、8 件）','大椭圆吊坠要确认到底是翡翠还是软玉；红色大吊坠要查清是天然红翡还是染色处理','绿松石件不是翡翠，不进翡翠检测']],
+      ['先做什么', ['逐件编号、拍照、量尺寸称重','两件重点件先送检','其余等鉴定结果回来再定名上架']]
+    ],
+    small: [
+      ['里面有什么', ['佛公、观音、貔貅、金蟾','葫芦、四季豆、叶子、如意','平安扣、金枝玉叶等题材齐全','约 45 件，是全盘数量最大的一类','多为白、淡绿、飘花料']],
+      ['价格怎么算', ['单件参考 <b>$39 – $159</b>，本类共计 <b>$1,755 – $7,155</b>','单价全盘最低，但数量最大，是走量和攒店铺评价的主力']],
+      ['怎么卖', ['主攻 Etsy 小件专区，一件一拍：白底图加佩戴图加尺寸重量','组 3 件、5 件福袋套装提客单','线下寄卖柜同步铺货；平价店如唐人街 Happy Jade 可以谈小件整批出货','这一档先动起来：靠它把 Etsy 店的销量和好评做起来，后面贵货才好卖']],
+      ['证书怎么办', ['不逐件出证：一件报告 $110，快赶上货价，办证就亏','只抽测约 5 件探路','有国内 NGTC 证书的，附原证书加英文对照页；没有的如实写未出证','下层托盘里最大的白色佛公已列入第一批送美验 10 件（清单第 9 件），出证后做 Etsy 镇店款']],
+      ['先做什么', ['按题材分组编号、量尺寸、称重','先上架攒评价，走量档不等送检结果','标题写清天然翡翠和未出美国证，不夸大']]
+    ],
+    dragon: [
+      ['里面有什么', ['黄翡色龙牌大吊坠 1 件，带白珠挂绳','全柜最抢眼的单品之一','龙题材在美国男士买家和收藏向买家里有固定人群']],
+      ['价格怎么算', ['现在不定价，出证后定价，不预先标死','关键变量只有一个：颜色是天然黄翡还是处理过的，结果不同价格差几倍','一旦确认天然黄翡，它很可能直接升到全场最前面，到时按报告结果重新排位']],
+      ['怎么卖', ['送检后在 Etsy 做一条带证书的单品 listing','线下私享看货同步约人当面看','出证后也可以拿去 CIRCA、NY Showplace 这类收购行试价']],
+      ['证书怎么办', ['送检优先级最高，已列入第一批送美验 10 件（清单第 10 件）','建议走 GIA 补证，约 $168 – $210 / 件','如果结果是处理过的，如实标价转走装饰件渠道']],
+      ['先做什么', ['从柜里单独拿出来装袋编号','拍正反面和透光图，量长宽厚、称重','随第一批送检一起寄出']]
+    ],
+    slabs: [
+      ['里面有什么', ['已开片取镯的板料约 6 片','镯芯约 9 枚','若干边角料','整批约 20 件料，豆种白青料']],
+      ['价格怎么算', ['整批议价，按重量谈，不零售、不拆卖','不计入总货盘价 $12,046 – $50,375，单独另算','全盘整批打包口径约 $9,400 – $12,500 是成品部分的谈法，板料另议另加']],
+      ['怎么卖', ['线下整批打包给 47 街同行和纽约本地玉雕工作室，一次出掉不占资金','不上 Etsy，不走零售']],
+      ['证书怎么办', ['鉴定机构不测原石，不出证','卖点是“可再加工”，不是种水，同行自己会看料']],
+      ['先做什么', ['称总重，记每片重量','拍全家福照片','带照片和重量去 47 街询价，比三家再定']]
+    ]
+  };
+  var catalogIds = ['giftbox','plaques','bangles','carvings','necklaces','whitejade','small','dragon','slabs'];
+
+  function catalogHTML(card, sections){
+    var nameEl = card.querySelector('.name');
+    var enEl = card.querySelector('.en');
+    var imgEl = card.querySelector('figure img');
+    var h = '';
+    if (imgEl) h += '<div class="detail-hero"><img src="' + imgEl.getAttribute('src') + '" alt="' + (imgEl.getAttribute('alt') || '') + '" /></div>';
+    h += '<h1>' + (nameEl ? nameEl.textContent : '详细介绍') + '</h1>';
+    if (enEl) h += '<p class="d-en">' + enEl.textContent + '</p>';
+    h += pillHTML(card);
+    var desc = card.querySelector('.body p');
+    if (desc) h += secText('这一类是什么', [desc.textContent]);
+    sections.forEach(function(s){ h += secList(s[0], s[1]); });
+    h += secText('和全盘的关系', ['全盘已定价 7 类总价值 $12,046 – $50,375（中点约 $31,211）；待定价的龙牌和原石板料不计入这个数。价格都是未出鉴定报告前的内部参考定价带，不是评估价。']);
+    return h;
+  }
+
+  function appendCta(host){
+    if (!host || host.querySelector('.detail-cta')) return;
+    var s = document.createElement('span');
+    s.className = 'detail-cta';
+    s.textContent = '查看详细介绍 →';
+    host.appendChild(s);
+  }
+  function makeClickable(el, id, backHash){
+    el.classList.add('clickable');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('click', function(e){
+      if (e.target.closest('a,button')) return;
+      openDetail(id, backHash);
+    });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(id, backHash); }
+    });
+  }
+
+  /* catalog cards -> hand-written detail pages */
+  document.querySelectorAll('#catalog .card').forEach(function(card, i){
+    var key = catalogIds[i];
+    if (!key) return;
+    var id = 'cat-' + key;
+    detailRegistry[id] = { crumb: '二级页 · 货盘整理', build: function(){ return catalogHTML(card, CAT[key]); } };
+    appendCta(card.querySelector('.body') || card);
+    makeClickable(card, id, '#catalog');
+  });
+
+  /* generic detail page built from a card / tier / step's own content */
+  function autoHTML(el, extra){
+    var nameEl = el.querySelector('.name') || el.querySelector('h3');
+    var lvlEl = el.querySelector('.lvl');
+    var enEl = el.querySelector('.en');
+    var imgEl = el.querySelector('figure img');
+    var h = '';
+    if (imgEl) h += '<div class="detail-hero"><img src="' + imgEl.getAttribute('src') + '" alt="' + (imgEl.getAttribute('alt') || '') + '" /></div>';
+    if (lvlEl && nameEl && lvlEl !== nameEl) {
+      h += '<h1>' + nameEl.textContent + '</h1><p class="d-sub">' + lvlEl.textContent + '</p>';
+    } else {
+      h += '<h1>' + (nameEl ? nameEl.textContent : '详细介绍') + '</h1>';
+    }
+    if (enEl) h += '<p class="d-en">' + enEl.textContent + '</p>';
+    h += pillHTML(el);
+    var paras = [], addrHTML = '', fee = '';
+    el.querySelectorAll('p').forEach(function(p){
+      if (p.classList.contains('fee')) { fee = p.textContent; return; }
+      if (p.querySelector('a.ext') && p.textContent.indexOf('地址') === -1) return;
+      if (p.innerHTML.indexOf('地址') !== -1) { addrHTML = p.innerHTML; return; }
+      var t = p.textContent.trim();
+      if (t) paras.push(t);
+    });
+    if (paras.length) h += secText('详细介绍', paras);
+    var lis = [];
+    el.querySelectorAll('ul li').forEach(function(li){ lis.push(li.innerHTML); });
+    if (lis.length) h += secList('要点清单', lis);
+    if (addrHTML) h += '<div class="detail-sec"><h3>地址与联系</h3><div class="detail-addr">' + addrHTML + '</div></div>';
+    if (fee) h += '<div class="detail-sec"><h3>费用 / 适合的货</h3><p class="detail-fee">' + fee + '</p></div>';
+    var links = [];
+    el.querySelectorAll('a').forEach(function(a){
+      var href = a.getAttribute('href');
+      if (href && href.indexOf('http') === 0) links.push('<a href="' + href + '" target="_blank" rel="noopener">' + a.textContent + '</a>');
+    });
+    if (links.length) h += '<div class="detail-sec"><h3>相关链接</h3><div class="detail-links">' + links.join('') + '</div></div>';
+    if (extra) h += extra;
+    return h;
+  }
+  var SHOP_EXTRA = secList('去之前先做（跑店打法）', [
+    '先打电话问：收不收外来翡翠、做不做寄卖、分成怎么算，约好时间再带货上门，不要扛着整盘货直接进店',
+    '第一次只带照片册和编号清单，谈拢了第二次才带实物，逐件签收',
+    '一家店只放对路的货：手镯放专营店、摆件放风水店、小件放平价店，别整盘倒给一家压价',
+    '底线：没签清单不放货，没谈好丢损责任不放贵货',
+    '除了 NY Showplace 在官网明确写明收购翡翠和中国玉器，其余店是否收外来货、是否接寄卖，公开资料里都没有承诺，以电话确认和当面谈定为准'
+  ]) + secText('电话先问这一句（英文）', ['Hi, I have a collection of natural jadeite pieces from China — bangles, carved pendants, bead necklaces and a boxed gift set, around 100 pieces in total. Do you buy jadeite from outside sellers, or do you accept pieces on consignment? I can send photos first, or bring a short list with sizes and weights to your store. My email is homehandgq@163.com. Thank you.（本站线下名单板块里有这段话术的一键复制版）']);
+  var LAB_EXTRA = secList('送检费用与机构', [
+    'Mason-Kay（科罗拉多，专做翡翠）：打印版正式报告 $110 / 件；第一批 10 件正好够 10 件档 9 折，约 $990，回邮和保险另算，正常 7 – 10 天',
+    'GIA（纽约 47 街有实验室）：只给最贵的两件补——黄翡龙牌和单只展示的淡果绿手镯，约 $168 – $210 / 件',
+    '两家合计第一批预算约 $1,330 – $1,410；不送检的类别（小件、板料、摆件）理由见本板块下方的说明'
+  ]) + '<div class="detail-sec"><h3>相关链接</h3><div class="detail-links">' +
+    '<a href="https://www.masonkay.com/jadeite-services-and-fees" target="_blank" rel="noopener">Mason-Kay 价目页 ↗</a>' +
+    '<a href="https://www.gia.edu" target="_blank" rel="noopener">GIA 官网 ↗</a></div></div>';
+  var TIER_EXTRA = secText('执行口径', ['四档共用同一套编号、照片和价格，Etsy 店和线下寄卖不许各标各的价。整批打包口径：有人要整盘一次接，按总货盘价口径二约 $9,400 – $12,500 谈，板料和龙牌另议另加。次选渠道只在主线 60 天跑不动时按件转挂。']);
+
+  function registerAuto(el, id, crumb, backHash, extra){
+    detailRegistry[id] = { crumb: crumb, build: function(){ return autoHTML(el, extra); } };
+    appendCta(el.querySelector('.body') || el);
+    makeClickable(el, id, backHash);
+  }
+  document.querySelectorAll('#tiers-front .tier').forEach(function(el, i){
+    registerAuto(el, 'tier-' + (i + 1), '二级页 · 分档卖法', '#tiers-front', TIER_EXTRA);
+  });
+  document.querySelectorAll('#strategy .tier').forEach(function(el, i){
+    registerAuto(el, 'strategy-' + (i + 1), '二级页 · 卖法策略', '#strategy', TIER_EXTRA);
+  });
+  document.querySelectorAll('#us-lab-picks .step').forEach(function(el, i){
+    registerAuto(el, 'lab-' + (i + 1), '二级页 · 送美验精选', '#us-lab-picks', LAB_EXTRA);
+  });
+  document.querySelectorAll('#channels .card').forEach(function(el, i){
+    registerAuto(el, 'channel-' + (i + 1), '二级页 · 渠道清单', '#channels', '');
+  });
+  document.querySelectorAll('#offline-shops .card').forEach(function(el, i){
+    registerAuto(el, 'shop-' + (i + 1), '二级页 · 纽约线下店名单', '#offline-shops', SHOP_EXTRA);
+  });
+  document.querySelectorAll('#prep .step').forEach(function(el, i){
+    registerAuto(el, 'prep-' + (i + 1), '二级页 · 上架前四步', '#prep', '');
+  });
+
+  function showDetail(id){
+    var d = detailRegistry[id];
+    if (!d) return false;
+    detailContent.innerHTML = d.build();
+    detailCrumb.textContent = d.crumb;
+    currentDetail = id;
+    detailView.classList.add('open');
+    detailView.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    detailView.scrollTop = 0;
+    detailBackBtn.focus();
+    return true;
+  }
+  function hideDetail(){
+    currentDetail = null;
+    detailView.classList.remove('open');
+    detailView.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+  }
+  function openDetail(id, backHash){
+    if (currentDetail === id) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    returnHash = backHash || returnHash;
+    if (showDetail(id)) {
+      try { history.pushState({ detail: id }, '', '#/detail/' + id); } catch (e) {}
+    }
+  }
+  function closeDetail(){
+    if (!currentDetail) return;
+    hideDetail();
+    try { history.pushState(null, '', returnHash); } catch (e) {}
+    window.scrollTo(0, savedScrollY);
+  }
+  detailBackBtn.addEventListener('click', closeDetail);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && currentDetail) closeDetail();
+  });
+  window.addEventListener('popstate', function(){
+    var m = (location.hash || '').match(/^#\/detail\/(.+)$/);
+    if (m) { if (m[1] !== currentDetail) showDetail(m[1]); }
+    else if (currentDetail) hideDetail();
+  });
+  (function(){
+    var m = (location.hash || '').match(/^#\/detail\/(.+)$/);
+    if (m && detailRegistry[m[1]]) { savedScrollY = 0; showDetail(m[1]); }
+  })();
 
   /* left hamburger drawer: tap to open, tap again / tap a link / tap backdrop / Esc to close */
   var menuBtn = document.getElementById('menuBtn');
