@@ -182,6 +182,21 @@ td .plat{font-weight:900;white-space:nowrap;}
 .mini-list li{margin-bottom:8px;}
 .mini-list strong{color:var(--ink);}
 .ext-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px;margin-top:6px;}
+.check-list{margin:10px 0 4px;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:7px;}
+@media(min-width:560px){.check-list{grid-template-columns:1fr 1fr;}}
+.check-list li{position:relative;padding-left:24px;color:var(--ink2);font-size:15.5px;line-height:1.55;}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:900;}
+.check-list strong{color:var(--ink);}
+.plat-group{margin-top:14px;}
+.plat-group h4{margin:0 0 8px;font-size:16px;font-weight:900;}
+.plat-row{display:flex;flex-wrap:wrap;gap:8px;}
+.plat-row a,.plat-row span{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px;font-weight:700;text-decoration:none;}
+.plat-row a{background:var(--blue);color:#fff;}
+.plat-row span{background:var(--surface2);color:var(--ink2);}
+.social-list{margin:10px 0 4px;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:9px;}
+.social-list li{color:var(--ink2);font-size:15.5px;line-height:1.55;}
+.social-list a{font-weight:900;color:var(--blue-deep);text-decoration:none;}
+.social-list strong{color:var(--ink);}
 .contact-grid{display:grid;grid-template-columns:1fr;gap:16px;}
 @media(min-width:760px){.contact-grid{grid-template-columns:repeat(2,1fr);}}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
@@ -385,36 +400,93 @@ footer .f-slogan{color:var(--ink);font-weight:700;font-size:16px;margin-top:12px
     </article>
   </div>
 
-  <h3 style="font-size:23px;font-weight:900;margin:38px 0 6px;">怎么做 ｜ 四个渠道</h3>
-  <p class="lead" style="margin-bottom:16px;">打法落在四个渠道上：<strong>谷歌商户页、网站、社交媒体、专业的老外平台</strong>。<strong>渠道按每个协会、品牌、实体店当前目标组合，不是一套模板套所有人</strong>——呼应前面 1 对 1 定制化：先发现问题，再解决问题。</p>
+  <h3 style="font-size:23px;font-weight:900;margin:38px 0 6px;">怎么做 ｜ 四个渠道逐项罗列</h3>
+  <p class="lead" style="margin-bottom:16px;">打法落在四个渠道上：<strong>谷歌商户页、网站、专业老外平台、各社交平台</strong>。渠道按每个协会、品牌、实体店当前目标组合，1 对 1 定制化，不是一套模板套所有人。</p>
   <div class="cards c2">
     <article class="card plain">
       <p class="num">渠道 01</p>
       <h3>谷歌商户页</h3>
-      <p>把 Google 商户资料做完整——类别、营业时间、照片、服务项目、评价回复，让附近客人<strong>搜得到、看得懂、敢打电话</strong>。</p>
+      <p>让附近客人<strong>搜得到、看得懂、敢打电话</strong>。具体做：</p>
+      <ul class="check-list">
+        <li><strong>商户类别</strong>选对</li>
+        <li><strong>营业时间、地址、电话</strong>准确</li>
+        <li><strong>门店与服务照片</strong>齐全</li>
+        <li><strong>服务项目和价格</strong>列清</li>
+        <li><strong>评价回复</strong>与口碑维护</li>
+        <li><strong>商户帖子</strong>定期更新</li>
+        <li><strong>问答</strong>维护</li>
+      </ul>
       <a class="ext-link" href="https://www.google.com/business/" target="_blank" rel="noopener">打开 Google 商户资料官网 ↗</a>
     </article>
     <article class="card plain">
       <p class="num">渠道 02</p>
       <h3>网站</h3>
-      <p>官网搭建或改版，<strong>中英文双语</strong>，服务、价格、预约入口齐全，跟谷歌商户页和社媒账号打通互相导流。</p>
+      <p>官网是承接页，商户页和社媒的流量都落到这里。具体做：</p>
+      <ul class="check-list">
+        <li><strong>官网搭建</strong>或改版</li>
+        <li><strong>中英文双语</strong></li>
+        <li><strong>服务与价格页</strong></li>
+        <li><strong>在线预约入口</strong></li>
+        <li><strong>会员企业展示</strong></li>
+        <li><strong>活动页面</strong></li>
+        <li>跟<strong>谷歌商户页和社媒账号打通</strong>，互相导流</li>
+        <li><strong>基础搜索优化</strong></li>
+      </ul>
     </article>
-    <article class="card plain">
-      <p class="num">渠道 03</p>
-      <h3>社交媒体</h3>
-      <p>TikTok、Instagram、Facebook、YouTube 等账号内容运营，<strong>国内团队承接日常运营和内容制作</strong>，美国本地负责定位、活动和对接。</p>
-    </article>
-    <article class="card plain">
-      <p class="num">渠道 04</p>
-      <h3>专业老外平台</h3>
-      <p>按行业上主流老外平台承接客人：<strong>美业</strong>上 ClassPass、Fresha、Groupon、Yelp，<strong>餐饮</strong>上 Yelp、TripAdvisor，<strong>地产</strong>上 Zillow 等，<strong>协会活动</strong>上 Eventbrite、LinkedIn。先按行业和当前目标选平台、做资料和内容承接，再按数据复盘调整。</p>
-      <p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-        <a class="ext-link" href="https://www.yelp.com/" target="_blank" rel="noopener">Yelp ↗</a>
-        <a class="ext-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener">TripAdvisor ↗</a>
-        <a class="ext-link" href="https://www.eventbrite.com/" target="_blank" rel="noopener">Eventbrite ↗</a>
-        <a class="ext-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </p>
-    </article>
+  </div>
+  <article class="card plain" style="margin-top:16px;">
+    <p class="num">渠道 03</p>
+    <h3>专业老外平台（按行业上）</h3>
+    <p>按行业和当前目标选平台，做资料、内容和承接，再按数据复盘调整。</p>
+    <div class="plat-group">
+      <h4>美业</h4>
+      <div class="plat-row">
+        <a href="https://classpass.com/" target="_blank" rel="noopener">ClassPass ↗</a>
+        <a href="https://www.fresha.com/" target="_blank" rel="noopener">Fresha ↗</a>
+        <a href="https://www.groupon.com/" target="_blank" rel="noopener">Groupon ↗</a>
+        <a href="https://www.yelp.com/" target="_blank" rel="noopener">Yelp ↗</a>
+        <a href="https://booksy.com/" target="_blank" rel="noopener">Booksy ↗</a>
+        <a href="https://www.thumbtack.com/" target="_blank" rel="noopener">Thumbtack ↗</a>
+      </div>
+    </div>
+    <div class="plat-group">
+      <h4>餐饮</h4>
+      <div class="plat-row">
+        <a href="https://www.yelp.com/" target="_blank" rel="noopener">Yelp ↗</a>
+        <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener">TripAdvisor ↗</a>
+        <span>Google 评价</span>
+      </div>
+    </div>
+    <div class="plat-group">
+      <h4>地产</h4>
+      <div class="plat-row">
+        <a href="https://www.zillow.com/" target="_blank" rel="noopener">Zillow ↗</a>
+        <a href="https://www.realtor.com/" target="_blank" rel="noopener">Realtor.com ↗</a>
+      </div>
+    </div>
+    <div class="plat-group">
+      <h4>协会活动</h4>
+      <div class="plat-row">
+        <a href="https://www.eventbrite.com/" target="_blank" rel="noopener">Eventbrite ↗</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </article>
+  <article class="card plain" style="margin-top:16px;">
+    <p class="num">渠道 04</p>
+    <h3>各社交平台</h3>
+    <ul class="social-list">
+      <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a> —— 短视频种草，承接年轻客群和到店意向。</li>
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a> —— 品牌形象与客作展示，承接看颜值选店的客人。</li>
+      <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a> —— 主页、社群与活动传播，承接本地社区人群。</li>
+      <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a> —— 长视频与 Shorts，沉淀品牌故事和项目讲解。</li>
+      <li><a href="https://x.com/" target="_blank" rel="noopener">X ↗</a> —— 话题传播与品牌发声，新品活动第一时间发布。</li>
+      <li><strong>小红书</strong> —— 图文种草，承接华人客群的搜索和口碑。</li>
+      <li><strong>微信公众号</strong> —— 活动通知与会员维护，承接老客复购。</li>
+    </ul>
+  </article>
+  <div class="callout">
+    <p>短视频运营搭建放到国内做：账号搭建、内容制作、发布排期、数据复盘由国内团队承接；美国本地负责定位、拍摄素材、活动落地和客户对接。</p>
   </div>
 
   <p class="note">商协会参与、引荐及活动按项目确认，不代表官方背书。</p>
