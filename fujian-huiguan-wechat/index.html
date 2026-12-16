@@ -15,7 +15,7 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:36px}
-  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:grid;grid-template-columns:430px minmax(0,1fr);gap:44px;align-items:start}
+  .wrap{margin:0 auto;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100dvh}
   /* ---------- 说明区（次要，放手机右侧） ---------- */
   .intro{padding-top:10px}
   .kicker{display:inline-flex;align-items:center;gap:8px;background:#07c160;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
@@ -45,12 +45,12 @@
   .notes b{color:#191919}
   .hint{font-size:13px;color:#8a938b;margin-top:16px;line-height:1.6}
   /* ---------- 手机 ---------- */
-  .phone-col{position:sticky;top:20px;order:-1}
+  .phone-col{width:min(430px,100%)}
   .phone{
     width:min(430px,100%);margin:0 auto;background:#111;border-radius:52px;padding:11px;
     box-shadow:0 30px 70px rgba(20,40,28,.28),0 4px 16px rgba(20,40,28,.18);
   }
-  .screen-wrap{background:#ededed;border-radius:42px;overflow:hidden;height:min(830px,calc(100vh - 70px));min-height:620px;display:flex;flex-direction:column;position:relative}
+  .screen-wrap{background:#ededed;border-radius:42px;overflow:hidden;height:min(830px,calc(100dvh - 92px));min-height:620px;display:flex;flex-direction:column;position:relative}
   .statusbar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:14px;font-weight:600;background:inherit}
   .statusbar .icons{display:flex;gap:6px;align-items:center}
   .navbar{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px 10px;min-height:48px}
@@ -237,20 +237,14 @@
   .detail .source a{color:#576b95;word-break:break-all}
   @media (max-width:520px){.fact-grid{grid-template-columns:1fr}.timeline .yr{width:72px}}
   @media (max-width:900px){
-    .wrap{grid-template-columns:1fr;gap:26px;padding:20px 14px 34px}
-    .intro{padding-top:0}
-    h1{font-size:29px}
-    .phone-col{position:static;order:-1}
-    .screen-wrap{height:min(800px,calc(100dvh - 40px))}
+    .wrap{padding:20px 14px}
+    .screen-wrap{height:min(800px,calc(100dvh - 92px))}
   }
   @media (max-width:640px){
-    /* 手机端打开即聊天窗口占满首屏，说明区在下方 */
-    .wrap{padding:0;gap:0}
+    /* 手机端微信界面全屏 */
+    .wrap{padding:0}
     .phone{width:100%;border-radius:0;padding:0;box-shadow:none}
     .screen-wrap{border-radius:0;min-height:0;height:calc(100dvh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .phone-caption{padding:14px 18px 4px;margin-top:0}
-    .intro{padding:24px 18px 36px}
-    .switcher{grid-template-columns:1fr}
   }
   /* 微信聊天列表 */
   #scr-chats{background:#fff;display:none;flex-direction:column}
@@ -330,93 +324,6 @@
 </head>
 <body>
 <main class="wrap">
-  <section class="intro">
-    <span class="kicker">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C5 4 2 6.6 2 9.9c0 1.9 1 3.5 2.6 4.6L4 17l2.8-1.5c.6.2 1.2.3 1.9.3.3 0 .7 0 1-.1-.2-.5-.3-1.1-.3-1.7 0-3.2 3-5.8 6.7-5.8h.5C17.5 5.7 13.4 4 8.7 4zm7.4 5.6c-3.2 0-5.7 2.2-5.7 4.9s2.6 4.9 5.7 4.9c.6 0 1.1-.1 1.6-.3L20 20l-.5-2.1c1.4-.9 2.3-2.2 2.3-3.8 0-2.7-2.5-4.5-5.7-4.5z"/></svg>
-      微信服务号 · 效果样机
-    </span>
-    <h1>美国福建会馆<br><span class="red">服务号</span>做出来<br>就是这个样子</h1>
-
-    <div class="switcher" role="tablist" aria-label="切换样机画面">
-      <button type="button" data-goto="chat" class="active"><span class="num">1</span><span><b>服务号聊天窗口</b><span>打开默认就是这个界面：3 波群发推送都在里面，上滑翻历史</span></span></button>
-      <button type="button" data-goto="chats"><span class="num">2</span><span><b>微信聊天列表</b><span>点聊天窗口左上返回回到这里，服务号带未读红点</span></span></button>
-      <button type="button" data-goto="profile"><span class="num">3</span><span><b>服务号主页</b><span>点头像或账号名进入的资料页</span></span></button>
-      <button type="button" data-goto="articles"><span class="num">4</span><span><b>文章合集</b><span>9 篇文章都能点开，可筛选、可搜标题</span></span></button>
-      <button type="button" data-goto="detail"><span class="num">5</span><span><b>文章详情</b><span>每篇都是长图文：封面大图 + 分节正文 + 多张配图</span></span></button>
-    </div>
-
-
-    <div class="lib">
-      <div class="lib-card">
-        <h2><span class="dot"></span>会馆档案</h2>
-        <p class="sub">公开注册与报道信息汇总，正式发布前请会馆核对。</p>
-        <div class="fact-grid">
-          <div class="fact"><div class="fk">中文名</div><div class="fv">美国福建会馆</div></div>
-          <div class="fact"><div class="fk">英文法定名</div><div class="fv">FUJIAN ASSOCIATION IN USA, INC.</div></div>
-          <div class="fact"><div class="fk">所在地</div><div class="fv">纽约 · 法拉盛</div></div>
-          <div class="fact"><div class="fk">主体类型</div><div class="fv">纽约州非营利法人</div></div>
-          <div class="fact"><div class="fk">纽约州 DOS 注册号</div><div class="fv">4472131</div></div>
-          <div class="fact"><div class="fk">EIN</div><div class="fv">46-3882517</div></div>
-          <div class="fact"><div class="fk">IRS 公开记录地址</div><div class="fv">33-70 Prince St, Flushing, NY 11354-2745（地址以会馆确认的为准）</div></div>
-          <div class="fact"><div class="fk">宗旨</div><div class="fv">团结互助、服务侨胞</div></div>
-          <div class="fact"><div class="fk">现任主席</div><div class="fv">陈昭银（第 14 届，2024 年继任）</div></div>
-          <div class="fact"><div class="fk">里程碑</div><div class="fv">2024 年 6 月 8 日成立 40 周年庆典</div></div>
-        </div>
-      </div>
-
-      <div class="lib-card">
-        <h2><span class="dot"></span>主席与主要职员</h2>
-        <p class="sub">据 2024 年第 14 届就职与 2025 年总领馆走访报道整理。</p>
-        <div class="people">
-          <span><b>主席</b>陈昭银</span><span><b>总理</b>陈葆顺</span>
-          <span><b>第一常务副主席</b>冯为星</span><span><b>名誉主席</b>陈兴合</span>
-          <span><b>秘书长</b>郑凤生</span><span><b>办公室主任</b>林利锋</span>
-          <span><b>荣誉主席</b>卢天星</span><span><b>常务副主席</b>郑师飞</span>
-          <span><b>常务副主席</b>王秀华</span><span><b>常务副主席</b>郑日贵</span>
-          <span><b>常务副主席</b>游必胜</span><span><b>常务副主席</b>李振棋</span>
-          <span><b>常务副主席</b>郑学健</span><span><b>常务副主席</b>卓太旺</span>
-          <span><b>常务副主席</b>王宪乐</span><span><b>常务副主席</b>林誉</span>
-          <span><b>妇女部长</b>林丽芳</span>
-        </div>
-      </div>
-
-      <div class="lib-card">
-        <h2><span class="dot"></span>服务项目</h2>
-        <p class="sub">点手机底部菜单「会员服务」可逐项查看。</p>
-        <div class="fact-grid">
-          <div class="fact"><div class="fk">领事服务进社区</div><div class="fv">协助驻纽约总领馆在会馆受理 60 岁以上护照换发、儿童旅行证、健在证明</div></div>
-          <div class="fact"><div class="fk">法律援助</div><div class="fv">为闽籍侨胞提供法律方面的协助与转介</div></div>
-          <div class="fact"><div class="fk">文化交流</div><div class="fv">中秋国庆升旗等会馆主办的节庆与文化活动</div></div>
-          <div class="fact"><div class="fk">教育支持</div><div class="fv">关怀留学生与新移民，疫情期间响应“爱心守护”</div></div>
-          <div class="fact"><div class="fk">乡亲互助</div><div class="fv">社区服务中心日常接待，证件与社区资源咨询</div></div>
-          <div class="fact"><div class="fk">社区参与</div><div class="fv">义工、签名、参政议政与社区议题发声</div></div>
-        </div>
-      </div>
-
-      <div class="lib-card">
-        <h2><span class="dot"></span>大事记 · 2019–2025</h2>
-        <p class="sub">手机文章合集里有每一条的完整报道。</p>
-        <ul class="timeline">
-          <li><span class="yr">2025.09</span><span class="ev"><b>会馆庆中秋迎国庆升旗仪式</b>：美国福建会馆主办，陈昭银主席主持，活动全程直播。</span></li>
-          <li><span class="yr">2025.05</span><span class="ev"><b>总领馆走访美国福建会馆</b>：孙丽萍副总领事一行到会馆座谈，肯定会馆在领事服务进社区中的关键作用。</span></li>
-          <li><span class="yr">2024.06</span><span class="ev"><b>成立 40 周年庆典暨第 14 届新职员就职</b>，千人出席，陈昭银继任主席，获国会议员孟昭文嘉奖。</span></li>
-          <li><span class="yr">2024 春</span><span class="ev"><b>领事服务进社区在会馆举行</b>，陈昭银主席接受《邓婷访谈》专访，谈护照、旅行证与健在证明受理。</span></li>
-          <li><span class="yr">2023.09</span><span class="ev"><b>会馆庆中秋迎国庆活动</b>在法拉盛举行，乡亲欢聚共庆双节。</span></li>
-          <li><span class="yr">2021.12</span><span class="ev"><b>会馆召开新闻发布会</b>，反对在华人社区建游民所、关注社区建设。</span></li>
-          <li><span class="yr">2021.07</span><span class="ev"><b>会馆举行美国国庆庆祝典礼</b>，呼吁华人积极参政议政、踊跃投票。</span></li>
-          <li><span class="yr">2020.03</span><span class="ev"><b>会馆响应“爱心守护”</b>，帮扶在纽约的福建留学生。</span></li>
-          <li><span class="yr">2019.09</span><span class="ev"><b>会馆主办国庆游行</b>：庆祝新中国成立 70 周年暨纽约州“中国日”游行，60 余个闽籍侨团协办。</span></li>
-        </ul>
-      </div>
-
-      <div class="lib-card">
-        <h2><span class="dot"></span>报道来源索引</h2>
-        <p class="sub">9 篇报道的原文出处，点击打开原文。</p>
-        <ul class="src-list" id="srcIndex"></ul>
-      </div>
-    </div>
-  </section>
-
   <section class="phone-col">
     <div class="phone">
       <div class="screen-wrap" id="phoneWrap">
