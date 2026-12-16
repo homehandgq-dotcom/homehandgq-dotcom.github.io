@@ -234,7 +234,7 @@
     .wrap{grid-template-columns:1fr;gap:26px;padding:20px 14px 34px}
     .intro{padding-top:0}
     h1{font-size:29px}
-    .phone-col{position:static}
+    .phone-col{position:static;order:-1}
     .screen-wrap{height:min(800px,calc(100dvh - 40px))}
   }
   @media (max-width:520px){
@@ -242,6 +242,35 @@
     .phone{border-radius:40px;padding:8px}
     .screen-wrap{border-radius:33px;min-height:560px}
   }
+  /* 微信聊天列表 */
+  #scr-chats{background:#fff;display:none;flex-direction:column}
+  #scr-chats.on{display:flex}
+  .chatlist-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+  .chatlist-scroll::-webkit-scrollbar{display:none}
+  .wx-search{margin:10px 14px 6px;background:#f5f5f5;border-radius:8px;padding:9px;color:#9a9a9a;font-size:14px;text-align:center;width:calc(100% - 28px)}
+  .conv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid #f2f2f2;background:#fff}
+  .conv:active{background:#f5f5f5}
+  .conv .c-avatar{width:49px;height:49px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;line-height:1.25;text-align:center;position:relative}
+  .conv .c-avatar.hall{background:radial-gradient(circle at 50% 38%,#c92c1c,#8f1d12 78%);color:#f7d774}
+  .conv .badge{position:absolute;top:-6px;right:-6px;background:#fa5151;color:#fff;font-size:11px;font-weight:600;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+  .conv .c-main{flex:1;min-width:0}
+  .conv .c-name{font-size:16.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+  .conv .c-prev{font-size:13.5px;color:#9a9a9a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv .c-time{flex:none;font-size:12px;color:#b2b2b2;align-self:flex-start;margin-top:3px}
+  .tabbar{flex:none;display:flex;background:#f7f7f7;border-top:1px solid #e2e2e2;padding:6px 0 8px}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#191919;padding:2px 0}
+  .tabbar button svg{width:25px;height:25px}
+  .tabbar button.active{color:#07c160;font-weight:600}
+  .art-search{padding:12px 16px 0}
+  .art-search input{width:100%;border:1px solid #e6e6e6;background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px;outline:none}
+  .art-search input:focus{border-color:#07c160}
+  .art-count{padding:10px 18px 0;font-size:12.5px;color:#9a9a9a}
+  .detail-actions{flex-wrap:wrap}
+  .byline .who-btn{flex:1;min-width:0;text-align:left;padding:0}
+  .byline .who-btn b{font-size:14px;color:#576b95;display:block}
+  .byline .who-btn span{font-size:12px;color:#999}
+  .avatar-btn{padding:0;flex:none}
+  .all-history{display:block;width:calc(100% - 40px);margin:14px 20px 4px;background:#f7f7f7;border-radius:10px;padding:13px;font-size:14.5px;color:#333}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -253,13 +282,14 @@
       微信服务号 · 效果样机
     </span>
     <h1>美国福建会馆<br><span class="red">服务号</span>做出来<br>就是这个样子</h1>
-    <p class="lede">这是一台可以点着玩的手机样机，内容已按全网公开报道充实：会馆档案、主席与职员、服务项目，以及 2018–2026 年 18 篇真实活动报道都在里面，每篇标注来源并可打开原文。点下面的按钮，或直接点手机里的菜单和文章，都能切换画面。</p>
+    <p class="lede">这是一台可以点着玩的手机样机，内容已按全网公开报道充实：会馆档案、主席与职员、服务项目，以及 2018 年 10 月至 2026 年 5 月共 26 篇真实活动报道都在里面，每篇标注来源，其中 25 篇可打开原文。点下面的按钮，或直接点手机里的菜单和文章，都能切换画面。</p>
 
     <div class="switcher" role="tablist" aria-label="切换样机画面">
-      <button type="button" data-goto="profile" class="active"><span class="num">1</span><span><b>服务号主页</b><span>乡亲搜到会馆时看到的资料页</span></span></button>
-      <button type="button" data-goto="chat"><span class="num">2</span><span><b>群发推送 + 底部菜单</b><span>重要通知推到聊天列表，菜单在最下方</span></span></button>
-      <button type="button" data-goto="articles"><span class="num">3</span><span><b>文章合集</b><span>平时更新的文章都收在这里</span></span></button>
-      <button type="button" data-goto="detail"><span class="num">4</span><span><b>文章详情</b><span>点开一篇文章的样子</span></span></button>
+      <button type="button" data-goto="chats" class="active"><span class="num">1</span><span><b>微信聊天列表</b><span>服务号出现在乡亲的微信首页，带未读红点</span></span></button>
+      <button type="button" data-goto="chat"><span class="num">2</span><span><b>群发推送 + 底部菜单</b><span>点进会话看图文卡片，底部三菜单可展开</span></span></button>
+      <button type="button" data-goto="profile"><span class="num">3</span><span><b>服务号主页</b><span>点头像或账号名进入的资料页</span></span></button>
+      <button type="button" data-goto="articles"><span class="num">4</span><span><b>文章合集</b><span>26 篇都能点开，可筛选、可搜标题</span></span></button>
+      <button type="button" data-goto="detail"><span class="num">5</span><span><b>文章详情</b><span>点开一篇文章读全文的样子</span></span></button>
     </div>
 
     <div class="notes">
@@ -279,11 +309,11 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <span><b>内容已经是真的。</b>18 篇报道从 2018 年感恩敬老联欢会到 2026 年母亲节晚会，按日期排列、可按栏目筛选；正式运营后把封面换成活动照片即可。</span>
+          <span><b>内容已经是真的。</b>26 篇报道从 2018 年世界福建同乡恳亲大会到 2026 年福建同乡会 84 周年庆典，按日期排列、可按栏目筛选；正式运营后把封面换成活动照片即可。</span>
         </li>
       </ul>
     </div>
-    <p class="hint">文章为公开报道的改写摘要，标题下注明主办／协办／出席与来源媒体，详情页底部可打开原文链接。会馆地址为 IRS 公开记录，正式发布前以会馆确认的为准。</p>
+    <p class="hint">文章为公开报道的改写摘要，标题下注明主办／协办／出席与来源媒体，详情页底部可打开原文链接（慈善基金会二周年一篇原文链接待会馆确认）。会馆地址为 IRS 公开记录，正式发布前以会馆确认的为准。</p>
 
     <div class="lib">
       <div class="lib-card">
@@ -336,19 +366,19 @@
         <h2><span class="dot"></span>大事记 · 2018–2026</h2>
         <p class="sub">手机文章合集里有每一条的完整报道。</p>
         <ul class="timeline">
-          <li><span class="yr">2026</span><span class="ev"><b>出席社区庆典</b>：缅甸华侨联谊会 50 周年、纽约亚裔妇女会就职暨母亲节晚会，陈昭银主席出席致词。</span></li>
+          <li><span class="yr">2026</span><span class="ev"><b>出席社区庆典</b>：福建同乡会 84 周年、缅甸华侨联谊会 50 周年、纽约亚裔妇女会就职暨母亲节晚会、亭江联合总会新春团拜，陈昭银主席出席致词。</span></li>
           <li><span class="yr">2025.09</span><span class="ev"><b>庆中秋迎国庆升旗仪式</b>在会馆举行，陈昭银主席主持。</span></li>
           <li><span class="yr">2025.05</span><span class="ev"><b>总领馆走访</b>：孙丽萍副总领事一行到会馆座谈，肯定侨社贡献；同月协办八闽美食风情分享会。</span></li>
           <li><span class="yr">2024.06</span><span class="ev"><b>成立 40 周年庆典暨第 14 届新职员就职</b>，千人出席，陈昭银继任主席，获国会议员孟昭文嘉奖。</span></li>
           <li><span class="yr">2024 春</span><span class="ev"><b>领事服务进社区</b>在会馆设点，陈昭银接受专访谈护照、旅行证与健在证明受理。</span></li>
           <li><span class="yr">2019.09</span><span class="ev"><b>主办国庆游行</b>：庆祝新中国成立 70 周年暨纽约州“中国日”游行，60 余个闽籍侨团协办。</span></li>
-          <li><span class="yr">2018–2023</span><span class="ev">感恩敬老、新春花车游行、爱心守护留学生、美国国庆庆典、社区议题发布会等持续开展。</span></li>
+          <li><span class="yr">2018–2023</span><span class="ev">世界福建同乡恳亲大会受访、感恩敬老、新春花车游行、爱心守护留学生、牵头反歧视集会、为孟昭文筹款签署、社区议题发布会等持续开展。</span></li>
         </ul>
       </div>
 
       <div class="lib-card">
         <h2><span class="dot"></span>报道来源索引</h2>
-        <p class="sub">18 篇报道的原文出处，点击打开原文。</p>
+        <p class="sub">26 篇报道的原文出处，其中 25 篇点击打开原文，1 篇待确认。</p>
         <ul class="src-list" id="srcIndex"></ul>
       </div>
     </div>
@@ -369,15 +399,62 @@
           <span class="side"><button type="button" class="icon-btn" id="navBack" aria-label="返回" style="display:none">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
           </button></span>
-          <span class="title" id="navTitle">美国福建会馆</span>
+          <span class="title" id="navTitle">微信</span>
           <span class="side right"><button type="button" class="icon-btn" id="navMore" aria-label="更多">
             <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
           </button></span>
         </div>
 
         <div class="screens">
+          <!-- 0 微信聊天列表 -->
+          <div class="screen on" id="scr-chats">
+            <div class="chatlist-scroll">
+              <button type="button" class="wx-search" data-goto="articles">搜索</button>
+              <button type="button" class="conv" id="convService">
+                <span class="c-avatar hall">福建<br>会馆<span class="badge" id="unreadBadge">3</span></span>
+                <span class="c-main">
+                  <span class="c-name">美国福建会馆
+                    <svg class="verified" viewBox="0 0 24 24" aria-label="已认证"><circle cx="12" cy="12" r="10" fill="#f5a623"/><path d="M8.2 12.4l2.5 2.5 5-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="c-prev" style="display:block">美国福建同乡会成立84周年庆典在纽约举行，陈昭银主席出席</span>
+                </span>
+                <span class="c-time">5月31日</span>
+              </button>
+              <button type="button" class="conv" data-goto="articles">
+                <span class="c-avatar" style="background:#2f6fb2;font-size:15px">订</span>
+                <span class="c-main"><span class="c-name">订阅号消息</span>
+                <span class="c-prev" style="display:block">美国福建会馆：纽约亚裔妇女会就职暨母亲节晚会</span></span>
+                <span class="c-time">5月9日</span>
+              </button>
+              <button type="button" class="conv" data-open-page="consular">
+                <span class="c-avatar" style="background:#07c160;font-size:15px">领</span>
+                <span class="c-main"><span class="c-name">领事服务提醒</span>
+                <span class="c-prev" style="display:block">领事服务进社区：护照换发、儿童旅行证、健在证明</span></span>
+                <span class="c-time">5月7日</span>
+              </button>
+              <button type="button" class="conv" data-toast="样机演示：乡亲群聊不在本次演示范围内，点“美国福建会馆”看服务号">
+                <span class="c-avatar" style="background:#e07b1f;font-size:15px">乡</span>
+                <span class="c-main"><span class="c-name">福建乡亲联谊群</span>
+                <span class="c-prev" style="display:block">乡亲们：活动照片整理好啦，点开看看</span></span>
+                <span class="c-time">昨天</span>
+              </button>
+              <button type="button" class="conv" data-toast="样机演示：侨团联谊群不在本次演示范围内，点“美国福建会馆”看服务号">
+                <span class="c-avatar" style="background:#a83272;font-size:15px">侨</span>
+                <span class="c-main"><span class="c-name">纽约闽籍侨团联谊</span>
+                <span class="c-prev" style="display:block">各侨团近期活动通知汇总</span></span>
+                <span class="c-time">星期一</span>
+              </button>
+            </div>
+            <nav class="tabbar" aria-label="微信底部栏">
+              <button type="button" class="active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.7 4C5 4 2 6.6 2 9.9c0 1.9 1 3.5 2.6 4.6L4 17l2.8-1.5c.6.2 1.2.3 1.9.3.3 0 .7 0 1-.1-.2-.5-.3-1.1-.3-1.7 0-3.2 3-5.8 6.7-5.8h.5C17.5 5.7 13.4 4 8.7 4zm7.4 5.6c-3.2 0-5.7 2.2-5.7 4.9s2.6 4.9 5.7 4.9c.6 0 1.1-.1 1.6-.3L20 20l-.5-2.1c1.4-.9 2.3-2.2 2.3-3.8 0-2.7-2.5-4.5-5.7-4.5z"/></svg>微信</button>
+              <button type="button" data-toast="样机演示微信聊天列表，点“美国福建会馆”进入服务号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.6.2 4.7 1.8 5.4 4.8"/></svg>通讯录</button>
+              <button type="button" data-toast="样机演示微信聊天列表，点“美国福建会馆”进入服务号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>发现</button>
+              <button type="button" data-toast="样机演示微信聊天列表，点“美国福建会馆”进入服务号"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5"/></svg>我</button>
+            </nav>
+          </div>
+
           <!-- 1 主页资料页 -->
-          <div class="screen on" id="scr-profile">
+          <div class="screen" id="scr-profile">
             <div class="cover">
               <svg viewBox="0 0 430 190" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0 150 L70 92 L130 132 L205 70 L275 124 L345 82 L430 138 L430 190 L0 190 Z" fill="rgba(0,0,0,.18)"/>
@@ -426,6 +503,7 @@
             </div>
             <div class="section-head"><h3>最新文章</h3><button type="button" data-goto="articles">全部消息 ›</button></div>
             <div id="profileArticles"></div>
+            <button type="button" class="all-history" data-goto="articles">查看全部历史文章（26 篇 · 2018–2026）›</button>
             <div class="profile-foot">美国福建会馆 · FUJIAN ASSOCIATION IN USA, INC.<br>服务号样机 · 正式上线后内容以会馆发布为准</div>
           </div>
 
@@ -434,28 +512,28 @@
             <div class="chat-scroll" id="chatScroll">
               <div class="chat-time"><span>欢迎关注</span></div>
               <div class="msg">
-                <div class="m-avatar">福建<br>会馆</div>
+                <button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>
                 <div class="bubble">欢迎关注美国福建会馆！<br>会馆动态、活动通知和乡亲服务信息都会在这里发布。点下方菜单，可以查看会馆介绍、会员服务和近期活动。</div>
               </div>
-              <div class="chat-time"><span>本月群发精选</span></div>
+              <div class="chat-time"><span>5月31日</span></div>
               <div class="msg">
-                <div class="m-avatar">福建<br>会馆</div>
+                <button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>
                 <div class="push-card">
-                  <button type="button" class="push-cover" data-open-article="0" style="background:linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f);width:100%;text-align:left">
-                    <span><span class="push-tag">群发推送</span><span class="pt" style="display:block">纽约亚裔妇女会第二届就职暨母亲节晚会，陈昭银主席出席致词</span></span>
+                  <button type="button" class="push-cover" data-open-article="0" style="background:linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f);width:100%;text-align:left">
+                    <span><span class="push-tag">群发推送</span><span class="pt" style="display:block">美国福建同乡会成立84周年庆典在纽约举行，陈昭银主席出席</span></span>
                   </button>
-                  <button type="button" class="push-sub" data-open-article="3">
-                    <span class="st">会馆庆中秋迎国庆和纽约州中国日及升旗仪式</span>
-                    <span class="sthumb" style="background:linear-gradient(135deg,#b42318,#e07b1f)">旗</span>
+                  <button type="button" class="push-sub" data-open-article="1">
+                    <span class="st">纽约亚裔妇女会第二届就职暨母亲节晚会，陈昭银主席出席致词</span>
+                    <span class="sthumb" style="background:linear-gradient(135deg,#6d1f4e,#a83272)">母</span>
                   </button>
-                  <button type="button" class="push-sub" data-open-article="7">
-                    <span class="st">成立 40 周年庆典暨第 14 届新职员就职典礼</span>
+                  <button type="button" class="push-sub" data-open-article="11">
+                    <span class="st">成立 40 周年庆典暨第 14 届新职员就职典礼，千人出席</span>
                     <span class="sthumb" style="background:linear-gradient(135deg,#8f1d12,#c8451b)">庆</span>
                   </button>
                 </div>
               </div>
               <div class="msg">
-                <div class="m-avatar">福建<br>会馆</div>
+                <button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>
                 <div class="bubble">有事找会馆，直接在这里留言即可，工作人员看到会回复。也可以点下方「会员服务」查看入会指南和乡亲互助信息。</div>
               </div>
             </div>
@@ -503,6 +581,7 @@
 
           <!-- 3 文章合集 -->
           <div class="screen" id="scr-articles">
+            <div class="art-search"><input type="search" id="artSearch" placeholder="搜索文章标题" aria-label="搜索文章标题"></div>
             <div class="art-tabs" id="artTabs">
               <button type="button" data-filter="全部" class="active">全部</button>
               <button type="button" data-filter="会馆动态">会馆动态</button>
@@ -511,6 +590,7 @@
               <button type="button" data-filter="文化交流">文化交流</button>
               <button type="button" data-filter="社区参与">社区参与</button>
             </div>
+            <div class="art-count" id="artCount"></div>
             <div class="art-list" id="artList"></div>
           </div>
 
@@ -522,13 +602,30 @@
         <div class="toast" id="toast" role="status"></div>
       </div>
     </div>
-    <p class="phone-caption">手机里的菜单、文章、关注按钮都能点<br>点底部三菜单试试展开子菜单</p>
+    <p class="phone-caption">从聊天列表开始一路点下去：会话 → 图文卡片 → 文章<br>底部三菜单、头像、关注、在看、收藏都能点</p>
   </section>
 </main>
 
 <script>
 (function(){
   var articles = [
+  {
+    "title": "美国福建同乡会成立84周年庆典在纽约举行，陈昭银主席出席",
+    "cat": "活动回顾",
+    "date": "2026年5月31日",
+    "role": "出席",
+    "src": "环球周刊网",
+    "url": "https://www.hqzhk.com/gushi/732.html",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "同",
+    "summary": "庆典暨美国成立250周年联欢晚会在纽约君豪大酒楼举行，驻纽约总领馆副总领事孙丽萍、国会议员孟昭文等与千余位嘉宾出席，美国福建会馆主席陈昭银到场同贺。",
+    "body": [
+      "5月31日，美国福建同乡会成立84周年庆典暨美利坚合众国成立250周年联欢晚会在纽约君豪大酒楼举行。中国驻纽约总领事馆副总领事孙丽萍、领侨处主任潘焱、领事向裕韬，国会议员孟昭文，纽约州参议员刘醇逸，州众议员郑永佳，市议员黄敏仪等出席。",
+      "美国福建同乡会主席陈恒等先后致辞。美国福建会馆主席陈昭银与林孔银、卢建顺、郑振何、陈云、陈键榕等闽籍侨领一同出席，现场嘉宾逾千人。晚会由李昌林、王早早、林利锋主持。",
+      "晚会后，孙丽萍副总领事与陈恒主席为同乡会元老颁发表扬状，感谢老一辈侨领数十年来的付出。兄弟侨团彼此捧场、互致祝贺，是纽约闽籍侨社团结互助的日常。"
+    ],
+    "callout": "<b>侨团一家亲：</b>兄弟侨团的庆典与活动，本号会择要刊登，方便乡亲了解社区动态。"
+  },
   {
     "title": "纽约亚裔妇女会第二届就职典礼暨母亲节感恩晚会举行，陈昭银主席出席致词",
     "cat": "活动回顾",
@@ -564,6 +661,23 @@
     "callout": "<b>侨团一家亲：</b>兄弟侨团的庆典与活动，本号会择要转载，方便乡亲了解社区动态。"
   },
   {
+    "title": "美国福州亭江联合总会举行2026年新春团拜会，陈昭银主席出席致词",
+    "cat": "活动回顾",
+    "date": "2026年2月13日",
+    "role": "出席",
+    "src": "美国环宇电视",
+    "url": "https://www.ghytv.com/%e7%be%8e%e5%9c%8b%e7%a6%8f%e5%b7%9e%e4%ba%ad%e6%b1%9f%e8%81%af%e5%90%88%e7%b8%bd%e6%9c%83%e7%ba%bd%e7%ba%a6%e8%88%89%e8%be%a62026%e5%b9%b4%e6%96%b0%e6%98%a5%e5%9b%a2%e6%8b%9c%e4%bc%9a/",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "江",
+    "summary": "新春团拜会暨感谢总领馆派送暖心包活动举行，总领馆领事、亭江联合总会主席林新与各侨团领袖出席，美国福建会馆主席陈昭银致词贺年。",
+    "body": [
+      "2月13日晚，美国福州亭江联合总会在纽约旺豪酒楼举办“2026年新春团拜会暨感谢纽约总领事馆派送暖心包”活动，共同迎接农历马年的到来。",
+      "中国驻纽约总领馆领事向裕韬、周凯良，纽约市议员庄文怡代表，亭江联合总会主席林新，美国福建同乡会主席陈恒，美国福建会馆主席陈昭银，美国福建马尾海外联合总会主席张恭信，纽约亚裔妇女会主席陈云等先后致词，百余位乡亲与侨领欢聚一堂。",
+      "当晚感谢总领馆送来的节日祝福和温暖。暖心包里有大红帆布包、福字、对联、吉祥如意挂坠和米花酥等传统年货，现场洋溢着浓厚的新春氛围和家乡情谊。"
+    ],
+    "callout": "<b>新春祝福：</b>祝乡亲马年吉祥、阖家安康。会馆的新春活动安排会提前在本号通知。"
+  },
+  {
     "title": "福建后二联谊会成立就职庆典举行，陈昭银主席出席致词",
     "cat": "活动回顾",
     "date": "2026年1月13日",
@@ -581,6 +695,23 @@
     "callout": "<b>欢迎新会：</b>新成立的闽籍社团如需在本号发布活动信息，可通过后台留言联系。"
   },
   {
+    "title": "美国福建慈善基金会二周年晚会举行，会馆秘书长出席",
+    "cat": "活动回顾",
+    "date": "2025年9月28日",
+    "role": "出席",
+    "src": "公开报道",
+    "url": "",
+    "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
+    "glyph": "善",
+    "summary": "基金会二周年晚会共贺国庆、喜迎中秋，闽籍侨团代表欢聚一堂，美国福建会馆秘书长代表会馆出席祝贺。",
+    "body": [
+      "9月28日，美国福建慈善基金会举行成立二周年晚会，共贺国庆、喜迎中秋，闽籍侨团领袖与乡亲代表欢聚一堂。美国福建会馆秘书长代表会馆出席，向基金会致以祝贺。",
+      "美国福建慈善基金会2023年6月在纽约成立，由林德明担任主席，以“广纳义举，广播善心”为宗旨，以“帮助社会，回馈社会”为使命，开展资助贫困、扶助弱势群体、赈灾救助及文化教育公益等慈善活动。",
+      "扶贫济困、守望相助是福建乡亲的传统。会馆愿与基金会及各兄弟社团携手，把爱心送到有需要的乡亲身边。"
+    ],
+    "callout": "<b>互助互爱：</b>乡亲如遇困难需要协助，可通过本号后台留言联系会馆。"
+  },
+  {
     "title": "美国福建会馆庆中秋迎国庆和纽约州中国日及升旗仪式，陈昭银主席主持",
     "cat": "活动回顾",
     "date": "2025年9月20日",
@@ -596,6 +727,23 @@
       "活动通过网络直播，让未能到场的乡亲和家乡亲人也能同步观看。"
     ],
     "callout": "<b>看回放：</b>详情页底部有直播视频链接，点开即可观看活动全程。"
+  },
+  {
+    "title": "美国福建龙沙联谊会成立暨首届职员就职典礼举行，福建会馆到场祝贺",
+    "cat": "活动回顾",
+    "date": "2025年7月28日",
+    "role": "到场祝贺",
+    "src": "美国环宇电视",
+    "url": "https://www.ghytv.com/%e7%be%8e%e5%9b%bd%e7%a6%8f%e5%bb%ba%e9%be%99%e6%b2%99%e8%81%94%e8%b0%8a%e4%bc%9a%e9%a6%96%e5%b1%8a%e6%88%90%e7%ab%8b%e6%9a%a8%e6%96%b0%e8%81%8c%e5%91%98%e5%b0%b1%e8%81%8c%e5%85%b8%e7%a4%bc%e5%9c%a8/",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "龙",
+    "summary": "典礼在布碌仑海悦大酒楼举行，黄势平任主席。福建同乡会、福建公所、福建会馆、福建三山会馆等众多闽籍侨团到场祝贺。",
+    "body": [
+      "7月28日，美国福建龙沙联谊会首届成立暨新职员就职典礼在布碌仑海悦大酒楼举行。纽约州参议员陈学理、州众议员郑永佳、市议员庄文怡等出席，联谊会主席黄势平致欢迎词，执行主席林忠致谢词。",
+      "黄势平表示，龙沙乡亲跨越千山万水相聚纽约，成立联谊会就是要凝聚乡情、互帮互助，既为美国社会发展贡献力量，也始终心系祖国、情牵故土。",
+      "到场祝贺的侨团包括福建同乡会、福建公所、长乐公会、福建会馆、福建三山会馆、福建工商总会、四海商会、福建华人联合总会、福州亭江联合总会等。每一个新社团的成立，都是闽籍乡亲在海外多一个互助的支点。"
+    ],
+    "callout": "<b>欢迎新会：</b>新成立的闽籍社团如需在本号发布活动信息，可通过后台留言联系。"
   },
   {
     "title": "“侨家乐·福到纽约”八闽美食风情分享会，会馆协办、陈昭银主席致辞",
@@ -720,6 +868,23 @@
     "callout": "<b>侨界心声：</b>社区重要集会与活动信息，本号会及时转发通知。"
   },
   {
+    "title": "美国福建会馆在法拉盛为国会议员孟昭文发起筹款签署活动",
+    "cat": "社区参与",
+    "date": "2022年3月13日",
+    "role": "主办",
+    "src": "环球侨讯（据中国侨网）",
+    "url": "http://www.xmweekly.com/public/upload/images/20220321/1647850110.pdf",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "签",
+    "summary": "活动在法拉盛举行，收集到150多个签名。孟昭文畅谈政治纲领并回答社区关切，陈昭银主席致辞，呼吁乡亲积极参与。",
+    "body": [
+      "3月13日，美国福建会馆在法拉盛为国会议员孟昭文发起筹款签署活动。活动收集到150多个签名，孟昭文在会上畅谈自己的政治纲领，并回答与会者提出的社区最关心的话题。",
+      "孟昭文感谢福建会馆的支持。她谈到，2015年她推动在纽约州立学校放中国农历新年假，是为了让大家学习和了解中国传统文化；她将继续推动让全美学生一起庆祝中国新年，并推动亚裔社区有自己的博物馆、让华裔历史进入美国学校教科书。",
+      "福建会馆主席陈昭银说，更多签名活动还在进行之中，相信有更多人参与进来。在当下的社会环境中，孟昭文是代表华人的一面旗帜，福建会馆秉承感恩之心、谦卑的态度，用实际行动支持她的政治诉求和理念。"
+    ],
+    "callout": "<b>参政议政：</b>登记投票、发出华人的声音。选举季信息本号会整理发布。"
+  },
+  {
     "title": "美国福建侨团支持北京冬奥会，福建会馆代表致词",
     "cat": "社区参与",
     "date": "2022年1月11日",
@@ -753,6 +918,40 @@
       "会馆作为社区议题的发声平台，多年来为华人社区权益奔走呼吁。"
     ],
     "callout": "<b>社区议题：</b>涉及华人社区的重要公共议题，本号会跟踪转发权威信息。"
+  },
+  {
+    "title": "纽约声援反歧视集会举行，美国福建会馆牵头、80多个侨团参加",
+    "cat": "社区参与",
+    "date": "2021年11月30日",
+    "role": "牵头",
+    "src": "纽约华人资讯网",
+    "url": "https://www.nychinaren.com/hotnews/523757.html",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "声",
+    "summary": "费城华人游行抗议种族歧视与霸凌，纽约同步声援：AAC巡逻队与美国福建会馆牵头，80多个侨团参加，国会议员孟昭文到场，陈昭银主席发表讲话。",
+    "body": [
+      "11月30日上午11点，费城华人社团组织大型游行示威活动，抗议和反对种族歧视与霸凌行为；包括纽约在内的全美各地同步举行声援活动。",
+      "在纽约，声援活动在法拉盛图书馆外举行，由AAC巡逻队和美国福建会馆牵头，联合80多个侨团参加，国会议员孟昭文也在现场。福建会馆主席陈昭银发表讲话，表达华人社区反对歧视、守护下一代的决心。",
+      "活动现场，AAC巡逻队给群众发放黄色口哨，遇到危险可以吹哨寻求帮助，也可以惊吓对方。社区安全靠大家守望相助，乡亲出行请多留意身边情况。"
+    ],
+    "callout": "<b>社区安全：</b>遇到歧视或危险请及时报警，并可通过本号留言告知会馆。"
+  },
+  {
+    "title": "美国闽籍侨团在纽约庆祝新中国成立72周年，美国福建会馆协办",
+    "cat": "活动回顾",
+    "date": "2021年10月1日",
+    "role": "协办",
+    "src": "福建日报（东南网）",
+    "url": "https://www.fjdaily.com/app/content/2021-10/03/content_1165460.html",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "庆",
+    "summary": "庆祝活动在纽约曼哈顿华埠举行，近50个闽籍侨团参与。美国福建会馆为协办单位之一，与各兄弟社团共同为祖籍国庆生。",
+    "body": [
+      "当地时间10月1日，由美国福建同乡会、美国长乐公会、美国福建八闽联合总会、美国长乐南乡联合总会、美国福建马尾海外联合总会、美国闽候工商总会等共同主办的庆祝新中国成立72周年华诞活动在纽约曼哈顿华埠举行，近50个闽籍侨团参与。",
+      "协办单位包括美国四海总商会、美国福建华人联合总会、美国福州琅岐同乡会、美国福建会馆、美国福州古山公会、美国福州亭江联合总会、全美林氏宗亲会、美国福建猴屿联谊会等30多个社团。",
+      "身在海外，心系故土。闽籍乡亲以庆祝活动表达对祖籍国的美好祝福，也展现纽约华人社区的团结与凝聚力。"
+    ],
+    "callout": "<b>国庆活动：</b>每年的国庆庆祝安排，会提前在本号通知乡亲。"
   },
   {
     "title": "美国福建会馆举行美国国庆庆祝典礼，呼吁华人积极参政议政",
@@ -838,6 +1037,23 @@
       "会馆的长者关怀活动持续多年，节日慰问、联欢聚会，让老乡亲在海外也能感受到家的温暖。"
     ],
     "callout": "<b>敬老活动：</b>长者联谊与节日慰问安排，欢迎家属通过本号为长辈报名。"
+  },
+  {
+    "title": "第九届世界福建同乡恳亲大会在印尼举行，会馆主席陈兴合受访",
+    "cat": "文化交流",
+    "date": "2018年10月27日",
+    "role": "受访",
+    "src": "东南网（日本福建经济文化促进会转载）",
+    "url": "https://fjeca.jp/2018/10/27/sffsdf.html",
+    "grad": "linear-gradient(135deg,#0b5a5a,#12807a 55%,#3aa99e)",
+    "glyph": "恳",
+    "summary": "大会在印尼雅加达开幕，1000多名闽籍侨领及嘉宾参会。美国福建会馆主席陈兴合、荣誉主席郑金钟、常务副主席郑凤生接受东南网采访。",
+    "body": [
+      "当地时间10月27日上午，第九届世界福建同乡恳亲大会在印尼雅加达开幕。大会由印尼福建社团联谊总会主办，福建省海外交流协会支持，以“欢聚千岛国，共圆海丝梦”为主题，来自世界五大洲数十个国家和地区的1000多名闽籍侨领及嘉宾参会，共叙乡情、共谋发展。",
+      "当天还举行了恳亲会会旗交接仪式，第十届世界福建同乡恳亲大会定于2021年在菲律宾马尼拉举行。世界福建同乡恳亲大会首届于1994年在美国南加州召开，已成为闽籍乡亲和社团交流、合作与发展的重要平台。",
+      "美国福建会馆主席陈兴合、荣誉主席郑金钟、常务副主席郑凤生等闽籍侨领分别接受东南网采访，表示恳亲大会是联络乡情、促进发展的重要平台，闽籍乡亲将积极融入“一带一路”倡议，为家乡福建各项事业发展、为推动中外友好往来作贡献。"
+    ],
+    "callout": "<b>世界闽人一家亲：</b>无论身在何处，福建乡亲的心始终连在一起。"
   }
 ];
 
@@ -947,12 +1163,13 @@
 };
 
   var screens = {
-    profile:{el:document.getElementById('scr-profile'), title:'美国福建会馆', bg:'#ffffff', back:false},
+    chats:{el:document.getElementById('scr-chats'), title:'微信', bg:'#ffffff', back:false},
+    profile:{el:document.getElementById('scr-profile'), title:'美国福建会馆', bg:'#ffffff', back:true},
     chat:{el:document.getElementById('scr-chat'), title:'美国福建会馆', bg:'#ededed', back:true},
     articles:{el:document.getElementById('scr-articles'), title:'全部消息', bg:'#f5f5f5', back:true},
     detail:{el:document.getElementById('scr-detail'), title:'美国福建会馆', bg:'#ffffff', back:true}
   };
-  var current = 'profile';
+  var current = 'chats';
   var historyStack = [];
   var navTitle = document.getElementById('navTitle');
   var navBack = document.getElementById('navBack');
@@ -984,19 +1201,29 @@
   }
 
   navBack.addEventListener('click', function(){
-    var prev = historyStack.pop() || 'profile';
+    var prev = historyStack.pop() || 'chats';
     show(prev, false);
   });
   document.getElementById('navMore').addEventListener('click', function(){
-    show('profile');
+    if(current === 'chats') toast('点“美国福建会馆”进入服务号会话');
+    else show('profile');
+  });
+  document.getElementById('convService').addEventListener('click', function(){
+    var b = document.getElementById('unreadBadge');
+    if(b) b.style.display = 'none';
+    show('chat');
   });
 
   /* 文章列表渲染 */
   var artList = document.getElementById('artList');
+  var curFilter = '全部', curQuery = '';
   function renderArticles(filter){
-    var html = '';
+    if(filter) curFilter = filter;
+    var html = '', shown = 0;
     articles.forEach(function(a, i){
-      if(filter && filter !== '全部' && a.cat !== filter) return;
+      if(curFilter !== '全部' && a.cat !== curFilter) return;
+      if(curQuery && (a.title + a.summary + a.cat).indexOf(curQuery) === -1) return;
+      shown++;
       html += '<button type="button" class="art-card" data-open-article="' + i + '">'
         + '<span class="art-cover" style="background:' + a.grad + ';display:flex">'
         + '<span class="cat">' + a.cat + '</span><span class="big">' + a.glyph + '</span>'
@@ -1005,9 +1232,14 @@
         + '<span class="art-meta"><span>' + a.date + '</span><span>' + a.src + '</span>'
         + '<span class="tag push">' + a.role + '</span></span></span></button>';
     });
-    artList.innerHTML = html || '<div class="empty">这个栏目还没有文章</div>';
+    artList.innerHTML = html || '<div class="empty">没有找到符合的文章，换个关键词试试</div>';
+    document.getElementById('artCount').textContent = '共 ' + shown + ' 篇 · 每一篇都能点开读全文';
   }
   renderArticles('全部');
+  document.getElementById('artSearch').addEventListener('input', function(e){
+    curQuery = e.target.value.trim();
+    renderArticles();
+  });
 
   document.getElementById('artTabs').addEventListener('click', function(e){
     var btn = e.target.closest('[data-filter]');
@@ -1025,27 +1257,31 @@
   }).join('');
 
   /* 文章详情 */
-  var liked = {};
+  var liked = {}, faved = {};
   function openArticle(i){ renderItem(articles[i], i); }
   function openPage(key){ renderItem(pages[key], 'page-' + key); }
   function renderItem(a, i){
     var likeCount = 128 + (typeof i === 'number' ? i * 37 : 0);
     document.getElementById('detailBody').innerHTML =
       '<h2>' + a.title + '</h2>'
-      + '<div class="byline"><div class="m-avatar">福建<br>会馆</div>'
-      + '<div class="who"><b>美国福建会馆</b><span>' + a.date + ' · ' + a.cat + '</span></div>'
+      + '<div class="byline"><button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>'
+      + '<button type="button" class="who-btn" data-goto="profile"><b>美国福建会馆</b><span>' + a.date + ' · ' + a.cat + ' · ' + a.role + '</span></button>'
       + '<button type="button" class="mini-follow" data-follow>' + (followed ? '已关注' : '关注') + '</button></div>'
       + '<div class="detail-cover" style="background:' + a.grad + '"><span class="big">' + a.glyph + '</span><span class="ct">' + a.title + '</span></div>'
       + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join('')
       + '<div class="callout">' + a.callout + '</div>'
-      + (a.url ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br><a href="' + a.url + '" target="_blank" rel="noopener">打开原文报道 ›</a></div>' : '')
-      + '<div class="detail-actions"><span class="reads">' + a.role + ' · ' + a.cat + '</span>'
+      + (a.url ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br><a href="' + a.url + '" target="_blank" rel="noopener">阅读原文 ›</a></div>'
+               : (a.src ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br>原文链接待会馆确认后补上</div>' : ''))
+      + '<div class="detail-actions"><span class="reads">阅读 ' + (860 + (typeof i === 'number' ? i * 137 : 420)) + '</span>'
       + '<button type="button" class="act-btn' + (liked[i] ? ' liked' : '') + '" data-like="' + i + '">'
       + '<svg viewBox="0 0 24 24" fill="' + (liked[i] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg>'
       + '在看 ' + (likeCount + (liked[i] ? 1 : 0)) + '</button>'
       + '<button type="button" class="act-btn" data-share>'
       + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7.5 7L12 2.5 16.5 7"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7"/></svg>'
-      + '分享</button></div>';
+      + '分享</button>'
+      + '<button type="button" class="act-btn' + (faved[i] ? ' liked' : '') + '" data-fav="' + i + '">'
+      + '<svg viewBox="0 0 24 24" fill="' + (faved[i] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
+      + (faved[i] ? '已收藏' : '收藏') + '</button></div>';
     screens.detail.el.scrollTop = 0;
     show('detail');
   }
@@ -1090,6 +1326,18 @@
       if(idx.indexOf('page-') === 0) openPage(idx.slice(5)); else openArticle(parseInt(idx, 10));
       historyStack.pop();
       screens.detail.el.scrollTop = scrollY;
+      return;
+    }
+
+    var fav = e.target.closest('[data-fav]');
+    if(fav){
+      var fidx = fav.getAttribute('data-fav');
+      faved[fidx] = !faved[fidx];
+      var fscroll = screens.detail.el.scrollTop;
+      if(fidx.indexOf('page-') === 0) openPage(fidx.slice(5)); else openArticle(parseInt(fidx, 10));
+      historyStack.pop();
+      screens.detail.el.scrollTop = fscroll;
+      toast(faved[fidx] ? '已收藏，可在微信“我—收藏”里查看' : '已取消收藏');
       return;
     }
 
@@ -1166,6 +1414,7 @@
   var srcIndex = document.getElementById('srcIndex');
   if(srcIndex){
     srcIndex.innerHTML = articles.map(function(a){
+      if(!a.url) return '<li><a><span class="from">' + a.src + '</span><span>' + a.date + ' · ' + a.title + '（原文链接待确认）</span></a></li>';
       return '<li><a href="' + a.url + '" target="_blank" rel="noopener"><span class="from">' + a.src.split('（')[0] + '</span><span>' + a.date + ' · ' + a.title + '</span><span class="arr">›</span></a></li>';
     }).join('');
   }
