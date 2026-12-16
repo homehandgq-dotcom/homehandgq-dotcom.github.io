@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>美国福建会馆微信服务号样式模板</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#e9edea;color:#191919;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:36px}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:grid;grid-template-columns:1fr 430px;gap:44px;align-items:start}
+  /* ---------- 说明区 ---------- */
+  .intro{padding-top:18px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:#07c160;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+  .kicker svg{width:16px;height:16px}
+  h1{font-size:38px;line-height:1.25;margin:18px 0 12px;letter-spacing:.5px}
+  h1 .red{color:#b42318}
+  .lede{font-size:16.5px;line-height:1.75;color:#3d443f;margin:0 0 26px;max-width:34em}
+  .switcher{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+  .switcher button{
+    text-align:left;background:#fff;border:1.5px solid #d8ded9;border-radius:14px;padding:13px 15px;
+    display:flex;gap:11px;align-items:flex-start;transition:border-color .15s,background .15s;
+  }
+  .switcher button .num{
+    flex:none;width:26px;height:26px;border-radius:50%;background:#eef3ef;color:#576b5d;
+    display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px;
+  }
+  .switcher button b{display:block;font-size:15.5px;margin-bottom:2px}
+  .switcher button span{font-size:13px;color:#7a847c;line-height:1.45;display:block}
+  .switcher button.active{border-color:#07c160;background:#f0fbf4}
+  .switcher button.active .num{background:#07c160;color:#fff}
+  .notes{background:#fff;border-radius:16px;padding:20px 22px;border:1px solid #dde3dd}
+  .notes h2{font-size:16px;margin:0 0 12px}
+  .notes ul{margin:0;padding:0;list-style:none}
+  .notes li{display:flex;gap:10px;font-size:14.5px;line-height:1.65;color:#3d443f;padding:7px 0;border-top:1px solid #f0f2f0}
+  .notes li:first-child{border-top:0;padding-top:0}
+  .notes li svg{flex:none;width:18px;height:18px;margin-top:3px;color:#07c160}
+  .notes b{color:#191919}
+  .hint{font-size:13px;color:#8a938b;margin-top:16px;line-height:1.6}
+  /* ---------- 手机 ---------- */
+  .phone-col{position:sticky;top:20px}
+  .phone{
+    width:min(430px,100%);margin:0 auto;background:#111;border-radius:52px;padding:11px;
+    box-shadow:0 30px 70px rgba(20,40,28,.28),0 4px 16px rgba(20,40,28,.18);
+  }
+  .screen-wrap{background:#ededed;border-radius:42px;overflow:hidden;height:min(830px,calc(100vh - 70px));min-height:620px;display:flex;flex-direction:column;position:relative}
+  .statusbar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:14px;font-weight:600;background:inherit}
+  .statusbar .icons{display:flex;gap:6px;align-items:center}
+  .navbar{flex:none;display:flex;align-items:center;gap:4px;padding:6px 10px 10px;min-height:48px}
+  .navbar .title{flex:1;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navbar .side{width:44px;display:flex;align-items:center}
+  .navbar .side.right{justify-content:flex-end}
+  .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+  .icon-btn svg{width:22px;height:22px}
+  .screens{flex:1;position:relative;overflow:hidden}
+  .screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:none;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.on{display:block}
+  /* 主页资料页 */
+  #scr-profile{background:#fff}
+  .cover{height:190px;position:relative;background:linear-gradient(135deg,#8f1d12 0%,#b42318 45%,#c8451b 100%);overflow:hidden}
+  .cover svg{position:absolute;inset:0;width:100%;height:100%}
+  .cover .cover-text{position:absolute;left:22px;bottom:52px;color:#fff}
+  .cover .cover-text .en{font-size:11px;letter-spacing:3px;opacity:.85;font-weight:600}
+  .cover .cover-text .zh{font-size:25px;font-weight:700;letter-spacing:4px;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .profile-head{padding:0 20px}
+  .avatar-row{display:flex;align-items:flex-end;gap:14px;margin-top:-38px;position:relative;z-index:2}
+  .avatar{
+    width:84px;height:84px;border-radius:18px;flex:none;background:#fff;padding:4px;
+    box-shadow:0 4px 16px rgba(0,0,0,.16);
+  }
+  .avatar .badge{
+    width:100%;height:100%;border-radius:14px;background:radial-gradient(circle at 50% 38%,#c92c1c,#8f1d12 78%);
+    color:#f7d774;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  }
+  .avatar .badge::after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(247,215,116,.75);border-radius:10px}
+  .avatar .badge .b1{font-size:19px;font-weight:800;letter-spacing:3px;line-height:1.25;padding-left:3px}
+  .avatar .badge .b2{font-size:9px;letter-spacing:2px;opacity:.9;margin-top:2px;padding-left:2px}
+  .name-block{flex:1;padding-bottom:2px;padding-top:42px;min-width:0}
+  .name-block .nm{font-size:21px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .verified{width:19px;height:19px;flex:none}
+  .name-block .wxid{font-size:13px;color:#888;margin-top:3px}
+  .follow-btn{
+    flex:none;background:#07c160;color:#fff;font-size:15px;font-weight:600;
+    padding:0 22px;height:40px;border-radius:8px;margin-bottom:4px;transition:background .15s,color .15s;
+  }
+  .follow-btn.followed{background:#f2f2f2;color:#191919}
+  .intro-text{font-size:14.5px;line-height:1.7;color:#333;margin:16px 0 0}
+  .meta-list{margin-top:14px;border-top:1px solid #f0f0f0}
+  .meta-list .row{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+  .meta-list .k{color:#888;flex:none;width:72px}
+  .meta-list .v{color:#191919;word-break:break-all;line-height:1.5}
+  .svc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:18px 14px 6px}
+  .svc{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;color:#333;padding:8px 2px;border-radius:12px}
+  .svc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+  .svc .ic svg{width:24px;height:24px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 6px}
+  .section-head h3{font-size:16.5px;margin:0}
+  .section-head button{color:#576b95;font-size:13.5px;padding:6px 2px}
+  .mini-article{display:flex;gap:13px;width:100%;text-align:left;padding:12px 20px;align-items:center}
+  .mini-article + .mini-article{border-top:1px solid #f5f5f5}
+  .thumb{width:64px;height:64px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;letter-spacing:1px}
+  .mini-article .t{font-size:15px;line-height:1.45;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mini-article .d{font-size:12.5px;color:#999;margin-top:5px}
+  .profile-foot{padding:22px 20px 34px;text-align:center;color:#b5b5b5;font-size:12.5px;line-height:1.8}
+  /* 聊天窗口 */
+  #scr-chat{background:#ededed;display:none;flex-direction:column}
+  #scr-chat.on{display:flex}
+  .chat-scroll{flex:1;overflow-y:auto;padding:14px 12px 18px;scrollbar-width:none}
+  .chat-scroll::-webkit-scrollbar{display:none}
+  .chat-time{text-align:center;color:#fff;font-size:11.5px;margin:6px 0 14px}
+  .chat-time span{background:rgba(0,0,0,.14);padding:3px 9px;border-radius:5px}
+  .msg{display:flex;gap:9px;margin-bottom:16px;align-items:flex-start}
+  .msg .m-avatar{width:40px;height:40px;border-radius:7px;flex:none;background:radial-gradient(circle at 50% 38%,#c92c1c,#8f1d12 78%);color:#f7d774;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:1px;line-height:1.2;text-align:center}
+  .bubble{background:#fff;border-radius:8px;padding:11px 13px;font-size:14.5px;line-height:1.65;max-width:78%;position:relative}
+  .bubble::before{content:"";position:absolute;left:-5px;top:14px;border:5px solid transparent;border-right-color:#fff;border-left:0}
+  .push-card{background:#fff;border-radius:10px;overflow:hidden;width:82%;max-width:320px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .push-card .push-cover{height:158px;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff}
+  .push-card .push-cover .pt{font-size:17px;font-weight:700;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.35);position:relative;z-index:1}
+  .push-card .push-sub{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 14px;border-top:1px solid #f2f2f2}
+  .push-card .push-sub .st{flex:1;font-size:14px;line-height:1.45}
+  .push-card .push-sub .sthumb{width:44px;height:44px;border-radius:6px;flex:none;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800}
+  .push-tag{display:inline-block;background:#07c160;color:#fff;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px;margin-bottom:7px;position:relative;z-index:1}
+  .chat-inputbar{flex:none;background:#f7f7f7;border-top:1px solid #e2e2e2;display:flex;align-items:center;gap:8px;padding:8px 10px}
+  .chat-inputbar .fake-input{flex:1;background:#fff;border-radius:6px;height:38px;display:flex;align-items:center;padding:0 12px;color:#b2b2b2;font-size:14.5px}
+  .chat-inputbar svg{width:27px;height:27px;color:#191919;flex:none}
+  /* 底部三菜单 */
+  .menubar{flex:none;background:#f7f7f7;border-top:1px solid #e2e2e2;display:flex;position:relative;z-index:5}
+  .menubar .kb{width:52px;flex:none;display:grid;place-items:center;border-right:1px solid #e8e8e8;color:#555}
+  .menubar .kb svg{width:24px;height:24px}
+  .menu-item{flex:1;position:relative}
+  .menu-item > button{
+    width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:5px;
+    font-size:15px;border-right:1px solid #e8e8e8;
+  }
+  .menu-item:last-child > button{border-right:0}
+  .menu-item > button svg{width:13px;height:13px;color:#999}
+  .menu-item.open > button{color:#07c160;font-weight:600}
+  .submenu{
+    position:absolute;bottom:60px;left:50%;transform:translateX(-50%) translateY(6px);width:132px;
+    background:#fff;border-radius:10px;box-shadow:0 6px 26px rgba(0,0,0,.16);padding:5px 0;
+    opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:20;
+  }
+  .submenu::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff;box-shadow:3px 3px 6px rgba(0,0,0,.06)}
+  .menu-item.open .submenu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  .submenu button{width:100%;text-align:center;font-size:14.5px;padding:10px 6px;position:relative;z-index:1}
+  .submenu button + button{border-top:1px solid #f2f2f2}
+  .submenu button:active{background:#f5f5f5}
+  /* 文章列表 */
+  #scr-articles{background:#f5f5f5}
+  .art-tabs{display:flex;gap:8px;padding:12px 16px 4px;flex-wrap:wrap}
+  .art-tabs button{background:#fff;border-radius:999px;padding:7px 15px;font-size:13.5px;color:#555;border:1px solid #e6e6e6}
+  .art-tabs button.active{background:#07c160;border-color:#07c160;color:#fff;font-weight:600}
+  .art-list{padding:12px 14px 26px;display:flex;flex-direction:column;gap:12px}
+  .art-card{background:#fff;border-radius:14px;overflow:hidden;text-align:left;width:100%;padding:0;display:block}
+  .art-cover{height:150px;position:relative;display:flex;align-items:flex-end;padding:15px 16px;color:#fff}
+  .art-cover .cat{position:absolute;top:12px;left:14px;background:rgba(0,0,0,.32);font-size:11.5px;padding:3px 9px;border-radius:999px;font-weight:600}
+  .art-cover .big{position:absolute;right:12px;top:8px;font-size:74px;font-weight:800;opacity:.22;line-height:1}
+  .art-cover .ct{font-size:17.5px;font-weight:700;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.3);position:relative;z-index:1}
+  .art-body{padding:12px 16px 14px}
+  .art-body .sum{font-size:13.5px;color:#777;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .art-meta{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12.5px;color:#a3a3a3}
+  .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px}
+  .tag.silent{background:#eef3ef;color:#576b5d}
+  .tag.push{background:#e6f7ee;color:#06a050}
+  .empty{padding:44px 20px;text-align:center;color:#999;font-size:14px}
+  /* 文章详情 */
+  #scr-detail{background:#fff}
+  .detail{padding:22px 20px 30px}
+  .detail h2{font-size:22px;line-height:1.45;margin:0 0 14px}
+  .detail .byline{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .detail .byline .m-avatar{width:34px;height:34px;border-radius:6px;background:radial-gradient(circle at 50% 38%,#c92c1c,#8f1d12 78%);color:#f7d774;display:grid;place-items:center;font-size:9.5px;font-weight:800;line-height:1.2;text-align:center;flex:none}
+  .detail .byline .who{flex:1;min-width:0}
+  .detail .byline .who b{font-size:14px;color:#576b95;display:block}
+  .detail .byline .who span{font-size:12px;color:#999}
+  .detail .mini-follow{background:#07c160;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:6px}
+  .detail .mini-follow.followed{background:#f2f2f2;color:#191919}
+  .detail-cover{height:190px;border-radius:12px;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff;margin-bottom:20px;overflow:hidden}
+  .detail-cover .big{position:absolute;right:10px;top:2px;font-size:104px;font-weight:800;opacity:.2;line-height:1}
+  .detail-cover .ct{font-size:18px;font-weight:700;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.3);position:relative;z-index:1}
+  .detail p{font-size:16px;line-height:1.85;color:#2b2b2b;margin:0 0 16px}
+  .detail .callout{background:#fdf6ec;border-radius:12px;padding:15px 17px;margin:20px 0;font-size:14.5px;line-height:1.75;color:#6b4e1e}
+  .detail .callout b{color:#8a5a12}
+  .detail-actions{display:flex;align-items:center;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid #f0f0f0}
+  .detail-actions .reads{flex:1;font-size:13px;color:#999}
+  .act-btn{display:flex;align-items:center;gap:6px;background:#f7f7f7;border-radius:999px;padding:8px 15px;font-size:13.5px;color:#555}
+  .act-btn svg{width:17px;height:17px}
+  .act-btn.liked{background:#e6f7ee;color:#06a050;font-weight:600}
+  /* 手机内提示 */
+  .toast{
+    position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);z-index:60;
+    background:rgba(17,17,17,.88);color:#fff;font-size:14px;padding:11px 18px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:84%;text-align:center;line-height:1.5;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .phone-caption{text-align:center;color:#7a847c;font-size:13px;margin-top:14px;line-height:1.6}
+  /* ---------- 资料库（左侧） ---------- */
+  .lib{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  .lib-card{background:#fff;border:1px solid #dde3dd;border-radius:16px;padding:20px 22px}
+  .lib-card h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  .lib-card h2 .dot{width:9px;height:9px;border-radius:50%;background:#b42318;flex:none}
+  .lib-card .sub{font-size:13px;color:#8a938b;margin:0 0 14px;line-height:1.6}
+  .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .fact{padding:10px 0;border-top:1px solid #f0f2f0}
+  .fact .fk{font-size:12.5px;color:#8a938b;margin-bottom:3px}
+  .fact .fv{font-size:14.5px;line-height:1.55;font-weight:500;word-break:break-word}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:flex;gap:14px;padding:11px 0;border-top:1px solid #f0f2f0}
+  .timeline li:first-child{border-top:0;padding-top:2px}
+  .timeline .yr{flex:none;width:86px;font-weight:700;color:#b42318;font-size:14px;line-height:1.5}
+  .timeline .ev{flex:1;font-size:14.5px;line-height:1.65;color:#3d443f}
+  .timeline .ev b{color:#191919}
+  .people{display:flex;flex-wrap:wrap;gap:8px}
+  .people span{background:#f4f6f4;border:1px solid #e3e8e3;border-radius:999px;padding:6px 13px;font-size:13.5px}
+  .people span b{color:#b42318;font-weight:600;margin-right:5px}
+  .src-list{list-style:none;margin:0;padding:0}
+  .src-list li{border-top:1px solid #f0f2f0}
+  .src-list li:first-child{border-top:0}
+  .src-list a{display:flex;gap:10px;align-items:baseline;padding:10px 2px;color:#191919;text-decoration:none;font-size:14.5px;line-height:1.55}
+  .src-list a:hover{color:#07a050}
+  .src-list .from{flex:none;font-size:12px;color:#fff;background:#576b5d;border-radius:4px;padding:2px 7px;font-weight:600}
+  .src-list .arr{margin-left:auto;color:#b5b5b5;flex:none}
+  .detail .source{margin-top:22px;padding:13px 15px;background:#f7f8f7;border-radius:10px;font-size:13px;line-height:1.7;color:#777}
+  .detail .source a{color:#576b95;word-break:break-all}
+  @media (max-width:520px){.fact-grid{grid-template-columns:1fr}.timeline .yr{width:72px}}
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:26px;padding:20px 14px 34px}
+    .intro{padding-top:0}
+    h1{font-size:29px}
+    .phone-col{position:static}
+    .screen-wrap{height:min(800px,calc(100dvh - 40px))}
+  }
+  @media (max-width:520px){
+    .switcher{grid-template-columns:1fr}
+    .phone{border-radius:40px;padding:8px}
+    .screen-wrap{border-radius:33px;min-height:560px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="intro">
+    <span class="kicker">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C5 4 2 6.6 2 9.9c0 1.9 1 3.5 2.6 4.6L4 17l2.8-1.5c.6.2 1.2.3 1.9.3.3 0 .7 0 1-.1-.2-.5-.3-1.1-.3-1.7 0-3.2 3-5.8 6.7-5.8h.5C17.5 5.7 13.4 4 8.7 4zm7.4 5.6c-3.2 0-5.7 2.2-5.7 4.9s2.6 4.9 5.7 4.9c.6 0 1.1-.1 1.6-.3L20 20l-.5-2.1c1.4-.9 2.3-2.2 2.3-3.8 0-2.7-2.5-4.5-5.7-4.5z"/></svg>
+      微信服务号 · 效果样机
+    </span>
+    <h1>美国福建会馆<br><span class="red">服务号</span>做出来<br>就是这个样子</h1>
+    <p class="lede">这是一台可以点着玩的手机样机，内容已按全网公开报道充实：会馆档案、主席与职员、服务项目，以及 2018–2026 年 18 篇真实活动报道都在里面，每篇标注来源并可打开原文。点下面的按钮，或直接点手机里的菜单和文章，都能切换画面。</p>
+
+    <div class="switcher" role="tablist" aria-label="切换样机画面">
+      <button type="button" data-goto="profile" class="active"><span class="num">1</span><span><b>服务号主页</b><span>乡亲搜到会馆时看到的资料页</span></span></button>
+      <button type="button" data-goto="chat"><span class="num">2</span><span><b>群发推送 + 底部菜单</b><span>重要通知推到聊天列表，菜单在最下方</span></span></button>
+      <button type="button" data-goto="articles"><span class="num">3</span><span><b>文章合集</b><span>平时更新的文章都收在这里</span></span></button>
+      <button type="button" data-goto="detail"><span class="num">4</span><span><b>文章详情</b><span>点开一篇文章的样子</span></span></button>
+    </div>
+
+    <div class="notes">
+      <h2>这个号平时怎么运营</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><b>平时更新不限次。</b>文章静默发表，不打扰乡亲，进主页和合集就能看，案例、通知、活动回顾想发多少发多少。</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><b>重要通知每月群发 4 次。</b>正好每周一次精选推送，一次最多带 8 篇文章，直接出现在乡亲的聊天列表里。</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><b>底部三菜单随时可改。</b>现在是走进会馆、会员服务、活动资讯，子菜单点开就能进对应页面，以后想加报名、缴费入口也能加。</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><b>内容已经是真的。</b>18 篇报道从 2018 年感恩敬老联欢会到 2026 年母亲节晚会，按日期排列、可按栏目筛选；正式运营后把封面换成活动照片即可。</span>
+        </li>
+      </ul>
+    </div>
+    <p class="hint">文章为公开报道的改写摘要，标题下注明主办／协办／出席与来源媒体，详情页底部可打开原文链接。会馆地址为 IRS 公开记录，正式发布前以会馆确认的为准。</p>
+
+    <div class="lib">
+      <div class="lib-card">
+        <h2><span class="dot"></span>会馆档案</h2>
+        <p class="sub">公开注册与报道信息汇总，正式发布前请会馆核对。</p>
+        <div class="fact-grid">
+          <div class="fact"><div class="fk">中文名</div><div class="fv">美国福建会馆</div></div>
+          <div class="fact"><div class="fk">英文法定名</div><div class="fv">FUJIAN ASSOCIATION IN USA, INC.</div></div>
+          <div class="fact"><div class="fk">所在地</div><div class="fv">纽约 · 法拉盛</div></div>
+          <div class="fact"><div class="fk">主体类型</div><div class="fv">纽约州非营利法人</div></div>
+          <div class="fact"><div class="fk">纽约州 DOS 注册号</div><div class="fv">4472131</div></div>
+          <div class="fact"><div class="fk">EIN</div><div class="fv">46-3882517</div></div>
+          <div class="fact"><div class="fk">IRS 公开记录地址</div><div class="fv">33-70 Prince St, Flushing, NY 11354-2745（地址以会馆确认的为准）</div></div>
+          <div class="fact"><div class="fk">宗旨</div><div class="fv">团结互助、服务侨胞</div></div>
+          <div class="fact"><div class="fk">现任主席</div><div class="fv">陈昭银（第 14 届，2024 年继任）</div></div>
+          <div class="fact"><div class="fk">里程碑</div><div class="fv">2024 年 6 月 8 日成立 40 周年庆典</div></div>
+        </div>
+      </div>
+
+      <div class="lib-card">
+        <h2><span class="dot"></span>主席与主要职员</h2>
+        <p class="sub">据 2024 年第 14 届就职与 2025 年总领馆走访报道整理。</p>
+        <div class="people">
+          <span><b>主席</b>陈昭银</span><span><b>总理</b>陈葆顺</span>
+          <span><b>第一常务副主席</b>冯为星</span><span><b>名誉主席</b>陈兴合</span>
+          <span><b>秘书长</b>郑凤生</span><span><b>办公室主任</b>林利锋</span>
+          <span><b>荣誉主席</b>卢天星</span><span><b>常务副主席</b>郑师飞</span>
+          <span><b>常务副主席</b>王秀华</span><span><b>常务副主席</b>郑日贵</span>
+          <span><b>常务副主席</b>游必胜</span><span><b>常务副主席</b>李振棋</span>
+          <span><b>常务副主席</b>郑学健</span><span><b>常务副主席</b>卓太旺</span>
+          <span><b>常务副主席</b>王宪乐</span><span><b>常务副主席</b>林誉</span>
+          <span><b>妇女部长</b>林丽芳</span>
+        </div>
+      </div>
+
+      <div class="lib-card">
+        <h2><span class="dot"></span>服务项目</h2>
+        <p class="sub">点手机底部菜单「会员服务」可逐项查看。</p>
+        <div class="fact-grid">
+          <div class="fact"><div class="fk">领事服务进社区</div><div class="fv">协助驻纽约总领馆在会馆受理 60 岁以上护照换发、儿童旅行证、健在证明</div></div>
+          <div class="fact"><div class="fk">法律援助</div><div class="fv">为闽籍侨胞提供法律方面的协助与转介</div></div>
+          <div class="fact"><div class="fk">文化交流</div><div class="fv">中秋国庆升旗、八闽美食、闽剧南音等文化活动</div></div>
+          <div class="fact"><div class="fk">教育支持</div><div class="fv">关怀留学生与新移民，疫情期间响应“爱心守护”</div></div>
+          <div class="fact"><div class="fk">乡亲互助</div><div class="fv">社区服务中心日常接待，证件与社区资源咨询</div></div>
+          <div class="fact"><div class="fk">社区参与</div><div class="fv">义工、签名、参政议政与社区议题发声</div></div>
+        </div>
+      </div>
+
+      <div class="lib-card">
+        <h2><span class="dot"></span>大事记 · 2018–2026</h2>
+        <p class="sub">手机文章合集里有每一条的完整报道。</p>
+        <ul class="timeline">
+          <li><span class="yr">2026</span><span class="ev"><b>出席社区庆典</b>：缅甸华侨联谊会 50 周年、纽约亚裔妇女会就职暨母亲节晚会，陈昭银主席出席致词。</span></li>
+          <li><span class="yr">2025.09</span><span class="ev"><b>庆中秋迎国庆升旗仪式</b>在会馆举行，陈昭银主席主持。</span></li>
+          <li><span class="yr">2025.05</span><span class="ev"><b>总领馆走访</b>：孙丽萍副总领事一行到会馆座谈，肯定侨社贡献；同月协办八闽美食风情分享会。</span></li>
+          <li><span class="yr">2024.06</span><span class="ev"><b>成立 40 周年庆典暨第 14 届新职员就职</b>，千人出席，陈昭银继任主席，获国会议员孟昭文嘉奖。</span></li>
+          <li><span class="yr">2024 春</span><span class="ev"><b>领事服务进社区</b>在会馆设点，陈昭银接受专访谈护照、旅行证与健在证明受理。</span></li>
+          <li><span class="yr">2019.09</span><span class="ev"><b>主办国庆游行</b>：庆祝新中国成立 70 周年暨纽约州“中国日”游行，60 余个闽籍侨团协办。</span></li>
+          <li><span class="yr">2018–2023</span><span class="ev">感恩敬老、新春花车游行、爱心守护留学生、美国国庆庆典、社区议题发布会等持续开展。</span></li>
+        </ul>
+      </div>
+
+      <div class="lib-card">
+        <h2><span class="dot"></span>报道来源索引</h2>
+        <p class="sub">18 篇报道的原文出处，点击打开原文。</p>
+        <ul class="src-list" id="srcIndex"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="phone-col">
+    <div class="phone">
+      <div class="screen-wrap" id="phoneWrap">
+        <div class="statusbar" id="statusbar">
+          <span id="clock">9:41</span>
+          <span class="icons" aria-hidden="true">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM8 5.4c1.8 0 3.4.7 4.6 1.9l-1.7 1.7A4.4 4.4 0 0 0 8 7.8c-1.1 0-2.1.4-2.9 1.2L3.4 7.3A6.4 6.4 0 0 1 8 5.4zM8 .6c2.9 0 5.6 1.1 7.6 3.1L13.9 5.4A8.6 8.6 0 0 0 8 3C5.8 3 3.7 3.9 2.1 5.4L.4 3.7A10.9 10.9 0 0 1 8 .6z" transform="translate(0,-1)"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>
+          </span>
+        </div>
+        <div class="navbar" id="navbar">
+          <span class="side"><button type="button" class="icon-btn" id="navBack" aria-label="返回" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button></span>
+          <span class="title" id="navTitle">美国福建会馆</span>
+          <span class="side right"><button type="button" class="icon-btn" id="navMore" aria-label="更多">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+          </button></span>
+        </div>
+
+        <div class="screens">
+          <!-- 1 主页资料页 -->
+          <div class="screen on" id="scr-profile">
+            <div class="cover">
+              <svg viewBox="0 0 430 190" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 150 L70 92 L130 132 L205 70 L275 124 L345 82 L430 138 L430 190 L0 190 Z" fill="rgba(0,0,0,.18)"/>
+                <path d="M0 168 L90 122 L175 156 L260 108 L350 150 L430 118 L430 190 L0 190 Z" fill="rgba(0,0,0,.22)"/>
+                <circle cx="356" cy="46" r="24" fill="#f7d774" opacity=".9"/>
+                <path d="M0 182 Q54 170 108 182 T215 182 T322 182 T430 182 L430 190 L0 190 Z" fill="rgba(255,255,255,.14)"/>
+              </svg>
+              <div class="cover-text">
+                <div class="en">FUJIAN ASSOCIATION IN USA</div>
+                <div class="zh">凝聚乡情 · 服务乡亲</div>
+              </div>
+            </div>
+            <div class="profile-head">
+              <div class="avatar-row">
+                <div class="avatar"><div class="badge"><div><div class="b1">福建<br>会馆</div><div class="b2">FUJIAN</div></div></div></div>
+                <div class="name-block">
+                  <div class="nm">美国福建会馆
+                    <svg class="verified" viewBox="0 0 24 24" aria-label="已认证"><circle cx="12" cy="12" r="10" fill="#f5a623"/><path d="M8.2 12.4l2.5 2.5 5-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="wxid">微信号：FujianAssociationUSA</div>
+                </div>
+                <button type="button" class="follow-btn" data-follow>关注</button>
+              </div>
+              <p class="intro-text">美国福建会馆官方服务号。秉持“团结互助、服务侨胞”宗旨，发布会馆动态与活动通知，协助领事服务进社区，为在美闽籍乡亲提供法律援助、文化交流与教育支持。</p>
+              <div class="meta-list">
+                <div class="row"><span class="k">认证主体</span><span class="v">FUJIAN ASSOCIATION IN USA, INC.</span></div>
+                <div class="row"><span class="k">账号类型</span><span class="v">服务号</span></div>
+                <div class="row"><span class="k">所在地</span><span class="v">美国 · 纽约法拉盛</span></div>
+                <div class="row"><span class="k">主席</span><span class="v">陈昭银（第 14 届）</span></div>
+                <div class="row"><span class="k">地址</span><span class="v">33-70 Prince St, Flushing, NY 11354（以会馆确认的为准）</span></div>
+              </div>
+            </div>
+            <div class="svc-row">
+              <button type="button" class="svc" data-open-page="consular">
+                <span class="ic" style="background:#07c160"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-3h4v3"/></svg></span>领事服务
+              </button>
+              <button type="button" class="svc" data-open-page="services">
+                <span class="ic" style="background:#b42318"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.6.2 4.7 1.8 5.4 4.8"/></svg></span>会员服务
+              </button>
+              <button type="button" class="svc" data-goto="articles">
+                <span class="ic" style="background:#e07b1f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>活动资讯
+              </button>
+              <button type="button" class="svc" data-open-page="contact">
+                <span class="ic" style="background:#2f6fb2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>联系我们
+              </button>
+            </div>
+            <div class="section-head"><h3>最新文章</h3><button type="button" data-goto="articles">全部消息 ›</button></div>
+            <div id="profileArticles"></div>
+            <div class="profile-foot">美国福建会馆 · FUJIAN ASSOCIATION IN USA, INC.<br>服务号样机 · 正式上线后内容以会馆发布为准</div>
+          </div>
+
+          <!-- 2 聊天窗口 + 群发 + 菜单 -->
+          <div class="screen" id="scr-chat">
+            <div class="chat-scroll" id="chatScroll">
+              <div class="chat-time"><span>欢迎关注</span></div>
+              <div class="msg">
+                <div class="m-avatar">福建<br>会馆</div>
+                <div class="bubble">欢迎关注美国福建会馆！<br>会馆动态、活动通知和乡亲服务信息都会在这里发布。点下方菜单，可以查看会馆介绍、会员服务和近期活动。</div>
+              </div>
+              <div class="chat-time"><span>本月群发精选</span></div>
+              <div class="msg">
+                <div class="m-avatar">福建<br>会馆</div>
+                <div class="push-card">
+                  <button type="button" class="push-cover" data-open-article="0" style="background:linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f);width:100%;text-align:left">
+                    <span><span class="push-tag">群发推送</span><span class="pt" style="display:block">纽约亚裔妇女会第二届就职暨母亲节晚会，陈昭银主席出席致词</span></span>
+                  </button>
+                  <button type="button" class="push-sub" data-open-article="3">
+                    <span class="st">会馆庆中秋迎国庆和纽约州中国日及升旗仪式</span>
+                    <span class="sthumb" style="background:linear-gradient(135deg,#b42318,#e07b1f)">旗</span>
+                  </button>
+                  <button type="button" class="push-sub" data-open-article="7">
+                    <span class="st">成立 40 周年庆典暨第 14 届新职员就职典礼</span>
+                    <span class="sthumb" style="background:linear-gradient(135deg,#8f1d12,#c8451b)">庆</span>
+                  </button>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="m-avatar">福建<br>会馆</div>
+                <div class="bubble">有事找会馆，直接在这里留言即可，工作人员看到会回复。也可以点下方「会员服务」查看入会指南和乡亲互助信息。</div>
+              </div>
+            </div>
+            <div class="chat-inputbar" id="inputBar" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
+              <div class="fake-input">发消息</div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <nav class="menubar" aria-label="服务号底部菜单">
+              <button type="button" class="kb" id="kbToggle" aria-label="切换到输入框">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg>
+              </button>
+              <div class="menu-item">
+                <button type="button" class="menu-main" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15l7-7 7 7" transform="rotate(180 12 12)"/></svg>走进会馆
+                </button>
+                <div class="submenu">
+                  <button type="button" data-menu-action="intro">会馆介绍</button>
+                  <button type="button" data-menu-action="presidents">主席与职员</button>
+                  <button type="button" data-menu-action="contact">联系我们</button>
+                </div>
+              </div>
+              <div class="menu-item">
+                <button type="button" class="menu-main" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15l7-7 7 7" transform="rotate(180 12 12)"/></svg>会员服务
+                </button>
+                <div class="submenu">
+                  <button type="button" data-menu-action="join">入会指南</button>
+                  <button type="button" data-menu-action="help">乡亲互助</button>
+                  <button type="button" data-menu-action="consular">领事服务</button>
+                </div>
+              </div>
+              <div class="menu-item">
+                <button type="button" class="menu-main" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15l7-7 7 7" transform="rotate(180 12 12)"/></svg>活动资讯
+                </button>
+                <div class="submenu">
+                  <button type="button" data-menu-action="recent">近期活动</button>
+                  <button type="button" data-menu-action="review">活动回顾</button>
+                  <button type="button" data-menu-action="notice">通知公告</button>
+                </div>
+              </div>
+            </nav>
+          </div>
+
+          <!-- 3 文章合集 -->
+          <div class="screen" id="scr-articles">
+            <div class="art-tabs" id="artTabs">
+              <button type="button" data-filter="全部" class="active">全部</button>
+              <button type="button" data-filter="会馆动态">会馆动态</button>
+              <button type="button" data-filter="活动回顾">活动回顾</button>
+              <button type="button" data-filter="乡亲服务">乡亲服务</button>
+              <button type="button" data-filter="文化交流">文化交流</button>
+              <button type="button" data-filter="社区参与">社区参与</button>
+            </div>
+            <div class="art-list" id="artList"></div>
+          </div>
+
+          <!-- 4 文章详情 -->
+          <div class="screen" id="scr-detail">
+            <article class="detail" id="detailBody"></article>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+    <p class="phone-caption">手机里的菜单、文章、关注按钮都能点<br>点底部三菜单试试展开子菜单</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var articles = [
+  {
+    "title": "纽约亚裔妇女会第二届就职典礼暨母亲节感恩晚会举行，陈昭银主席出席致词",
+    "cat": "活动回顾",
+    "date": "2026年5月9日",
+    "role": "出席",
+    "src": "东南网",
+    "url": "https://overseas.fjsen.com/2026-05/12/content_32183974.htm",
+    "grad": "linear-gradient(135deg,#6d1f4e,#a83272 55%,#d96ba8)",
+    "glyph": "母",
+    "summary": "晚会在法拉盛举行，800 余人参加。驻纽约总领馆领事、国会议员孟昭文、州参议员刘醇逸等出席，美国福建会馆主席陈昭银到场致词祝贺。",
+    "body": [
+      "当地时间 5 月 9 日，纽约亚裔妇女会举办第二届就职典礼暨 2026 母亲节感恩晚会。中国驻纽约总领馆领事向裕韬、荣顶，美国国会议员孟昭文，纽约州参议员刘醇逸，州众议员郑永佳、金兑锡，纽约市议员黄友兴等政、侨各界人士与 800 多位嘉宾欢聚一堂。",
+      "美国福建会馆主席陈昭银与福建同乡会主席陈恒、福建公所代主席林孔银、长乐公会代主席陈本风、福建三山会馆主席郑振何等侨领先后致词，向妇女会新一届职员和天下母亲送上祝福。",
+      "会馆一向支持妇女与家庭议题。母亲节是感恩的节日，感谢每一位在海外撑起一个家的母亲，也祝乡亲家庭和美、平安顺遂。"
+    ],
+    "callout": "<b>乡亲留言：</b>把对母亲的祝福写在留言区，服务号会精选刊登。"
+  },
+  {
+    "title": "美国纽约缅甸华侨联谊会成立 50 周年庆典暨新春晚会，陈昭银主席出席",
+    "cat": "活动回顾",
+    "date": "2026年3月7日",
+    "role": "出席",
+    "src": "东南网",
+    "url": "https://overseas.fjsen.com/2026-03/13/content_32149514.htm",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "春",
+    "summary": "庆典在法拉盛举行，600 余名旅美缅甸乡亲与各界嘉宾共襄盛举。美国福建会馆主席陈昭银出席，与各侨团领袖同贺。",
+    "body": [
+      "当地时间 3 月 7 日，美国纽约缅甸华侨联谊会庆祝成立 50 周年暨迎新春联欢晚会在纽约法拉盛隆重举行。中国驻纽约总领馆副总领事孙丽萍、领侨处副主任李德，美国国会议员孟昭文，纽约州参议员刘醇逸等出席，旅美缅甸乡亲逾 600 人欢聚一堂。",
+      "晚会以小合唱《贺新年》拉开序幕，孔雀群舞、少林功夫、缅甸传统舞蹈等节目轮番上演，气氛喜庆祥和。",
+      "美国福建会馆主席陈昭银与福建同乡会、长乐公会、福建三山会馆等侨团领袖一同出席。不同祖籍地的侨团彼此捧场、互通有无，是纽约侨社团结互助的日常。"
+    ],
+    "callout": "<b>侨团一家亲：</b>兄弟侨团的庆典与活动，本号会择要转载，方便乡亲了解社区动态。"
+  },
+  {
+    "title": "福建后二联谊会成立就职庆典举行，陈昭银主席出席致词",
+    "cat": "活动回顾",
+    "date": "2026年1月13日",
+    "role": "出席",
+    "src": "东南网",
+    "url": "https://www.668994.com/2026-01/15/content_32116298.html",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "贺",
+    "summary": "新侨团成立就职，纽约闽籍侨界到场祝贺。美国福建会馆主席陈昭银出席致词，勉励新会团结乡亲、服务社区。",
+    "body": [
+      "福建后二联谊会成立就职庆典在纽约举行，闽籍侨团领袖与乡亲到场祝贺，共同见证新社团的诞生。",
+      "美国福建会馆主席陈昭银出席并致词，对联谊会的成立表示祝贺，希望新会凝聚乡亲力量，与各侨团携手服务社区、传承家乡文化。",
+      "每一个新侨团的成立，都是闽籍乡亲在海外互帮互助多一个支点。会馆愿与各兄弟社团保持往来，共同把乡亲的事办好。"
+    ],
+    "callout": "<b>欢迎新会：</b>新成立的闽籍社团如需在本号发布活动信息，可通过后台留言联系。"
+  },
+  {
+    "title": "美国福建会馆庆中秋迎国庆和纽约州中国日及升旗仪式，陈昭银主席主持",
+    "cat": "活动回顾",
+    "date": "2025年9月20日",
+    "role": "主办",
+    "src": "YouTube · 纽约第一直播",
+    "url": "https://www.youtube.com/watch?v=efX8GsYzxAQ",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "旗",
+    "summary": "会馆举行庆中秋、迎国庆和纽约州中国日及升旗仪式活动，陈昭银主席主持，众多社区领袖和知名人士出席，活动全程直播。",
+    "body": [
+      "金秋时节，美国福建会馆举行庆中秋、迎国庆和纽约州“中国日”及升旗仪式活动。陈昭银主席主持活动，众多社区领袖和知名人士出席，与乡亲共庆佳节。",
+      "升旗仪式上，乡亲肃立注目，五星红旗冉冉升起。中秋是团圆的节日，国庆是祖籍国的生日，身在海外的福建乡亲以这样的方式寄托思乡之情，也向美国社会展示华人社区的凝聚力。",
+      "活动通过网络直播，让未能到场的乡亲和家乡亲人也能同步观看。"
+    ],
+    "callout": "<b>看回放：</b>详情页底部有直播视频链接，点开即可观看活动全程。"
+  },
+  {
+    "title": "“侨家乐·福到纽约”八闽美食风情分享会，会馆协办、陈昭银主席致辞",
+    "cat": "文化交流",
+    "date": "2025年5月24日",
+    "role": "协办",
+    "src": "东南网",
+    "url": "https://overseas.fjsen.com/2025-05/25/content_31911432.htm",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "味",
+    "summary": "美国福建工商总会 33 周年庆典暨八闽美食分享会在法拉盛喜来登举行，近 500 名嘉宾参加。美国福建会馆为协办单位，陈昭银主席致辞。",
+    "body": [
+      "当地时间 5 月 24 日，美国福建工商总会成立三十三周年庆典暨“侨家乐·福到纽约”八闽美食风情分享会在法拉盛喜来登酒店举行。中国驻纽约总领馆副总领事孙丽萍、福建省侨联主席陈式海及代表团、福建工商总会主席郑伟等与近 500 名嘉宾参加。",
+      "活动由福建工商总会与福建省旅游协会海外旅游分会主办，美国福建会馆与福建同乡会、福建公所、长乐公会、福建三山会馆、福建书画家协会、福建烹饪协会共同协办。陈昭银主席在会上致辞祝贺。",
+      "现场有古筝《左手指月》、歌曲《我的中国心》《爱拼才会赢》、福州方言闽剧《珍珠塔》选段、南音清唱与旗袍秀，还有汉服敬茶、粽子香囊与八闽美食分享，文旅宣传片《福建世遗之城奇遇记》同步播放。一场活动，把福建的山海之味与文化底蕴带到纽约。"
+    ],
+    "callout": "<b>家乡味：</b>佛跳墙、荔枝肉、海蛎煎、芋泥……你最想念哪一道福建菜？留言告诉我们。"
+  },
+  {
+    "title": "美国纽约亚裔妇女会举行庆祝母亲节感恩晚会，陈昭银主席出席致辞",
+    "cat": "活动回顾",
+    "date": "2025年5月8日",
+    "role": "出席",
+    "src": "东南网",
+    "url": "http://overseas.fjsen.com/2025-05/09/content_31901325.htm",
+    "grad": "linear-gradient(135deg,#6d1f4e,#a83272 55%,#d96ba8)",
+    "glyph": "恩",
+    "summary": "母亲节感恩晚会在纽约举行，驻纽约总领馆领事、民选官员代表与侨界人士出席。美国福建会馆主席陈昭银到场致辞。",
+    "body": [
+      "当地时间 5 月 8 日，美国纽约亚裔妇女会在纽约举办庆祝 2025 母亲节感恩晚会。中国驻纽约总领馆领事向裕韬、荣顶，国会议员孟昭文代表，州参议员刘醇逸代表，市议员马泰代表等出席。",
+      "妇女会主席陈云、执行主席林瑜与各侨团领袖先后致辞。美国福建会馆主席陈昭银与福建同乡会主席陈恒、福建公所主席郑德良、福建三山会馆主席郑振何等出席活动，晚会由林利锋主持。",
+      "感恩母亲、关爱家庭，是侨社共同的价值。会馆妇女部也常年组织乡亲联谊活动，欢迎姐妹们参加。"
+    ],
+    "callout": "<b>妇女部活动：</b>联谊与节日活动信息会提前在本号发布，敬请关注。"
+  },
+  {
+    "title": "驻纽约总领馆孙丽萍副总领事一行走访美国福建会馆，肯定侨社贡献",
+    "cat": "会馆动态",
+    "date": "2025年5月7日",
+    "role": "会馆动态",
+    "src": "环球头条",
+    "url": "https://wheadlines.com/2025/05/08/1624/",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "访",
+    "summary": "孙丽萍副总领事率工作组访问会馆，了解历史沿革与侨务工作，肯定会馆在领事服务进社区中的关键作用。陈昭银主席介绍会馆数十年历程。",
+    "body": [
+      "美东时间 5 月 7 日下午，刚接任的中国驻纽约总领馆副总领事孙丽萍率工作组访问美国福建会馆，深入了解会馆历史沿革、发展现状及侨务工作开展情况，并与侨领代表座谈交流。领侨处主任潘焱、向裕韬领事陪同。",
+      "座谈会由会馆办公室主任林利锋主持。陈昭银主席介绍了会馆数十年来的历史：自成立以来，会馆始终秉持“团结互助、服务侨胞”宗旨，为在美闽籍侨胞提供法律援助、文化交流、教育支持等多领域服务，在推动中美民间友好方面发挥桥梁作用。",
+      "孙丽萍副总领事充分肯定会馆在维护侨胞权益、促进社区融入方面的贡献，特别提到会馆协助总领馆落地“领事服务进社区”发挥了关键作用。访问期间，工作组还考察了会馆运营的社区服务中心，与现场侨胞交流证件办理、法律咨询等需求。",
+      "总理陈葆顺、第一常务副主席冯为星、名誉主席陈兴合、秘书长郑凤生、办公室主任林利锋及众多常务副主席、妇女部代表参加座谈。"
+    ],
+    "callout": "<b>服务承诺：</b>会馆将继续配合总领馆深化社区服务，领事服务进社区场次会在本号提前通知。"
+  },
+  {
+    "title": "美国福建会馆成立 40 周年庆典暨第 14 届新职员就职典礼，千人出席",
+    "cat": "会馆动态",
+    "date": "2024年6月8日",
+    "role": "主办",
+    "src": "美国环宇电视",
+    "url": "https://www.ghytv.com/%e7%be%8e%e5%9b%bd%e7%a6%8f%e5%bb%ba%e4%bc%9a%e9%a6%86%e6%88%90%e7%ab%8b40%e5%91%a8%e5%b9%b4%e5%ba%86%e5%85%b8%e6%9a%a8%e7%ac%ac14%e5%b1%8a%e6%96%b0%e8%81%8c%e5%91%98%e5%b0%b1%e8%81%8c%e5%85%b8/",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "庆",
+    "summary": "庆典在法拉盛君豪大酒楼举行，驻纽约总领馆副总领事吴晓明、国会议员孟昭文、市议员黄敏仪、李琳达等与千名乡亲出席。陈昭银继任第 14 届主席。",
+    "body": [
+      "美国福建会馆成立 40 周年庆典暨第 14 届新职员就职典礼在纽约法拉盛君豪大酒楼隆重举行。驻纽约总领馆副总领事吴晓明、国会议员孟昭文、市议员黄敏仪、李琳达、市长办公室社区事务副局长顾雅明、法官江伊敏、社区侨领及会馆乡亲等共千人出席。",
+      "国会议员孟昭文表示，当社区有需要时，无论是韩裔还是印度裔，无论是皇后区还是长岛，福建会馆在做义工、搜集签名等方面都作出了杰出贡献，并为陈昭银主席颁发嘉奖状。吴晓明副总领事说，40 年来大家见证了福建会馆的成长、发展和辉煌，会馆一次次为会员提供温暖的港湾。",
+      "第 14 届继任主席陈昭银表示，新任期内将继续做好领事服务进社区，支持有志参政议政的亚裔人士，跟进推进闽籍乡亲的投票率，为中美关系友好发展作贡献。",
+      "四十年风雨同舟。感谢每一位乡亲的付出，会馆永远是闽籍乡亲在海外的家。"
+    ],
+    "callout": "<b>四十年：</b>老照片、老故事征集中。您与会馆的记忆，欢迎留言分享。"
+  },
+  {
+    "title": "《邓婷访谈》专访陈昭银主席：领事服务进社区，家门口办证件",
+    "cat": "乡亲服务",
+    "date": "2024年春",
+    "role": "乡亲服务",
+    "src": "科技纪元网",
+    "url": "http://www.scieras.com/news/7618.html",
+    "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
+    "glyph": "领",
+    "summary": "在中国驻纽约总领事馆领事服务进社区活动现场，陈昭银主席接受专访：会馆提供场所，受理 60 岁以上护照换发、儿童旅行证与健在证明。",
+    "body": [
+      "《邓婷访谈》在中国驻纽约总领事馆领事服务进社区活动现场，专访美国福建会馆主席陈昭银。",
+      "陈昭银主席介绍，美国福建会馆提供领事服务进社区的场所，为法拉盛和皇后区民众更好地接受领事服务，拉近总领馆与侨胞心与心的距离。本次活动受理了 60 周岁以上中国公民护照换发、中国籍儿童旅行证申请（换发及首次办理）和健在证明。",
+      "谈到为何选在会馆，他说：纽约法拉盛汇聚了很多省级侨团成员，现在的法拉盛相当于第二个华埠，更需要领事服务走进华人侨胞身边，而美国福建会馆场所刚好就位于法拉盛。",
+      "采访中他还预告了会馆成立 40 周年及新职员就职庆典的筹备情况。"
+    ],
+    "callout": "<b>办证提醒：</b>下一场领事服务进社区的时间与预约方式，会第一时间在本号发布。"
+  },
+  {
+    "title": "美国福建会馆庆中秋迎国庆活动在法拉盛举行",
+    "cat": "活动回顾",
+    "date": "2023年9月",
+    "role": "主办",
+    "src": "侨报（经纽约市议会新闻页收录）",
+    "url": "https://council.nyc.gov/shekar-krishnan/in-the-news/",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "月",
+    "summary": "会馆举行庆中秋迎国庆活动，乡亲欢聚法拉盛，共庆双节。活动报道被纽约市议员办公室新闻页收录。",
+    "body": [
+      "2023 年中秋、国庆双节期间，美国福建会馆在法拉盛举行庆中秋迎国庆活动，乡亲欢聚一堂，共庆佳节。",
+      "中秋团圆、国庆同庆，是会馆每年重要的节庆活动。乡亲们互致问候，分享月饼与家乡小吃，在异国他乡感受浓浓的节日气氛。",
+      "活动报道经《侨报》刊载，并被纽约市议员 Shekar Krishnan 办公室新闻页收录，显示社区活动受到主流社会的关注。"
+    ],
+    "callout": "<b>双节活动：</b>每年的中秋国庆活动安排，会提前在本号通知乡亲。"
+  },
+  {
+    "title": "纽约侨界举行集会表达和平心声，美国福建会馆代表参加",
+    "cat": "社区参与",
+    "date": "2023年3月29日",
+    "role": "参加",
+    "src": "中国侨声网",
+    "url": "https://thevoiceofchinese.com/%e7%ba%bd%e7%ba%a6%e4%be%a8%e7%95%8c%e6%8a%97%e8%ae%ae%e8%8b%b1%e6%96%87%e7%aa%9c%e8%ae%bf%e7%be%8e%e5%9b%bd-%e5%91%bc%e5%90%81%e8%a6%81%e5%92%8c%e5%b9%b3%ef%bc%8c%e5%8f%8d%e5%af%b9-2/",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "和",
+    "summary": "纽约侨界举行集会，呼吁和平、反对分裂。美国福建会馆代表与各侨团一同参加，表达海外侨胞的心声。",
+    "body": [
+      "2023 年 3 月，纽约侨界举行集会活动，呼吁要和平、反对分裂，表达海外华侨华人维护祖国统一、期盼两岸和平的心声。",
+      "美国福建会馆代表与纽约各侨团一同参加。福建乡亲与台湾同胞血脉相连、语言相通，对和平的期盼尤为真切。",
+      "会馆一贯支持祖国和平统一，愿为中美关系友好与世界和平贡献侨界力量。"
+    ],
+    "callout": "<b>侨界心声：</b>社区重要集会与活动信息，本号会及时转发通知。"
+  },
+  {
+    "title": "美国福建侨团支持北京冬奥会，福建会馆代表致词",
+    "cat": "社区参与",
+    "date": "2022年1月11日",
+    "role": "参与",
+    "src": "中国侨声网",
+    "url": "https://thevoiceofchinese.com/%e8%a7%86%e9%a2%91-%e7%be%8e%e5%9b%bd%e7%a6%8f%e5%bb%ba%e4%be%a8%e5%9b%a2%e6%94%af%e6%8c%97%e5%8c%97%e4%ba%ac%e5%86%ac%e5%a5%a5%e6%9c%83%e7%ba%bd%e7%ba%a6%e4%b8%be%e8%a1%8c/",
+    "grad": "linear-gradient(135deg,#0b5a5a,#12807a 55%,#3aa99e)",
+    "glyph": "奥",
+    "summary": "北京冬奥会前夕，纽约福建侨团举行支持活动。时任美国福建会馆主席潘木永致词，为冬奥健儿加油。",
+    "body": [
+      "2022 年 1 月，北京冬奥会开幕前夕，美国福建侨团在纽约举行支持北京冬奥会活动，为中国健儿加油助威，表达海外侨胞对祖籍国办奥的支持。",
+      "时任美国福建会馆主席潘木永在活动中致词，与各福建侨团领袖一同表达心声：冰雪盛会连接世界，海外乡亲与家乡同心。",
+      "体育无国界。会馆也鼓励乡亲积极参与社区体育活动，强身健体、增进交流。"
+    ],
+    "callout": "<b>全民健身：</b>社区体育与文娱活动信息，欢迎乡亲在本号留言分享。"
+  },
+  {
+    "title": "闽粤侨团在美国福建会馆举行新闻发布会，关注华人社区建设",
+    "cat": "社区参与",
+    "date": "2021年12月9日",
+    "role": "社区参与",
+    "src": "东南网美国频道",
+    "url": "https://news.creaders.net/us/2021/12/12/2429510.html",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "社",
+    "summary": "纽约福建、广东侨团联合在美国福建会馆举行新闻发布会，就东百老汇社区建设议题发声，呼吁保护华人社区的生产生活环境。",
+    "body": [
+      "当地时间 12 月 9 日，由纽约福建侨团和广东侨团联合举行的新闻发布会在美国福建会馆举行，就东百老汇 91 号改建计划表达社区关切，并宣布成立联盟、举行游行表达诉求。",
+      "出席活动的侨领包括福建同乡会负责人郑思祺、长乐公会主席卢建顺、美国福建会馆第一常务副主席郑振何、林则徐基金会执行主席陈键榕、美国福建会馆永远名誉主席张院生、总顾问王纲勇等，发布会由会馆秘书长郑德欣主持。",
+      "侨领们表示，社区建设应充分听取居民意见，保护唐人街华人社区的生产生活环境，希望相关项目改作可负担房屋，造福社区。",
+      "会馆作为社区议题的发声平台，多年来为华人社区权益奔走呼吁。"
+    ],
+    "callout": "<b>社区议题：</b>涉及华人社区的重要公共议题，本号会跟踪转发权威信息。"
+  },
+  {
+    "title": "美国福建会馆举行美国国庆庆祝典礼，呼吁华人积极参政议政",
+    "cat": "社区参与",
+    "date": "2021年7月",
+    "role": "主办",
+    "src": "环球侨讯",
+    "url": "http://www.xmweekly.com/public/upload/images/20210727/1627382754.pdf",
+    "grad": "linear-gradient(135deg,#0b5a5a,#12807a 55%,#3aa99e)",
+    "glyph": "参",
+    "summary": "会馆在法拉盛举行美国国庆日庆祝典礼，福建乡亲和社区领袖欢聚一堂，庆祝纽约疫情后重新开放，呼吁华人积极参政议政、踊跃投票。",
+    "body": [
+      "2021 年 7 月，美国福建会馆在纽约法拉盛举行美国国庆日庆祝典礼，福建乡亲和社区领袖欢聚一堂，庆祝纽约疫情后的重新开放，并呼吁华人积极参政议政。",
+      "福建会馆主席陈昭银说，来自不同地方的我们，因为缘分、理想汇集在美国；经历了疫情的考验，更懂得团结与参与的重要。他表示，今年正值纽约市级职位选举年，很高兴看到华人参政、议政的热情越来越高。",
+      "会馆举办美国国庆庆祝活动，旨在增进社区凝聚力，鼓励乡亲登记投票、发出华人的声音。"
+    ],
+    "callout": "<b>投票提醒：</b>选举季的登记与投票信息，本号会整理发布，乡亲记得行使权利。"
+  },
+  {
+    "title": "“爱心守护”侨团响应帮扶福建留学生，美国福建会馆在列",
+    "cat": "乡亲服务",
+    "date": "2020年3月31日",
+    "role": "乡亲服务",
+    "src": "驻纽约总领馆（经转载）",
+    "url": "https://www.uhomes.com/news/11784.html",
+    "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
+    "glyph": "守",
+    "summary": "疫情期间，驻纽约总领馆公布侨团爱心守护人名单，美国福建会馆响应加入，为福建留学生提供居家隔离、抗疫协助与优惠住宿信息。",
+    "body": [
+      "2020 年疫情初期，中国驻纽约总领馆向侨界发出帮扶海外留学生“爱心守护、同心战疫”倡议，公布侨团爱心守护人名单。一批侨团积极响应，加入守护人队伍。",
+      "美国福建会馆在名单之列：时任主席陈兴合、常务副主席（候任主席）陈昭银作为联系人，为纽约福建留学生提供居家隔离、积极抗疫等力所能及的帮助，以及价格优惠的酒店住宿信息。",
+      "远在异乡的学子是家乡的牵挂。会馆始终关怀留学生与新移民，愿做他们在纽约的后盾。"
+    ],
+    "callout": "<b>留学生求助：</b>在纽约遇到困难的福建学子，可通过本号后台留言联系会馆。"
+  },
+  {
+    "title": "美国福建会馆主办庆祝新中国成立 70 周年暨纽约州“中国日”游行",
+    "cat": "活动回顾",
+    "date": "2019年9月15日",
+    "role": "主办",
+    "src": "中国驻纽约总领事馆",
+    "url": "https://newyork.china-consulate.gov.cn/jbwzlm/mtfw3/dtxw/201909/t20190920_5558552.htm",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "行",
+    "summary": "由美国福建会馆主办、60 余个纽约闽籍侨团协办的庆祝游行在曼哈顿东百老汇举行，黄屏总领事与千余名侨胞从林则徐广场行至怡东楼。",
+    "body": [
+      "2019 年 9 月 15 日，在新中国成立 70 周年华诞即将到来之际，纽约侨界在曼哈顿唐人街东百老汇街举行庆祝活动。由美国福建会馆主办、60 余个纽约闽籍侨团协办的庆祝新中国成立 70 周年及中美建交 40 周年、纽约州“中国日”、“华裔传统周”游行隆重举行。",
+      "中国驻纽约总领事黄屏大使与千余名侨胞一道，从林则徐广场出发一路行至怡东楼，将节日的喜庆和祝福带给沿途居民和游客。舞龙舞狮打头，中美国旗方队、旗袍方队、舞蹈方队的孩子们沿东百老汇街蜿蜒前行。",
+      "时任美国福建会馆主席陈兴合表示，举办此次活动旨在表达海外侨胞对祖籍国母亲 70 岁生日的美好祝福，以及对纽约州参议院通过“中国日”决议案的喜悦之情。纽约侨胞将继续为家乡发展、中美友好贡献力量。"
+    ],
+    "callout": "<b>经典回顾：</b>这是会馆主办的大型游行之一，更多历史活动见文章合集。"
+  },
+  {
+    "title": "第 20 届纽约新春爱心花车大游行，闽籍侨团积极参与",
+    "cat": "文化交流",
+    "date": "2019年2月17日",
+    "role": "参与",
+    "src": "东南网美国频道",
+    "url": "https://usa.fjsen.com/2019-02/18/content_21989043.htm",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "福",
+    "summary": "纽约新春爱心大游行在曼哈顿华埠举行，约万名队员、逾百队伍参加。50 多个闽籍侨团参与，福建会馆永远总顾问王纲勇接受采访。",
+    "body": [
+      "当地时间 2 月 17 日，第 20 届“纽约新春爱心大游行炮竹文化节”在纽约曼哈顿华埠盛大举行，约万名游行队员、逾百个队伍和数十部大小花车参加。",
+      "现场有超过 50 个闽籍侨团、逾百名闽籍侨领积极参与，带有“福建欢迎你”字样的花车格外醒目，与各族裔民众分享福建文化习俗，让世界更加了解福建。",
+      "美国福建会馆永远总顾问王纲勇在现场接受东南网采访。新春游行是纽约华人社区的年度盛事，也是中华文化走向主流社会的重要窗口。"
+    ],
+    "callout": "<b>新春活动：</b>每年春节的游行与联欢安排，本号会提前通知乡亲报名参加。"
+  },
+  {
+    "title": "感恩敬老联欢会举行，美国福建会馆主席陈兴合出席",
+    "cat": "活动回顾",
+    "date": "2018年11月21日",
+    "role": "出席",
+    "src": "中国侨声网",
+    "url": "https://thevoiceofchinese.net/%e3%80%90%e8%a7%86%e9%a2%91%e3%80%91%e6%84%9f%e6%81%a9%e6%95%ac%e8%80%81%e8%81%94%e6%ac%a2%e4%bc%9a-%e7%be%8e%e5%9b%bd%e7%a6%8f%e5%bb%ba%e4%be%a8%e8%81%94%e6%80%bb%e4%bc%9a%e3%80%81%e7%be%8e%e5%9b%bd/",
+    "grad": "linear-gradient(135deg,#6d1f4e,#a83272 55%,#d96ba8)",
+    "glyph": "敬",
+    "summary": "感恩节前夕，侨界举行感恩敬老联欢会，向长者致敬。时任美国福建会馆主席陈兴合出席，与乡亲共度温馨时光。",
+    "body": [
+      "2018 年感恩节前夕，纽约侨界举行感恩敬老联欢会，邀请社区长者欢聚一堂，表达对老一辈侨胞的敬意与感谢。",
+      "时任美国福建会馆主席陈兴合出席活动。老一辈乡亲漂洋过海、艰苦创业，为华人社区打下根基，敬老爱老是会馆一贯的传统。",
+      "会馆的长者关怀活动持续多年，节日慰问、联欢聚会，让老乡亲在海外也能感受到家的温暖。"
+    ],
+    "callout": "<b>敬老活动：</b>长者联谊与节日慰问安排，欢迎家属通过本号为长辈报名。"
+  }
+];
+
+  var pages = {
+  "intro": {
+    "title": "走进会馆 · 会馆介绍",
+    "cat": "会馆介绍",
+    "date": "美国福建会馆",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)",
+    "glyph": "馆",
+    "summary": "团结互助、服务侨胞——美国福建会馆是纽约法拉盛的闽籍侨团，2024 年迎来成立 40 周年。",
+    "body": [
+      "美国福建会馆（FUJIAN ASSOCIATION IN USA, INC.）是位于纽约法拉盛的闽籍侨团，纽约州非营利法人。2024 年 6 月 8 日，会馆举行成立 40 周年庆典暨第 14 届新职员就职典礼，千名乡亲与各界嘉宾出席，陈昭银继任主席。",
+      "会馆始终秉持“团结互助、服务侨胞”宗旨，为在美闽籍侨胞提供法律援助、文化交流、教育支持等多领域服务，运营社区服务中心，协助中国驻纽约总领事馆开展“领事服务进社区”，在推动中美民间友好、促进社区融入方面发挥桥梁作用。",
+      "从 2019 年主办国庆游行、2020 年爱心守护留学生，到近年协助领事服务、协办八闽美食文化活动，会馆陪伴乡亲走过一个又一个重要时刻。无论是刚到美国的新移民，还是打拼多年的老乡亲，这里都是福建人在海外的家。"
+    ],
+    "callout": "<b>欢迎回家：</b>点底部菜单可查看主席与职员、会员服务和近期活动。"
+  },
+  "staff": {
+    "title": "主席与职员",
+    "cat": "会馆介绍",
+    "date": "第 14 届",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "职",
+    "summary": "第 14 届主要职员名单（据公开报道整理）。",
+    "body": [
+      "主席：陈昭银。第 14 届继任主席，2024 年 40 周年庆典上就职；任内推动领事服务进社区、支持亚裔参政议政、推进闽籍乡亲投票率。",
+      "总理：陈葆顺。第一常务副主席：冯为星。名誉主席：陈兴合（前任主席，2019 年主办国庆游行、2020 年爱心守护联系人）。秘书长：郑凤生。办公室主任：林利锋。荣誉主席：卢天星。",
+      "常务副主席包括郑师飞、王秀华、郑日贵、游必胜、李振棋、郑学健、卓太旺、王宪乐、林誉等；妇女部长林丽芳。名单据 2024 年就职典礼与 2025 年总领馆走访报道整理，如有变动以会馆公布为准。"
+    ],
+    "callout": "<b>联系职员：</b>有事找会馆，可先在本号留言，工作人员会转达。"
+  },
+  "services": {
+    "title": "会员服务 · 服务项目",
+    "cat": "乡亲服务",
+    "date": "美国福建会馆",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
+    "glyph": "服",
+    "summary": "领事服务、法律援助、文化交流、教育支持、乡亲互助——会馆的五项日常服务。",
+    "body": [
+      "领事服务进社区：协助中国驻纽约总领事馆在会馆设点，受理 60 周岁以上中国公民护照换发、中国籍儿童旅行证申请（换发及首次办理）和健在证明，让法拉盛和皇后区乡亲在家门口办证件。",
+      "法律援助与乡亲互助：会馆运营社区服务中心，为闽籍侨胞提供法律方面的协助与转介、证件办理指引和社区资源对接；总领馆走访时曾实地考察服务中心，了解侨胞在证件办理、法律咨询方面的实际需求。",
+      "文化交流与教育支持：中秋国庆升旗、八闽美食、闽剧南音等文化活动常年开展；关怀留学生与新移民，疫情期间响应总领馆“爱心守护”倡议帮扶福建学子。"
+    ],
+    "callout": "<b>需要帮助：</b>在本号留言说明事项，工作人员看到会回复；紧急证件问题请同时联系驻纽约总领事馆。"
+  },
+  "consular": {
+    "title": "领事服务进社区",
+    "cat": "乡亲服务",
+    "date": "美国福建会馆",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
+    "glyph": "领",
+    "summary": "护照换发、儿童旅行证、健在证明——领事服务走进法拉盛会馆。",
+    "body": [
+      "中国驻纽约总领事馆“领事服务进社区”活动多次在美国福建会馆举行。会馆提供场所与协助，现场受理 60 周岁以上中国公民护照换发、中国籍儿童旅行证申请（换发及首次办理）以及健在证明。",
+      "陈昭银主席说，法拉盛汇聚了很多省级侨团成员，相当于第二个华埠，更需要领事服务走进华人侨胞身边，而会馆场所刚好就位于法拉盛。2025 年孙丽萍副总领事走访时肯定会馆在协助领事服务落地中发挥了关键作用，并表示总领馆未来将增加进社区活动频次。",
+      "参加活动的乡亲请按通知准备材料原件及复印件，提前预约、按时到场。如需协助填写表格，可提前联系会馆工作人员。"
+    ],
+    "callout": "<b>最新场次：</b>时间和预约方式以本号群发通知为准，关注后不错过。"
+  },
+  "join": {
+    "title": "入会指南",
+    "cat": "乡亲服务",
+    "date": "美国福建会馆",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)",
+    "glyph": "入",
+    "summary": "欢迎在美闽籍乡亲加入大家庭。",
+    "body": [
+      "美国福建会馆欢迎在美闽籍乡亲加入。无论是刚到美国的新移民，还是在纽约打拼多年的老乡亲，会馆都愿意成为大家的后盾：有困难大家帮，有喜事一起庆。",
+      "入会登记请携带身份证明文件到会馆办理，或先在本服务号留言“入会”预约，工作人员会与您联系，告知具体流程。登记要求与会费标准以会馆当期公布为准。",
+      "成为会员后，可优先参加会馆的节庆联欢、文化活动与乡亲互助项目，也欢迎有专长的乡亲加入义工队伍，服务社区。"
+    ],
+    "callout": "<b>现在留言：</b>在本号发送“入会”二字，工作人员会回复您。"
+  },
+  "contact": {
+    "title": "联系我们",
+    "cat": "会馆介绍",
+    "date": "美国福建会馆",
+    "role": "官方",
+    "src": "",
+    "url": "",
+    "grad": "linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)",
+    "glyph": "联",
+    "summary": "会馆位于纽约法拉盛，欢迎乡亲到访或留言。",
+    "body": [
+      "美国福建会馆（FUJIAN ASSOCIATION IN USA, INC.），位于美国纽约法拉盛。IRS 公开记录地址：33-70 Prince St, Flushing, NY 11354-2745（地址以会馆确认的为准）。",
+      "有事找会馆，最方便的方式是在本服务号留言：证件咨询、活动报名、入会登记、乡亲求助，都可以写在这里，工作人员看到会回复。",
+      "领事证件业务请以中国驻纽约总领事馆公布的信息为准；会馆协助的领事服务进社区场次，会在本号提前群发通知。"
+    ],
+    "callout": "<b>温馨提示：</b>到访前建议先留言确认开放时间，以免跑空。"
+  }
+};
+
+  var screens = {
+    profile:{el:document.getElementById('scr-profile'), title:'美国福建会馆', bg:'#ffffff', back:false},
+    chat:{el:document.getElementById('scr-chat'), title:'美国福建会馆', bg:'#ededed', back:true},
+    articles:{el:document.getElementById('scr-articles'), title:'全部消息', bg:'#f5f5f5', back:true},
+    detail:{el:document.getElementById('scr-detail'), title:'美国福建会馆', bg:'#ffffff', back:true}
+  };
+  var current = 'profile';
+  var historyStack = [];
+  var navTitle = document.getElementById('navTitle');
+  var navBack = document.getElementById('navBack');
+  var statusbar = document.getElementById('statusbar');
+  var navbar = document.getElementById('navbar');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function show(name, pushHistory){
+    if(name === current) { closeMenus(); return; }
+    if(pushHistory !== false) historyStack.push(current);
+    Object.keys(screens).forEach(function(k){ screens[k].el.classList.toggle('on', k === name); });
+    current = name;
+    navTitle.textContent = screens[name].title;
+    navBack.style.display = screens[name].back ? 'grid' : 'none';
+    statusbar.style.background = screens[name].bg;
+    navbar.style.background = screens[name].bg;
+    document.querySelectorAll('.switcher button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-goto') === name);
+    });
+    closeMenus();
+  }
+
+  navBack.addEventListener('click', function(){
+    var prev = historyStack.pop() || 'profile';
+    show(prev, false);
+  });
+  document.getElementById('navMore').addEventListener('click', function(){
+    show('profile');
+  });
+
+  /* 文章列表渲染 */
+  var artList = document.getElementById('artList');
+  function renderArticles(filter){
+    var html = '';
+    articles.forEach(function(a, i){
+      if(filter && filter !== '全部' && a.cat !== filter) return;
+      html += '<button type="button" class="art-card" data-open-article="' + i + '">'
+        + '<span class="art-cover" style="background:' + a.grad + ';display:flex">'
+        + '<span class="cat">' + a.cat + '</span><span class="big">' + a.glyph + '</span>'
+        + '<span class="ct">' + a.title + '</span></span>'
+        + '<span class="art-body" style="display:block"><span class="sum">' + a.summary + '</span>'
+        + '<span class="art-meta"><span>' + a.date + '</span><span>' + a.src + '</span>'
+        + '<span class="tag push">' + a.role + '</span></span></span></button>';
+    });
+    artList.innerHTML = html || '<div class="empty">这个栏目还没有文章</div>';
+  }
+  renderArticles('全部');
+
+  document.getElementById('artTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-filter]');
+    if(!btn) return;
+    document.querySelectorAll('#artTabs button').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    renderArticles(btn.getAttribute('data-filter'));
+  });
+
+  /* 主页最新文章（前 3 篇） */
+  document.getElementById('profileArticles').innerHTML = articles.slice(0,3).map(function(a,i){
+    return '<button type="button" class="mini-article" data-open-article="' + i + '">'
+      + '<span class="thumb" style="background:' + a.grad + '">' + a.glyph + '</span>'
+      + '<span style="flex:1;min-width:0"><span class="t">' + a.title + '</span>'
+      + '<span class="d" style="display:block">' + a.date + ' · ' + a.role + ' · ' + a.src + '</span></span></button>';
+  }).join('');
+
+  /* 文章详情 */
+  var liked = {};
+  function openArticle(i){ renderItem(articles[i], i); }
+  function openPage(key){ renderItem(pages[key], 'page-' + key); }
+  function renderItem(a, i){
+    var likeCount = 128 + (typeof i === 'number' ? i * 37 : 0);
+    document.getElementById('detailBody').innerHTML =
+      '<h2>' + a.title + '</h2>'
+      + '<div class="byline"><div class="m-avatar">福建<br>会馆</div>'
+      + '<div class="who"><b>美国福建会馆</b><span>' + a.date + ' · ' + a.cat + '</span></div>'
+      + '<button type="button" class="mini-follow" data-follow>' + (followed ? '已关注' : '关注') + '</button></div>'
+      + '<div class="detail-cover" style="background:' + a.grad + '"><span class="big">' + a.glyph + '</span><span class="ct">' + a.title + '</span></div>'
+      + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join('')
+      + '<div class="callout">' + a.callout + '</div>'
+      + (a.url ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br><a href="' + a.url + '" target="_blank" rel="noopener">打开原文报道 ›</a></div>' : '')
+      + '<div class="detail-actions"><span class="reads">' + a.role + ' · ' + a.cat + '</span>'
+      + '<button type="button" class="act-btn' + (liked[i] ? ' liked' : '') + '" data-like="' + i + '">'
+      + '<svg viewBox="0 0 24 24" fill="' + (liked[i] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg>'
+      + '在看 ' + (likeCount + (liked[i] ? 1 : 0)) + '</button>'
+      + '<button type="button" class="act-btn" data-share>'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7.5 7L12 2.5 16.5 7"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7"/></svg>'
+      + '分享</button></div>';
+    screens.detail.el.scrollTop = 0;
+    show('detail');
+  }
+
+  /* 关注状态 */
+  var followed = false;
+  function syncFollow(){
+    document.querySelectorAll('[data-follow]').forEach(function(b){
+      b.textContent = followed ? '已关注' : '关注';
+      b.classList.toggle('followed', followed);
+    });
+  }
+
+  /* 全局点击委托 */
+  document.addEventListener('click', function(e){
+    var open = e.target.closest('[data-open-article]');
+    if(open){ openArticle(parseInt(open.getAttribute('data-open-article'), 10)); return; }
+
+    var openPg = e.target.closest('[data-open-page]');
+    if(openPg){ openPage(openPg.getAttribute('data-open-page')); return; }
+
+    var go = e.target.closest('[data-goto]');
+    if(go){
+      var target = go.getAttribute('data-goto');
+      if(target === 'detail') openArticle(0); else show(target);
+      return;
+    }
+
+    var fol = e.target.closest('[data-follow]');
+    if(fol){
+      followed = !followed;
+      syncFollow();
+      toast(followed ? '已关注美国福建会馆，重要通知会推送给您' : '已取消关注');
+      return;
+    }
+
+    var like = e.target.closest('[data-like]');
+    if(like){
+      var idx = like.getAttribute('data-like');
+      liked[idx] = !liked[idx];
+      var scrollY = screens.detail.el.scrollTop;
+      if(idx.indexOf('page-') === 0) openPage(idx.slice(5)); else openArticle(parseInt(idx, 10));
+      historyStack.pop();
+      screens.detail.el.scrollTop = scrollY;
+      return;
+    }
+
+    if(e.target.closest('[data-share]')){ toast('正式上线后，这里可以转发给朋友和群聊'); return; }
+
+    var t = e.target.closest('[data-toast]');
+    if(t){ toast(t.getAttribute('data-toast')); return; }
+
+    var menuAction = e.target.closest('[data-menu-action]');
+    if(menuAction){ handleMenu(menuAction.getAttribute('data-menu-action')); return; }
+
+    var main = e.target.closest('.menu-main');
+    if(main){
+      var item = main.parentElement;
+      var wasOpen = item.classList.contains('open');
+      closeMenus();
+      if(!wasOpen){ item.classList.add('open'); main.setAttribute('aria-expanded','true'); }
+      return;
+    }
+
+    if(!e.target.closest('.menubar')) closeMenus();
+  });
+
+  function openArticleRefresh(i){
+    var scroll = screens.detail.el.scrollTop;
+    openArticle(i);
+    historyStack.pop(); /* 刷新详情不新增历史 */
+    screens.detail.el.scrollTop = scroll;
+  }
+
+  function closeMenus(){
+    document.querySelectorAll('.menu-item.open').forEach(function(item){
+      item.classList.remove('open');
+      item.querySelector('.menu-main').setAttribute('aria-expanded','false');
+    });
+  }
+
+  function setFilter(cat){
+    document.querySelectorAll('#artTabs button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-filter') === cat);
+    });
+    renderArticles(cat);
+  }
+
+  function handleMenu(action){
+    closeMenus();
+    switch(action){
+      case 'intro': openPage('intro'); break;
+      case 'presidents': openPage('staff'); break;
+      case 'contact': openPage('contact'); break;
+      case 'join': openPage('join'); break;
+      case 'help': openPage('services'); break;
+      case 'consular': openPage('consular'); break;
+      case 'recent': setFilter('全部'); show('articles'); break;
+      case 'review': setFilter('活动回顾'); show('articles'); break;
+      case 'notice': setFilter('会馆动态'); show('articles'); break;
+    }
+  }
+
+  /* 键盘 / 菜单切换 */
+  var inputBar = document.getElementById('inputBar');
+  var menuBar = document.querySelector('.menubar');
+  document.getElementById('kbToggle').addEventListener('click', function(){
+    menuBar.style.display = 'none';
+    inputBar.style.display = 'flex';
+    toast('已切换到输入框，点左下角图标回到菜单');
+  });
+  inputBar.addEventListener('click', function(){
+    inputBar.style.display = 'none';
+    menuBar.style.display = 'flex';
+  });
+
+  /* 左侧来源索引 */
+  var srcIndex = document.getElementById('srcIndex');
+  if(srcIndex){
+    srcIndex.innerHTML = articles.map(function(a){
+      return '<li><a href="' + a.url + '" target="_blank" rel="noopener"><span class="from">' + a.src.split('（')[0] + '</span><span>' + a.date + ' · ' + a.title + '</span><span class="arr">›</span></a></li>';
+    }).join('');
+  }
+
+  /* 状态栏时钟 */
+  function tick(){
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    document.getElementById('clock').textContent = h + ':' + (m < 10 ? '0' + m : m);
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
