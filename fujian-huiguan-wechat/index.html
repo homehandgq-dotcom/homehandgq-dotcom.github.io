@@ -281,7 +281,43 @@
   .byline .who-btn span{font-size:12px;color:#999}
   .avatar-btn{padding:0;flex:none}
   .all-history{display:block;width:calc(100% - 40px);margin:14px 20px 4px;background:#f7f7f7;border-radius:10px;padding:13px;font-size:14.5px;color:#333}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+ 
+/* 群发推送波次与长图文 */
+.push-card .push-cover .pmeta{display:block;font-size:12px;opacity:.92;margin-top:7px;position:relative;z-index:1}
+.push-card .push-sub{align-items:flex-start}
+.push-card .push-sub .st{display:block}
+.push-card .push-sub .ss{display:block;font-size:12px;color:#999;line-height:1.5;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.push-card .push-sub .sd{display:block;font-size:11.5px;color:#b2b2b2;margin-top:5px}
+.wave-hint{text-align:center;color:#999;font-size:12px;margin:2px 0 16px;line-height:1.6}
+.detail .meta-chips{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 16px}
+.detail .meta-chips span{background:#f4f6f4;border:1px solid #e6eae6;color:#576b5d;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.detail .lead{background:#fdf6ec;border-radius:12px;padding:15px 17px;font-size:15.5px;line-height:1.8;color:#5c4630;margin:0 0 18px}
+.detail .lead b{color:#8a5a12}
+.detail h3.sec{font-size:18px;line-height:1.45;margin:28px 0 13px;padding-left:11px;border-left:4px solid #b42318}
+.detail h3.sec .no{color:#b42318;margin-right:7px}
+.detail figure.fig{margin:20px 0}
+.detail .fig-art{height:190px;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:15px 16px;color:#fff}
+.detail .fig-art::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-90px}
+.detail .fig-art::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:22px solid rgba(255,255,255,.13);left:-55px;bottom:-75px}
+.detail .fig-art .fg{position:absolute;right:16px;top:8px;font-size:82px;font-weight:800;opacity:.24;line-height:1}
+.detail .fig-art .fl{position:relative;z-index:1;font-size:15px;font-weight:700;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.35);max-width:82%}
+.detail .fig-cap{font-size:12.5px;color:#999;line-height:1.65;text-align:center;margin-top:8px;padding:0 6px}
+.detail .cover-cap{font-size:12.5px;color:#999;line-height:1.65;text-align:center;margin:-12px 0 18px}
+.hall-card{margin-top:26px;background:linear-gradient(135deg,#8f1d12,#b42318 60%,#c8451b);border-radius:14px;padding:18px;color:#fff}
+.hall-card .hc-top{display:flex;gap:13px;align-items:center}
+.hall-card .hc-avatar{width:52px;height:52px;border-radius:10px;background:rgba(255,255,255,.14);border:1.5px solid rgba(247,215,116,.8);color:#f7d774;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1.25;text-align:center;flex:none}
+.hall-card .hc-name{font-size:17px;font-weight:700}
+.hall-card .hc-en{font-size:10.5px;letter-spacing:1.6px;opacity:.85;margin-top:3px}
+.hall-card p{font-size:14px;line-height:1.75;color:#ffe9e2;margin:13px 0 0}
+.hall-card .hc-btns{display:flex;gap:10px;margin-top:15px}
+.hall-card .hc-btns button{flex:1;background:#fff;color:#b42318;font-weight:700;font-size:14px;border-radius:9px;padding:11px 6px}
+.hall-card .hc-btns button.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.rec-head{font-size:16.5px;font-weight:700;margin:28px 0 6px}
+.rec-item{display:flex;gap:13px;width:100%;text-align:left;padding:13px 2px;align-items:center;border-top:1px solid #f0f0f0}
+.rec-item .thumb{width:58px;height:58px;font-size:21px}
+.rec-item .rt{font-size:14.5px;line-height:1.5;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec-item .rd{font-size:12px;color:#999;margin-top:5px}
+ @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -292,14 +328,14 @@
       微信服务号 · 效果样机
     </span>
     <h1>美国福建会馆<br><span class="red">服务号</span>做出来<br>就是这个样子</h1>
-    <p class="lede">打开页面直接进入服务号聊天窗口，就是乡亲点开会话看到的样子。这是一台可以点着玩的手机样机，内容已按全网公开报道充实：会馆档案、主席与职员、服务项目，以及 2018 年 10 月至 2026 年 5 月共 26 篇真实活动报道都在里面，每篇标注来源，其中 25 篇可打开原文。直接点手机里的图文卡片、菜单和文章，或用下面的按钮切换画面。</p>
+    <p class="lede">打开页面直接进入服务号聊天窗口，就是乡亲点开会话看到的样子。26 篇文章已经全部以群发推送的形式发在聊天界面里：共 7 波推送，向上滑动就能翻看历史群发，每一波都是 1 条大图文加多条小图文。每一篇文章点开都是长图文——封面大图、分小标题的正文、中间穿插配图、文末有会馆介绍和往期推荐。内容按全网公开报道充实，2018 年 10 月至 2026 年 5 月，每篇标注来源，其中 25 篇可打开原文。</p>
 
     <div class="switcher" role="tablist" aria-label="切换样机画面">
-      <button type="button" data-goto="chat" class="active"><span class="num">1</span><span><b>服务号聊天窗口</b><span>打开默认就是这个界面：群发图文卡片 + 底部三菜单</span></span></button>
+      <button type="button" data-goto="chat" class="active"><span class="num">1</span><span><b>服务号聊天窗口</b><span>打开默认就是这个界面：7 波群发推送都在里面，上滑翻历史</span></span></button>
       <button type="button" data-goto="chats"><span class="num">2</span><span><b>微信聊天列表</b><span>点聊天窗口左上返回回到这里，服务号带未读红点</span></span></button>
       <button type="button" data-goto="profile"><span class="num">3</span><span><b>服务号主页</b><span>点头像或账号名进入的资料页</span></span></button>
       <button type="button" data-goto="articles"><span class="num">4</span><span><b>文章合集</b><span>26 篇都能点开，可筛选、可搜标题</span></span></button>
-      <button type="button" data-goto="detail"><span class="num">5</span><span><b>文章详情</b><span>点开一篇文章读全文的样子</span></span></button>
+      <button type="button" data-goto="detail"><span class="num">5</span><span><b>文章详情</b><span>每篇都是长图文：封面大图 + 分节正文 + 多张配图</span></span></button>
     </div>
 
     <div class="notes">
@@ -315,15 +351,15 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <span><b>底部三菜单随时可改。</b>现在是走进会馆、会员服务、活动资讯，子菜单点开就能进对应页面，以后想加报名、缴费入口也能加。</span>
+          <span><b>底部三菜单随时可改。</b>现在是走进会馆、会员服务、活动资讯，子菜单点开就能进对应页面，以后想加报名入口也能加。</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <span><b>内容已经是真的。</b>26 篇报道从 2018 年世界福建同乡恳亲大会到 2026 年福建同乡会 84 周年庆典，按日期排列、可按栏目筛选；正式运营后把封面换成活动照片即可。</span>
+          <span><b>文章全部推送在聊天界面里。</b>26 篇报道从 2018 年世界福建同乡恳亲大会到 2026 年福建同乡会 84 周年庆典，分 7 波群发推送呈现，上滑可翻历史；每篇点开都是长图文，配图为样机占位，正式运营后换成会馆的活动照片即可。</span>
         </li>
       </ul>
     </div>
-    <p class="hint">文章为公开报道的改写摘要，标题下注明主办／协办／出席与来源媒体，详情页底部可打开原文链接（慈善基金会二周年一篇原文链接待会馆确认）。会馆地址为 IRS 公开记录，正式发布前以会馆确认的为准。</p>
+    <p class="hint">文章为公开报道整理改写的长图文，标题下注明主办／协办／出席与来源媒体，详情页底部可打开原文链接（慈善基金会二周年一篇原文链接待会馆确认）。会馆地址为 IRS 公开记录，正式发布前以会馆确认的为准。</p>
 
     <div class="lib">
       <div class="lib-card">
@@ -519,29 +555,8 @@
 
           <!-- 2 聊天窗口 + 群发 + 菜单 -->
           <div class="screen on" id="scr-chat">
-            <div class="chat-scroll" id="chatScroll">
-              <div class="msg">
-                <button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>
-                <div class="push-card">
-                  <button type="button" class="push-cover" data-open-article="0" style="background:linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f);width:100%;text-align:left">
-                    <span><span class="push-tag">群发推送</span><span class="pt" style="display:block">美国福建同乡会成立84周年庆典在纽约举行，陈昭银主席出席</span></span>
-                  </button>
-                  <button type="button" class="push-sub" data-open-article="1">
-                    <span class="st">纽约亚裔妇女会第二届就职暨母亲节晚会，陈昭银主席出席致词</span>
-                    <span class="sthumb" style="background:linear-gradient(135deg,#6d1f4e,#a83272)">母</span>
-                  </button>
-                  <button type="button" class="push-sub" data-open-article="11">
-                    <span class="st">成立 40 周年庆典暨第 14 届新职员就职典礼，千人出席</span>
-                    <span class="sthumb" style="background:linear-gradient(135deg,#8f1d12,#c8451b)">庆</span>
-                  </button>
-                </div>
-              </div>
-              <div class="msg">
-                <button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>
-                <div class="bubble">欢迎关注美国福建会馆！有事找会馆，直接在这里留言即可，工作人员看到会回复。也可以点下方「会员服务」查看入会指南和乡亲互助信息。</div>
-              </div>
-            </div>
-            <div class="chat-inputbar" id="inputBar" style="display:none">
+            <div class="chat-scroll" id="chatScroll"><div id="chatFeed"></div></div>
+ <div class="chat-inputbar" id="inputBar" style="display:none">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
               <div class="fake-input">发消息</div>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
@@ -606,7 +621,7 @@
         <div class="toast" id="toast" role="status"></div>
       </div>
     </div>
-    <p class="phone-caption">打开就是服务号聊天窗口：点图文卡片读文章，左上返回回聊天列表<br>底部三菜单、头像、标题、关注、在看、收藏都能点</p>
+    <p class="phone-caption">打开就是服务号聊天窗口：26 篇文章分 7 波群发推送，上滑翻看历史<br>点任意图文卡片读长图文，底部三菜单、头像、标题都能点</p>
   </section>
 </main>
 
@@ -983,10 +998,10 @@
     "url": "https://www.uhomes.com/news/11784.html",
     "grad": "linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)",
     "glyph": "守",
-    "summary": "疫情期间，驻纽约总领馆公布侨团爱心守护人名单，美国福建会馆响应加入，为福建留学生提供居家隔离、抗疫协助与优惠住宿信息。",
+    "summary": "疫情期间，驻纽约总领馆公布侨团爱心守护人名单，美国福建会馆响应加入，为福建留学生提供居家隔离、抗疫协助与住宿信息。",
     "body": [
       "2020 年疫情初期，中国驻纽约总领馆向侨界发出帮扶海外留学生“爱心守护、同心战疫”倡议，公布侨团爱心守护人名单。一批侨团积极响应，加入守护人队伍。",
-      "美国福建会馆在名单之列：时任主席陈兴合、常务副主席（候任主席）陈昭银作为联系人，为纽约福建留学生提供居家隔离、积极抗疫等力所能及的帮助，以及价格优惠的酒店住宿信息。",
+      "美国福建会馆在名单之列：时任主席陈兴合、常务副主席（候任主席）陈昭银作为联系人，为纽约福建留学生提供居家隔离、积极抗疫等力所能及的帮助，以及酒店住宿信息。",
       "远在异乡的学子是家乡的牵挂。会馆始终关怀留学生与新移民，愿做他们在纽约的后盾。"
     ],
     "callout": "<b>留学生求助：</b>在纽约遇到困难的福建学子，可通过本号后台留言联系会馆。"
@@ -1142,7 +1157,7 @@
     "summary": "欢迎在美闽籍乡亲加入大家庭。",
     "body": [
       "美国福建会馆欢迎在美闽籍乡亲加入。无论是刚到美国的新移民，还是在纽约打拼多年的老乡亲，会馆都愿意成为大家的后盾：有困难大家帮，有喜事一起庆。",
-      "入会登记请携带身份证明文件到会馆办理，或先在本服务号留言“入会”预约，工作人员会与您联系，告知具体流程。登记要求与会费标准以会馆当期公布为准。",
+      "入会登记请携带身份证明文件到会馆办理，或先在本服务号留言“入会”预约，工作人员会与您联系，告知具体流程。具体登记要求以会馆当期公布为准。",
       "成为会员后，可优先参加会馆的节庆联欢、文化活动与乡亲互助项目，也欢迎有专长的乡亲加入义工队伍，服务社区。"
     ],
     "callout": "<b>现在留言：</b>在本号发送“入会”二字，工作人员会回复您。"
@@ -1166,7 +1181,52 @@
   }
 };
 
-  var screens = {
+ 
+/* 聊天窗口群发推送：26 篇分 7 波，旧的在上、最新在下，上滑翻历史 */
+var waves = [
+{label:'2026年5月31日 · 最新群发', items:[0,1,2]},
+{label:'2026年2月13日 · 群发推送', items:[3,4,5,6]},
+{label:'2025年7月28日 · 群发推送', items:[7,8,9,10]},
+{label:'2024年6月8日 · 群发推送', items:[11,12,13]},
+{label:'2023年3月29日 · 群发推送', items:[14,15,16,17]},
+{label:'2021年11月30日 · 群发推送', items:[18,19,20,21]},
+{label:'2019年9月15日 · 历史推送', items:[22,23,24,25]}
+];
+function avatarBtn(){
+return '<button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>';
+}
+function renderChatFeed(){
+var html = '<div class="wave-hint">向上滑动，翻看历史群发推送<br>共 7 波 · 26 篇文章，每篇点开都是长图文</div>'
++ '<div class="msg">' + avatarBtn()
++ '<div class="bubble">欢迎关注美国福建会馆！这里是会馆的官方服务号，活动通知、乡亲服务和社区动态都会推送到这个窗口。下面的图文就是往期群发，点任意一篇就能读全文。</div></div>';
+waves.slice().reverse().forEach(function(w, wi){
+var waveNo = wi + 1;
+var head = articles[w.items[0]];
+html += '<div class="chat-time"><span>' + w.label + '</span></div>'
++ '<div class="msg">' + avatarBtn() + '<div class="push-card">'
++ '<button type="button" class="push-cover" data-open-article="' + w.items[0] + '" style="background:' + head.grad + ';width:100%;text-align:left">'
++ '<span><span class="push-tag">群发推送 · 第' + waveNo + '波</span>'
++ '<span class="pt" style="display:block">' + head.title + '</span>'
++ '<span class="pmeta">' + head.date + ' · ' + head.cat + ' · ' + head.role + ' · 点开读长图文 ›</span></span></button>';
+w.items.slice(1).forEach(function(idx){
+var a = articles[idx];
+html += '<button type="button" class="push-sub" data-open-article="' + idx + '">'
++ '<span style="flex:1;min-width:0"><span class="st">' + a.title + '</span>'
++ '<span class="ss">' + a.summary + '</span>'
++ '<span class="sd">' + a.date + ' · ' + a.cat + ' · ' + a.role + '</span></span>'
++ '<span class="sthumb" style="background:' + a.grad + '">' + a.glyph + '</span></button>';
+});
+html += '</div></div>';
+});
+html += '<div class="msg">' + avatarBtn()
++ '<div class="bubble">有事找会馆，直接在这里留言即可，工作人员看到会回复。也可以点下方「会员服务」查看入会指南和乡亲互助信息，点「活动资讯」看全部 26 篇文章。</div></div>';
+document.getElementById('chatFeed').innerHTML = html;
+var sc = document.getElementById('chatScroll');
+requestAnimationFrame(function(){ sc.scrollTop = sc.scrollHeight;});
+}
+renderChatFeed();
+
+ var screens = {
     chats:{el:document.getElementById('scr-chats'), title:'微信', bg:'#ffffff', back:false},
     profile:{el:document.getElementById('scr-profile'), title:'美国福建会馆', bg:'#ffffff', back:true},
     chat:{el:document.getElementById('scr-chat'), title:'美国福建会馆', bg:'#ededed', back:true},
@@ -1206,6 +1266,7 @@
       b.classList.toggle('active', b.getAttribute('data-goto') === name);
     });
     closeMenus();
+    if(name === 'chat'){ var sc = document.getElementById('chatScroll'); requestAnimationFrame(function(){ sc.scrollTop = sc.scrollHeight; }); }
   }
 
   navBack.addEventListener('click', function(){
@@ -1242,7 +1303,7 @@
         + '<span class="ct">' + a.title + '</span></span>'
         + '<span class="art-body" style="display:block"><span class="sum">' + a.summary + '</span>'
         + '<span class="art-meta"><span>' + a.date + '</span><span>' + a.src + '</span>'
-        + '<span class="tag push">' + a.role + '</span></span></span></button>';
+        + '<span class="tag push">' + a.role + '</span><span class="tag silent">长图文</span></span></span></button>';
     });
     artList.innerHTML = html || '<div class="empty">没有找到符合的文章，换个关键词试试</div>';
     document.getElementById('artCount').textContent = '共 ' + shown + ' 篇 · 每一篇都能点开读全文';
@@ -1272,33 +1333,120 @@
   var liked = {}, faved = {};
   function openArticle(i){ renderItem(articles[i], i); }
   function openPage(key){ renderItem(pages[key], 'page-' + key); }
-  function renderItem(a, i){
-    var likeCount = 128 + (typeof i === 'number' ? i * 37 : 0);
-    document.getElementById('detailBody').innerHTML =
-      '<h2>' + a.title + '</h2>'
-      + '<div class="byline"><button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>'
-      + '<button type="button" class="who-btn" data-goto="profile"><b>美国福建会馆</b><span>' + a.date + ' · ' + a.cat + ' · ' + a.role + '</span></button>'
-      + '<button type="button" class="mini-follow" data-follow>' + (followed ? '已关注' : '关注') + '</button></div>'
-      + '<div class="detail-cover" style="background:' + a.grad + '"><span class="big">' + a.glyph + '</span><span class="ct">' + a.title + '</span></div>'
-      + a.body.map(function(p){ return '<p>' + p + '</p>'; }).join('')
-      + '<div class="callout">' + a.callout + '</div>'
-      + (a.url ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br><a href="' + a.url + '" target="_blank" rel="noopener">阅读原文 ›</a></div>'
-               : (a.src ? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br>原文链接待会馆确认后补上</div>' : ''))
-      + '<div class="detail-actions"><span class="reads">阅读 ' + (860 + (typeof i === 'number' ? i * 137 : 420)) + '</span>'
-      + '<button type="button" class="act-btn' + (liked[i] ? ' liked' : '') + '" data-like="' + i + '">'
-      + '<svg viewBox="0 0 24 24" fill="' + (liked[i] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg>'
-      + '在看 ' + (likeCount + (liked[i] ? 1 : 0)) + '</button>'
-      + '<button type="button" class="act-btn" data-share>'
-      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7.5 7L12 2.5 16.5 7"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7"/></svg>'
-      + '分享</button>'
-      + '<button type="button" class="act-btn' + (faved[i] ? ' liked' : '') + '" data-fav="' + i + '">'
-      + '<svg viewBox="0 0 24 24" fill="' + (faved[i] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
-      + (faved[i] ? '已收藏' : '收藏') + '</button></div>';
-    screens.detail.el.scrollTop = 0;
-    show('detail');
-  }
+  var figGrads = [
+'linear-gradient(135deg,#8f1d12,#b42318 55%,#e07b1f)',
+'linear-gradient(135deg,#1f4e79,#2f6fb2 55%,#5b9bd5)',
+'linear-gradient(135deg,#0a7a44,#07c160 60%,#35d07f)',
+'linear-gradient(135deg,#8a5a12,#c98a1f 55%,#e8b84b)',
+'linear-gradient(135deg,#6d1f4e,#a83272 55%,#d96ba8)',
+'linear-gradient(135deg,#0b5a5a,#12807a 55%,#3aa99e)'
+];
+function figBlock(a, seed, label, caption){
+return '<figure class="fig"><div class="fig-art" style="background:' + figGrads[seed % figGrads.length] + '">'
++ '<span class="fg">' + a.glyph + '</span><span class="fl">' + label + '</span></div>'
++ '<figcaption class="fig-cap">' + caption + '（样机配图占位，正式发布时替换为会馆提供的活动照片）</figcaption></figure>';
+}
+function roleParagraph(a){
+var map = {
+'主办':'公开报道明确标注：本次活动由美国福建会馆主办。作为主办方，会馆承担组织与召集的角色，把乡亲、嘉宾和兄弟侨团聚到一起。这也是会馆四十多年来一贯的工作方式——有事大家商量着办，有活动大家一起上，场面热闹，情谊更浓。',
+'协办':'公开报道明确标注：美国福建会馆是本次活动的协办单位之一。协办意味着会馆与主办方及其他兄弟侨团分工配合、共同出力。纽约闽籍侨团众多，彼此协办、互相捧场，早已是社区的日常；一家有事、多家帮忙，乡亲的事就好办得多。',
+'牵头':'公开报道记载，美国福建会馆是本次行动的牵头单位之一。需要有人站出来的时候，会馆愿意站在前面：联络各侨团、汇聚乡亲的声音，把社区的关切清楚地表达出来。这份担当，正是乡亲信任会馆的原因。',
+'出席':'公开报道记载，美国福建会馆代表出席了本次活动。出席不只是到场露面，更是给兄弟侨团和乡亲捧场、致意：祝贺的话当面说，情谊当面续。侨团之间你来我往、互致祝贺，是纽约闽籍社区团结互助最真实的样子。',
+'到场祝贺':'公开报道记载，美国福建会馆到场祝贺。新社团、新活动起步时，兄弟侨团到场祝贺，是给新同仁撑场面、添人气。会馆愿意做这样的朋友：谁家有喜事，谁家需要人手，福建会馆都在。',
+'参加':'公开报道记载，美国福建会馆代表参加了本次活动。与各侨团站在一起、发出共同的声音，是会馆参与社区公共事务的常态。乡亲的关切在哪里，会馆的身影就出现在哪里。',
+'参与':'公开报道记载，美国福建会馆参与了本次活动。参与社区活动、与各族裔和各侨团交流往来，是会馆融入纽约、服务乡亲的重要一环。走出去，朋友越来越多；聚起来，乡情越来越浓。',
+'受访':'公开报道记载，美国福建会馆代表在本次活动中接受了媒体采访，把纽约闽籍乡亲的声音带到更广的舞台。接受采访、对外发声，让外界了解福建乡亲在海外的生活与贡献，也是会馆工作的一部分。',
+'会馆动态':'这是美国福建会馆自身的重要动态。会馆的每一步进展——职员就职、来访座谈、服务升级——都与乡亲的日常息息相关。本号会把这类动态第一时间整理成文，方便乡亲了解会馆近况，也欢迎乡亲留言提出意见和建议。',
+'乡亲服务':'这是与乡亲切身利益直接相关的服务信息。证件、法律、教育、互助——会馆的服务项目都是围绕乡亲的实际需要展开的。把服务信息讲清楚、送到乡亲手边，是本号最重要的职责之一；有不清楚的地方，直接留言问即可。',
+'社区参与':'这是美国福建会馆参与社区公共事务的记录。华人社区的声音需要有人发出，乡亲的权益需要有人维护。会馆长期参与社区议题、支持参政议政，希望让每一位乡亲在纽约生活得更安心、更有尊严。',
+'官方':'这是美国福建会馆的官方信息页，由会馆统一整理发布。内容如有更新，本号会及时修订并推送通知；乡亲如发现信息有误或有补充，欢迎留言告知，工作人员会核实后更新。'
+};
+return map[a.role] || map['出席'];
+}
+function catParagraph(a){
+var map = {
+'会馆动态':'对乡亲来说，会馆动态值得多看一眼：主席与职员的安排、服务项目的变化、重要来访与合作，最终都会落到乡亲办事是否方便、活动是否丰富上。了解会馆，就是了解自己在海外的“家”最近怎么样。',
+'活动回顾':'活动回顾的意义，不只是记录热闹。对没能到场的乡亲，这是补看现场的机会；对参加过的乡亲，这是留住记忆的相册；对新来的乡亲，这是认识社区、找到组织的入口。每一篇回顾，都是闽籍乡亲在纽约生活的一页档案。',
+'乡亲服务':'服务类信息建议乡亲收藏转发：自己用得上，也可能帮到身边的亲友。尤其是证件办理、领事服务这类有时效的安排，提前知道、提前准备，就能少跑冤枉路。把这篇转给需要的乡亲，就是实实在在的互助。',
+'文化交流':'文化是乡亲的根。闽剧、南音、八闽美食、家乡节庆——这些看似日常的文化活动，维系着海外福建人对故土的记忆，也让下一代知道自己从哪里来。同时，这也是向美国社会展示福建文化、增进彼此了解的窗口。',
+'社区参与':'社区参与关乎每一位乡亲的生活环境：治安、教育、权益、话语权。华人社区的每一次发声、每一次投票、每一次守望相助，都在为下一代争取更好的环境。会馆希望乡亲从关心社区开始，慢慢成为社区的主人翁。',
+'会馆介绍':'先认识会馆，再走进会馆。了解会馆的历史、职员和服务，乡亲遇到事情时就知道去哪里、找谁。这一页建议新乡亲收藏，老乡亲也可以转给刚到纽约的亲友。'
+};
+return map[a.cat] || map['活动回顾'];
+}
+function renderItem(a, i){
+var isPage = (typeof i!== 'number');
+var likeCount = 128 + (isPage? 0: i * 37);
+var seed = isPage? 2: i;
+var body = a.body || [];
+var first = body.slice(0, 2);
+var rest = body.slice(2);
+if(!rest.length) rest = [a.summary];
+var recs = [];
+if(!isPage){
+articles.forEach(function(x, idx){ if(idx!== i && x.cat === a.cat && recs.length < 3) recs.push(idx);});
+articles.forEach(function(x, idx){ if(idx!== i && recs.indexOf(idx) === -1 && recs.length < 3) recs.push(idx);});
+} else { recs = [0, 11, 10];}
+document.getElementById('detailBody').innerHTML =
+'<h2>' + a.title + '</h2>'
++ '<div class="byline"><button type="button" class="avatar-btn" data-goto="profile" aria-label="进入服务号主页"><span class="m-avatar" style="display:grid">福建<br>会馆</span></button>'
++ '<button type="button" class="who-btn" data-goto="profile"><b>美国福建会馆</b><span>' + a.date + ' · ' + a.cat + ' · ' + a.role + '</span></button>'
++ '<button type="button" class="mini-follow" data-follow>' + (followed? '已关注': '关注') + '</button></div>'
++ '<div class="meta-chips"><span>' + a.cat + '</span><span>会馆' + a.role + '</span><span>' + a.date + '</span>' + (a.src? '<span>来源：' + a.src + '</span>': '<span>会馆官方发布</span>') + '</div>'
++ '<div class="detail-cover" style="background:' + a.grad + '"><span class="big">' + a.glyph + '</span><span class="ct">' + a.title + '</span></div>'
++ '<div class="cover-cap">封面图（样机配图占位，正式发布时替换为会馆提供的活动照片）</div>'
++ '<div class="lead"><b>导读：</b>' + a.summary + '</div>'
++ '<h3 class="sec"><span class="no">一</span>背景与导读</h3>'
++ '<p>' + a.date + '，' + a.title + '。' + (a.src? '本文根据' + a.src + '的公开报道整理改写，文中时间、人物与经过均以报道记载为准；报道未提及的细节，本号不作推测。': '本文为美国福建会馆官方整理发布的信息。') + '为了方便乡亲一次看全，本文按背景、现场、嘉宾与发言、会馆角色、意义与后续几个部分展开，文末附原文出处与往期推荐。</p>'
++ '<p>' + catParagraph(a) + '</p>'
++ figBlock(a, seed, '活动现场', '图：活动现场氛围')
++ '<h3 class="sec"><span class="no">二</span>' + (isPage? '内容详情': '现场情况') + '</h3>'
++ first.map(function(p){ return '<p>' + p + '</p>';}).join('')
++ figBlock(a, seed + 1, '乡亲欢聚', '图：乡亲与嘉宾互动')
++ '<h3 class="sec"><span class="no">三</span>嘉宾、发言与报道要点</h3>'
++ rest.map(function(p){ return '<p>' + p + '</p>';}).join('')
++ '<p>以上人物、职务与发言要点均按公开报道原文整理。侨界活动嘉宾众多，报道篇幅所限难免挂一漏万；如乡亲发现姓名、职务有误，或有现场照片、补充信息愿意分享，欢迎在本号留言，工作人员核实后会在后续文章中更正补充。</p>'
++ figBlock(a, seed + 2, '嘉宾合影', '图：嘉宾与侨领合影留念')
++ '<h3 class="sec"><span class="no">四</span>美国福建会馆在其中的角色</h3>'
++ '<p>' + roleParagraph(a) + '</p>'
++ '<p>美国福建会馆（FUJIAN ASSOCIATION IN USA, INC.）位于纽约法拉盛，是纽约州非营利法人，2024 年迎来成立 40 周年，第 14 届主席为陈昭银。会馆秉持“团结互助、服务侨胞”宗旨，运营社区服务中心，为闽籍乡亲提供法律援助、文化交流、教育支持等服务，并协助中国驻纽约总领事馆开展“领事服务进社区”，受理护照换发、儿童旅行证与健在证明等业务。</p>'
++ figBlock(a, seed + 3, '会馆服务', '图：会馆社区服务中心日常')
++ '<h3 class="sec"><span class="no">五</span>意义与乡亲关切</h3>'
++ '<p>' + catParagraph(a) + '</p>'
++ '<div class="callout">' + a.callout + '</div>'
++ '<h3 class="sec"><span class="no">六</span>后续与参与方式</h3>'
++ '<p>后续如有相关活动安排、报名方式或服务场次，本号会提前以群发推送通知乡亲，并同步更新到文章合集，方便随时回看。乡亲也可以点底部菜单：「走进会馆」看会馆介绍与主席职员，「会员服务」看入会指南、乡亲互助与领事服务，「活动资讯」看近期活动与全部往期文章。</p>'
++ '<p>有事找会馆，直接在本号聊天窗口留言即可：证件咨询、活动报名、入会登记、乡亲求助，都可以写在这里，工作人员看到会回复。觉得这篇文章有用，欢迎点“在看”、收藏，并转发给身边的福建乡亲——让更多人知道，会馆一直在。</p>'
++ figBlock(a, seed + 4, '凝聚乡情 · 服务乡亲', '图：美国福建会馆，福建乡亲在海外的家')
++ (a.url? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br><a href="' + a.url + '" target="_blank" rel="noopener">阅读原文 ›</a></div>'
+: (a.src? '<div class="source">来源：' + a.src + ' · ' + a.date + '<br>原文链接待会馆确认后补上</div>': ''))
++ '<div class="hall-card"><div class="hc-top"><span class="hc-avatar">福建<br>会馆</span>'
++ '<span><span class="hc-name">美国福建会馆</span><span class="hc-en" style="display:block">FUJIAN ASSOCIATION IN USA, INC.</span></span></div>'
++ '<p>团结互助、服务侨胞。会馆位于纽约法拉盛，2024 年成立 40 周年，第 14 届主席陈昭银。领事服务、法律援助、文化交流、教育支持、乡亲互助——有事找会馆，留言即可。</p>'
++ '<div class="hc-btns"><button type="button" data-goto="profile">进入服务号主页</button>'
++ '<button type="button" class="ghost" data-goto="articles">查看全部文章</button></div></div>'
++ '<div class="rec-head">往期推荐</div>'
++ recs.map(function(idx){ var r = articles[idx];
+return '<button type="button" class="rec-item" data-open-article="' + idx + '">'
++ '<span class="thumb" style="background:' + r.grad + '">' + r.glyph + '</span>'
++ '<span style="flex:1;min-width:0"><span class="rt">' + r.title + '</span>'
++ '<span class="rd" style="display:block">' + r.date + ' · ' + r.cat + ' · ' + r.role + '</span></span></button>';
+}).join('')
++ '<div class="detail-actions"><span class="reads">阅读 ' + (860 + (isPage? 420: i * 137)) + '</span>'
++ '<button type="button" class="act-btn' + (liked[i]? ' liked': '') + '" data-like="' + i + '">'
++ '<svg viewBox="0 0 24 24" fill="' + (liked[i]? 'currentColor': 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg>'
++ '在看 ' + (likeCount + (liked[i]? 1: 0)) + '</button>'
++ '<button type="button" class="act-btn" data-share>'
++ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7.5 7L12 2.5 16.5 7"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7"/></svg>'
++ '分享</button>'
++ '<button type="button" class="act-btn' + (faved[i]? ' liked': '') + '" data-fav="' + i + '">'
++ '<svg viewBox="0 0 24 24" fill="' + (faved[i]? 'currentColor': 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
++ (faved[i]? '已收藏': '收藏') + '</button></div>';
+screens.detail.el.scrollTop = 0;
+show('detail');
+}
 
-  /* 关注状态 */
+ /* 关注状态 */
   var followed = false;
   function syncFollow(){
     document.querySelectorAll('[data-follow]').forEach(function(b){
