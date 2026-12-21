@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Pearls Market 模拟站</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,19 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --bg:#ffffff; --surface:#ffffff; --surface2:#f7f3ec; --ink:#1f1c18; --ink2:#5c564c;
+        --bg:#ffffff; --surface:#ffffff; --surface2:#ffffff; --ink:#1f1c18; --ink2:#5c564c;
         --line:#e4ddcf; --accent:#8f6d1f; --accent-ink:#ffffff; --gold:#b08d3e;
-        --ok:#2e6b46; --warn:#9a5b13; --danger:#a33327; --chip:#f7f3ec;
+        --ok:#2e6b46; --warn:#9a5b13; --danger:#a33327; --chip:#ffffff;
         --shadow:0 10px 30px rgba(60,45,20,.08);
-        color-scheme: light dark;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#171410; --surface:#221e18; --surface2:#2b261e; --ink:#f1e9da; --ink2:#bfb096;
-          --line:#453b2c; --accent:#d3ab63; --accent-ink:#221a0d; --gold:#d3ab63;
-          --ok:#7fc79b; --warn:#e0aa6a; --danger:#ef9a8d; --chip:#2b261e;
-          --shadow:0 10px 30px rgba(0,0,0,.4);
-        }
+        color-scheme: light;
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -67,7 +59,6 @@
       nav.mainnav a:hover{background:var(--surface2)}
       nav.mainnav a .en{color:var(--ink2); font-size:15px; margin-left:8px}
       .demobar{background:var(--ink); color:var(--bg); font-size:15px; text-align:center; padding:8px 12px}
-      @media (prefers-color-scheme: dark){ .demobar{background:#0d0b08; color:#e8dcc2} }
 
       .livemsg{display:none; margin:14px 0 0; background:var(--surface); border:1.5px solid var(--ok);
         color:var(--ink); border-radius:12px; padding:12px 16px; font-size:16px}
@@ -154,7 +145,7 @@
       .price .other{font-size:15px; color:var(--ink2)}
       .price .listp{font-size:16px; color:var(--ink2); text-decoration:line-through}
       .specs{display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin:0; font-size:15.5px;
-        background:var(--surface2); border-radius:12px; padding:12px 14px}
+        background:#ffffff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
       .specs div{display:flex; gap:6px}
       .specs dt{color:var(--ink2); flex:0 0 auto}
       .specs dd{margin:0; font-weight:500}
@@ -230,12 +221,11 @@
       .formerr{display:none; background:var(--surface); border:1.5px solid var(--danger); color:var(--danger);
         border-radius:12px; padding:12px 16px; font-size:16px; margin-bottom:14px}
       .formerr.show{display:block}
-      .paynote{background:var(--surface2); border-radius:12px; padding:12px 16px; font-size:15.5px; color:var(--ink2)}
+      .paynote{background:#ffffff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:15.5px; color:var(--ink2)}
 
       .confirm-hero{text-align:center; padding:26px 10px 6px}
       .checkring{width:84px; height:84px; margin:0 auto 14px; border-radius:50%; background:var(--ok);
         color:#fff; display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:900}
-      @media (prefers-color-scheme: dark){ .checkring{color:#0e2417} }
       .confirm-hero h2{font-size:30px}
       .orderno{font-size:20px; font-weight:900; color:var(--accent); margin-top:6px}
       footer{border-top:1px solid var(--line); margin-top:36px; background:var(--surface)}
@@ -258,7 +248,6 @@
       /* ---------- original-site frame: top info bar, centred brand, desktop nav, full-width hero ---------- */
       .topinfo{background:#1f1c18; color:#f3ead8; font-size:15px; text-align:center; padding:9px 12px; line-height:1.55}
       .topinfo a{color:#d9bc7a; font-weight:700; white-space:nowrap}
-      @media (prefers-color-scheme: dark){ .topinfo{background:#0d0b08; color:#e8dcc2} }
       header{border-bottom:2px solid var(--gold)}
       .brand{text-align:center}
       .brand .name{letter-spacing:2.5px; text-transform:uppercase; font-size:24px}
