@@ -72,6 +72,14 @@
       .hero h1{font-size:34px; font-weight:900}
       @media(min-width:860px){ .hero h1{font-size:44px} }
       .hero .lead{font-size:18px; color:var(--ink2); margin:14px 0}
+      .corepos{border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; margin:16px auto; max-width:840px; text-align:center; background:var(--surface)}
+      .corepos strong{display:block; font-family:"Noto Serif SC",serif; font-size:22px; font-weight:900; color:var(--ink); letter-spacing:.5px}
+      .corepos span{display:block; margin-top:8px; font-size:16px; color:var(--ink2); line-height:1.65}
+      .coregrid{display:grid; grid-template-columns:1fr; gap:12px}
+      @media(min-width:760px){ .coregrid{grid-template-columns:repeat(3,1fr)} }
+      .coregrid .core{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px}
+      .coregrid .core h3{font-size:19px; margin-bottom:6px; color:var(--accent)}
+      .coregrid .core p{margin:0; color:var(--ink2); font-size:15.5px}
       .hero .facts{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:16px 0}
       .hero .facts p{margin:6px 0; font-size:16px}
       .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
@@ -318,7 +326,7 @@
           </button>
           <div class="brand">
             <div class="name">Pearls Market</div>
-            <div class="sub">珍珠批发为主 · Wholesale Pearls · 纽约钻石区</div>
+            <div class="sub">核心批发商 · 核心渠道商 · 核心厂家 · 纽约钻石区</div>
           </div>
           <button class="cartbtn" id="cartBtn" aria-label="查看购物车">
             🛒 购物车 <span class="cartcount" id="cartCount">0</span>
@@ -363,6 +371,10 @@
           <div class="hero-grid">
             <div>
               <h1>Wholesale Pearls<br />钻石区里能亲手挑的珍珠批发店</h1>
+              <div class="corepos">
+                <strong>核心批发商 · 核心渠道商 · 核心厂家</strong>
+                <span>Pearls Market 不只是卖珍珠的店：我们是珍珠源头的核心批发商，连接养殖场和零售端的核心渠道商，也是有自有工厂的核心厂家。批发为主、零售为辅，货从源头和自家工厂直接到店里。</span>
+              </div>
               <p class="lead">Pearls Market 以珍珠批发为主、零售为辅，主要服务珠宝设计师、首饰店、小品牌和批量采购的客人。成品、珠串、散珠、扣头配件一店配齐，货就摆在店里，可以按串、按批拿，也欢迎到店一串一串亲手挑。零售客人同样欢迎，线上选好规格就能直接下单。</p>
               <div class="facts">
                 <p>📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=Pearls+Market+23+W+47th+St+New+York+NY+10036" target="_blank" rel="noopener">23 W 47th St, New York, NY 10036</a>（点开看地图）</p>
@@ -381,6 +393,18 @@
             </figure>
           </div>
         </div>
+
+        <section aria-label="三重身份">
+          <div class="sec-head">
+            <h2>我们的定位：核心批发商 · 核心渠道商 · 核心厂家</h2>
+            <p>三重身份是同一件事：货从养殖场和自家工厂出来，经我们自己的批发渠道，直接到设计师、首饰店和小品牌手里，中间环节少，补货对得上。</p>
+          </div>
+          <div class="coregrid">
+            <div class="core"><h3>核心批发商</h3><p>批发为主、零售为辅，主要服务珠宝设计师、首饰店、小品牌和批量采购的客人。纽约和迈阿密都设有批发中心，成品、珠串、散珠、扣头配件一店配齐，可以按串、按批拿货。</p></div>
+            <div class="core"><h3>核心渠道商</h3><p>与澳洲、日本、大溪地、中国的珍珠养殖场签长期协议并预付款直供，跳过中间商，货源稳、价格有优势。我们站在养殖场和零售端中间，把源头货稳定送到批发客人手里。</p></div>
+            <div class="core"><h3>核心厂家</h3><p>2004 年在山东开设自有珠宝工厂「美斯腾珍珠宝」，纽约店的货从自家工厂走分选、打孔、穿串、配对，不是只做转手的贸易商，源头和工序都可核查。</p></div>
+          </div>
+        </section>
 
         <section aria-label="店铺做得好的地方">
           <div class="strengths">
@@ -512,7 +536,8 @@
           </div>
           <div class="storygrid">
             <div class="panel">
-              <h3>钻石区里少有的专做珍珠的批发店</h3>
+              <h3>核心批发商 · 核心渠道商 · 核心厂家</h3>
+              <p><b>定位：</b>Pearls Market 是核心批发商、核心渠道商、核心厂家三重身份合一：自有工厂做货，养殖场长期协议直供做渠道，纽约和迈阿密批发中心做批发，批发为主、零售为辅。</p>
               <p>Pearls Market 在 23 West 47th Street 的 Exchange 里，周围大多是做钻石和宝石的店，它是钻石区少有的专做珍珠的批发店。杂志称店主 Howard Guo 为 New York's King of Pearls——纽约珍珠王。</p>
               <p><b>源头直供：</b>店里与澳洲、日本、大溪地、中国的珍珠养殖场签长期协议并预付款直供，跳过中间商，货源稳、价格有优势。按杂志报道的口径，它的价格比其他零售便宜约三成（杂志报道口径）。</p>
               <p><b>自有工厂：</b>2004 年，Guo 在山东开设自有珠宝工厂；之后业务扩展，纽约和迈阿密都设有批发中心。</p>
@@ -625,8 +650,8 @@
           <div class="knowgrid">
             <div class="strength"><h3>一、珍珠怎么形成的</h3><p><b>形成：</b>贝类受到刺激后，一层层分泌珍珠质把刺激物包起来，时间久了就成了珍珠，主要成分是碳酸钙和有机质。<b>天然和养殖的区别只在开头：</b>天然珍珠是偶然形成的，养殖珍珠是人工放入珠核或组织后由贝自己长成的，后面的生长过程一样。<b>养殖珍珠是真珍珠</b>，不是仿品。<b>海水和淡水区别：</b>海水珠多为有核、一贝一珠，形状更圆、光泽更锐；淡水珠多为无核、通体珠层，一贝多珠，形状和颜色更丰富。</p></div>
             <div class="strength"><h3>二、各类珍珠，一句话分清</h3><p><b>淡水：</b>产量大、规格全、性价比高。<b>Akoya：</b>海水小珠，圆、亮、规整。<b>南海：</b>大珠，白珠温润、金珠金色天然。<b>大溪地：</b>天然深色，带孔雀绿等晕彩。<b>爱迪生 Edison：</b>淡水有核大珠，单珠养殖，尺寸大、颜色多。<b>Keshi：</b>无核副产品，形状扁而不规则，光泽往往很强。<b>马贝 Mabe：</b>贴在贝壳内壁长成的半边珠，背面是平的。<b>巴洛克 Baroque 是形状，不是种类</b>，淡水和海水都有巴洛克。</p></div>
-            <div class="strength"><h3>三、分级科普：先看光泽</h3><p><b>珍珠没有全球统一的分级标准</b>，AAA、AA 这些字母档是各家自己的标准，不同店的 AAA 不能直接横着比。本站分级用的是 Pearls Market 五项分级标准，并附了公开对照表（见上方分级对照表），拿货时按表逐项对。<b>光泽为什么排第一：</b>光泽决定珠子亮不亮、精神不精神，也是最难靠后期处理补回来的一项。<b>GIA 的做法是逐项描述</b>光泽、表面、形状、尺寸、颜色、配对，不发一个总的字母档，客人看到证书描述时按单项看就行。</p></div>
-            <div class="strength"><h3>四、真假和处理，怎么辨认</h3><p><b>贝珠和仿珠：</b>贝珠 Shell Pearl 是用贝壳粉或贝壳料压制、车圆再上光的，仿珠多为玻璃或塑料芯加涂层，两者都不是在贝里长成的珍珠，本站贝珠单独成类、明确标注，绝不混进真珍珠。<b>在家先看三样：</b>看孔口（真珠孔口边缘利落、能看到层状结构，涂层仿珠孔口常起皮），看一致性（一串里颗颗一模一样、毫无差别反而要多问一句），看光泽（真珠光泽有层次、转动时有伴色变化，仿珠常是浮在表面的一层亮）。<b>牙咬和摩擦只能参考：</b>真珠表面有细微砂感，仿珠偏滑，但这只能作参考，不能当结论，也别拿牙咬去验贵重珠子。<b>处理要标明：</b>染色、辐照改色、漂白都是行业里存在的处理，卖的时候应该说清；金色、黑色如果说是天然色，要能说明产地和种类对得上。</p></div>
+            <div class="strength"><h3>三、分级科普：先看光泽</h3><p><b>珍珠没有全球统一的分级标准</b>，AAA、AA 这些字母档是各家自己的标准，不同店的 AAA 不能直接横着比。本站分级用的是 Pearls Market 五项分级标准，并附了公开对照表（见上方分级对照表），拿货时按表逐项对。<b>光泽为什么排第一：</b>光泽决定珠子亮不亮、精神不精神，也是后期最难补回来的一项。<b>GIA 的做法是逐项描述</b>光泽、表面、形状、尺寸、颜色、配对，不发一个总的字母档，客人看到证书描述时按单项看就行。</p></div>
+            <div class="strength"><h3>四、真假，怎么辨认</h3><p><b>贝珠和仿珠：</b>贝珠 Shell Pearl 是用贝壳粉或贝壳料压制、车圆再上光的，仿珠多为玻璃或塑料芯加涂层，两者都不是在贝里长成的珍珠，本站贝珠单独成类、明确标注，绝不混进真珍珠。<b>在家先看三样：</b>看孔口（真珠孔口边缘利落、能看到层状结构，涂层仿珠孔口常起皮），看一致性（一串里颗颗一模一样、毫无差别反而要多问一句），看光泽（真珠光泽有层次、转动时有伴色变化，仿珠常是浮在表面的一层亮）。<b>牙咬和摩擦只能参考：</b>真珠表面有细微砂感，仿珠偏滑，但这只能作参考，不能当结论，也别拿牙咬去验贵重珠子。</p></div>
             <div class="strength"><h3>五、保养：珍珠怕什么</h3><p>珍珠怕酸、怕汗、怕化妆品和香水。<b>最后戴、最先摘：</b>化妆、喷香水、做完头发以后再戴，回家先摘下来再卸妆洗漱。<b>清洁：</b>戴完用柔软的微湿布轻轻擦一遍汗渍再收，不泡水，不用超声波清洗机，不用洗洁精和酒精。<b>存放：</b>单独放软袋或绒布格，不和钻石、金属饰品混放，免得被硬物划伤。<b>串链：</b>丝线会吸汗变松，一到两年检查一次，松了就重穿，珠子之间打结的串法能防止断线时整串散落。</p></div>
             <div class="strength"><h3>六、选购：先定预算，再挑种类</h3><p><b>顺序别反：</b>先定总预算，再在预算里挑种类和尺寸，最后看等级，同一预算下宁可尺寸小一档、光泽好一档。<b>婚庆：</b>选 Akoya 或淡水正圆串链加耳钉，白色经典、配对规整，拍照效果稳。<b>日常：</b>选淡水、爱迪生或巴洛克，耐戴、款式多，单颗吊坠和耳钉最实用。<b>收藏和送重要礼物：</b>看南海和大溪地的大珠，先看光泽和表面，再看颜色浓度或晕彩。<b>买大珠先要实物确认：</b>尺寸越大的珠子单价越高，下单前可以要求店里发实物图和视频，在自然光下对版再发货，本站高价货已经有这一条。</p></div>
           </div>
@@ -1355,12 +1380,6 @@
           var og = ORIGIN[p.specs[0][1]];
           if (og){ specs += "<div><dt>产地</dt><dd>" + og[0] + "</dd></div><div><dt>珠层</dt><dd>" + og[1] + "</dd></div>"; }
           var kind0 = p.specs[0][1];
-          var treat = "天然色，未染色、未辐照";
-          if (p.cat==="clasps" || p.id==="drilling-service") treat = "—（配件 / 服务项）";
-          else if (p.id==="shell-pearl") treat = "贝壳料压制 + 表面涂层（非天然珍珠）";
-          else if (kind0.indexOf("大溪地")>=0 || kind0.indexOf("南海金")>=0) treat = "天然色，未染色、未辐照";
-          else if (kind0.indexOf("Akoya")>=0 || kind0.indexOf("淡水")>=0 || kind0.indexOf("爱迪生")>=0) treat = "常规漂白提亮，未染色、未辐照";
-          specs += "<div><dt>处理方式</dt><dd>" + treat + "</dd></div>";
           if (kind0.indexOf("大溪地")>=0){
             specs += "<div><dt>色调 Tone</dt><dd>深 · 黑灰底</dd></div>"
               + "<div><dt>伴色 Overtones</dt><dd>孔雀绿 / 茄紫 / 银灰 / 蓝 / 粉（可多选，下单备注或来电确认）</dd></div>"
