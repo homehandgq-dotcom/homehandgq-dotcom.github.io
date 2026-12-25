@@ -242,8 +242,8 @@
       .gh-box .gh-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:11px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; font-size:14.5px; background:var(--chip-bg);}
       .free-note{background:var(--surface); border:1px solid var(--accent); border-radius:14px; padding:16px 18px; margin-bottom:14px; font-size:15px;}
       .free-note b{color:var(--accent);}
-      .free-group{margin-bottom:16px;}
-      .free-group h3{font-family:"Noto Serif SC",serif; font-size:17px; margin:0 0 8px;}
+      .free-group{margin-bottom:22px;}
+      .free-group h3{font-family:"Noto Serif SC",serif; font-size:18px; margin:0 0 10px;}
       .free-group h3 span{color:var(--accent); margin-right:8px;}
       .free-row{display:grid; grid-template-columns:1fr auto; gap:6px 16px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 18px; margin-bottom:9px; align-items:center;}
       @media (max-width:640px){ .free-row{grid-template-columns:1fr;} }
@@ -251,6 +251,23 @@
       .free-row .f-desc{color:var(--muted); font-size:14px;}
       .free-row a{display:inline-flex; align-items:center; min-height:44px; padding:7px 18px; border-radius:11px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; white-space:nowrap;}
       @media (prefers-color-scheme: dark){ .free-row a{color:#0f141b;} }
+      .free-article{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);}
+      .free-article .fa-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; margin-bottom:4px;}
+      .free-article .fa-no{font-family:"Noto Serif SC",serif; font-weight:900; color:var(--accent); font-size:15px;}
+      .free-article h4{font-family:"Noto Serif SC",serif; font-size:19px; margin:0; line-height:1.4;}
+      .free-article .fa-origin{color:var(--muted); font-size:13.5px; margin:0 0 10px;}
+      .free-article .fa-lead{font-size:15.5px; margin:0 0 10px;}
+      .free-article .fa-label{font-size:13.5px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin:14px 0 6px;}
+      .free-article ol.points, .free-article ul.points{margin:0; padding-left:1.4em; font-size:15px; line-height:1.75;}
+      .free-article ol.points li, .free-article ul.points li{margin-bottom:7px;}
+      .free-article ol.points li b, .free-article ul.points li b{color:var(--ink);}
+      .free-article .fa-take{margin:14px 0 0; padding:12px 14px; background:var(--surface2); border-radius:10px; font-size:14.5px; color:var(--muted);}
+      .free-article .fa-take b{color:var(--ink);}
+      .free-article .fa-source{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:13.5px; color:var(--muted);}
+      .free-article .fa-source a{display:inline-flex; align-items:center; min-height:40px; padding:6px 16px; border-radius:10px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:14px;}
+      @media (prefers-color-scheme: dark){ .free-article .fa-source a{color:#0f141b;} }
+      .points-18{columns:1;}
+      @media (min-width:760px){ .points-18{columns:2; column-gap:36px;} .points-18 li{break-inside:avoid;} }
       footer{padding:36px 0 30px; color:var(--muted); font-size:13.5px;}
       footer .wrap{border-top:1px solid var(--line); padding-top:18px;}
       @media (prefers-reduced-motion: reduce){
@@ -268,7 +285,7 @@
       <nav>
         <a href="#origin"><b>01</b>你拍的那本是什么书</a>
         <a href="#full-toc"><b>02</b>原书完整目录：四篇 36 节全列</a>
-        <a href="#free"><b>03</b>原书内容免费看</a>
+        <a href="#free"><b>03</b>原书内容免费看 · 站内直接读</a>
         <a href="#map"><b>04</b>对照速查：原书四篇对哪本</a>
         <a href="#group-a"><b>05</b>第一组 · 最像原书的合编型</a>
         <a href="#group-b"><b>06</b>第二组 · 分篇对应的精读版</a>
@@ -415,35 +432,186 @@
       </section>
 
       <section id="free">
-        <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">原书内容免费看</h2></div>
-        <p class="sec-desc">不想买书也没关系。原书本来就是把知乎上的热门帖子印成了纸，下面这 9 条就是和原书各节对应的知乎原文，点开就能免费看，看完这些，等于把原书的核心内容看完了。</p>
-        <div class="free-note"><b>先说清一件事：</b>原书本身全网没有免费的整本电子版，哪都找不到。但这不影响——它就是知乎帖拼出来的一本书，每一节在知乎上都有对应的原文帖，免费看原文和看原书没有本质区别，还省了买书钱。</div>
+        <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">原书内容免费看 · 站内直接读</h2></div>
+        <p class="sec-desc">这一版不用跳转就能读：下面 9 节全部在站内展开，用自己的话把每节的核心要点条目化讲清，你在站里就能把原书最核心的内容读完。每节末尾保留知乎原文链接，想看原帖全文再点过去核对。</p>
+        <div class="free-note"><b>先说清一件事：</b>原书本身全网没有免费的整本电子版。它是把知乎热门帖拼起来印成的书，所以本站按它的四篇找到对应的知乎公开帖，在站内转述要点、条目化整理，不整篇照抄原文。读完下面 9 节，等于把原书四篇的骨架都过了一遍。</div>
 
         <div class="free-group">
           <h3><span>第一篇</span>内核觉醒 · 强者心态</h3>
-          <div class="free-row"><div><div class="f-name">1. 为人处世中非常有用的 18 个人情世故</div><div class="f-desc">原书第 6 页那一节的原文，18 条处世规矩一条不少，就是你在照片里看到的那一页。</div></div><a href="https://zhuanlan.zhihu.com/p/471839199" target="_blank" rel="noopener">免费看原文 ↗</a></div>
-          <div class="free-row"><div><div class="f-name">2. 太老实怎么改变</div><div class="f-desc">知乎问题“太老实怎么改变”的高赞回答，对应原书第一篇第十节，老实人怎么一步步改。</div></div><a href="https://www.zhihu.com/question/631470173/answer/3352121071" target="_blank" rel="noopener">免费看原文 ↗</a></div>
-          <div class="free-row"><div><div class="f-name">3. 老实人为什么被瞧不起</div><div class="f-desc">知乎专栏文章，对应原书第一篇第三节“是不是这个世界都擅长欺负老实人”，讲老实人被轻视的真正原因。</div></div><a href="https://zhuanlan.zhihu.com/p/4347124181" target="_blank" rel="noopener">免费看原文 ↗</a></div>
-          <div class="free-row"><div><div class="f-name">4. 识人眼力和不要考验人性</div><div class="f-desc">知乎经典回答，对应原书第一篇第四节和第六节：为什么不要考验人性、怎么练识人的眼力。</div></div><a href="https://www.zhihu.com/question/19772682/answer/93029236?group_id=785817613019144192" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+
+          <article class="free-article" id="free-1">
+            <div class="fa-head"><span class="fa-no">第 1 节</span><h4>为人处世中非常有用的 18 个人情世故</h4></div>
+            <p class="fa-origin">对应原书第一篇第二节 · 原书第 6 页 · 就是你拍的内页那一节</p>
+            <p class="fa-lead">这一节是全书最有代表性的一节，没有大道理，就是把老社会里摸索出来的处世分寸压缩成 18 条短规矩。核心思想只有一句：人心是现实的，别人帮你、爱你、靠近你，背后多半有原因，看懂原因、守住分寸，就少吃亏。下面 18 条用自己的话逐条转述，每条只留最要紧的一句：</p>
+            <div class="fa-label">18 条逐条要点</div>
+            <ol class="points points-18">
+              <li><b>看本质：</b>遇事多动脑，看问题看根源，别被表面现象带着走，想清楚再说、再做。</li>
+              <li><b>有静气：</b>越是大事越不要急着表态和下结论，稳住情绪才不容易铸成大错。</li>
+              <li><b>化繁为简：</b>处事从容，把复杂的事拆开简单处理，别把本来简单的事越搞越复杂。</li>
+              <li><b>事出有因：</b>没有无缘无故的好，也没有无缘无故的恶，别人对你怎样多半有他的理由。</li>
+              <li><b>不乱评论：</b>不轻易评价任何人，心里有数就行，说出去的话收不回来。</li>
+              <li><b>守规矩：</b>任何时代、任何场合都有它的游戏规则，先懂规则再谈发挥。</li>
+              <li><b>能忍则忍：</b>小事上冲动最容易坏大事，能忍的时候先忍，但心里要有成算，不是无底线退让。</li>
+              <li><b>有肚量：</b>别总计较被人占一点小便宜，量大的人路更宽，量小的人处处是坎。</li>
+              <li><b>防小人：</b>对当面一套背后一套的人留个心眼，重要的事不轻易交底。</li>
+              <li><b>钱要用起来：</b>钱只有花出去、换成能力、体验和资源时才是你的，只攥着不用等于没有。</li>
+              <li><b>话留三分：</b>逢人说话别说满、别说死，给别人留面子，也给自己留回旋余地。</li>
+              <li><b>低调做人：</b>有点成绩别到处显摆，越显摆越容易招人惦记和使绊子。</li>
+              <li><b>记人情：</b>别人帮过的忙要记牢、要找机会还，人情债比钱债更不能赖。</li>
+              <li><b>先看再站队：</b>情况没看清时不急着表态、不急着选边，观察比抢答重要。</li>
+              <li><b>给人面子：</b>当众不拆台、不揭短，你给别人台阶，别人下次才愿意给你台阶。</li>
+              <li><b>吃亏有底线：</b>偶尔吃点小亏不计较是气度，但同样的亏不能反复吃，要让人知道你有底线。</li>
+              <li><b>管住情绪：</b>不在气头上做决定、不把脾气带到重要场合，情绪稳定本身就是一种实力。</li>
+              <li><b>真诚加边界：</b>与人相处既要真诚，也要守住自己的边界，不一味讨好，也不轻易得罪人。</li>
+            </ol>
+            <p class="fa-take"><b>一句话记住这一节：</b>这 18 条其实只讲三件事——看人要看透、做事要稳住、相处要留分寸。你拍的照片里能看清的前 7 条（多用脑子、每逢大事有静气、从容稳重、事出有因、守规矩、能忍则忍、要有肚量）正是这个顺序，后面 11 条是同一逻辑的延伸。</p>
+            <div class="fa-source"><span>原文出处 · 知乎专栏同名文章：</span><a href="https://zhuanlan.zhihu.com/p/471839199" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
+
+          <article class="free-article" id="free-2">
+            <div class="fa-head"><span class="fa-no">第 2 节</span><h4>太老实，怎么改变</h4></div>
+            <p class="fa-origin">对应原书第一篇第十节 · 原书第 24 页</p>
+            <p class="fa-lead">这一节回答的是很多老实人最想问的问题：性格老实、不会拒绝、总被使唤，到底能不能改、怎么改。它的结论不是让你变坏、变油，而是让你把“好说话”改成“有原则地好说话”。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>先分清老实和没底线：</b>善良、踏实不是问题，问题是没拒绝、没主见、怕冲突，什么都答应下来最后自己受累。</li>
+              <li><b>学会拒绝是第一课：</b>不想帮、帮不了的忙要当场说清，给理由、给替代方案都行，就是别先答应再后悔、再背后抱怨。</li>
+              <li><b>把需求说出口：</b>想要什么、介意什么要直接讲，别指望别人猜；你不说，别人默认你没意见。</li>
+              <li><b>从小事开始练：</b>先在点菜、排班、借小东西这种低风险小事上练习表达和拒绝，练熟了再到大事上用。</li>
+              <li><b>提升不可替代性：</b>光会忍气吞声没用，手里有真本事、有别人替代不了的价值，别人才不敢随便拿捏你。</li>
+              <li><b>接受短期不舒服：</b>刚开始拒绝别人时对方会不习惯、自己也会心虚，这是必经阶段，撑过去关系反而更健康。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>改变老实不是学心机，是补三样东西——会拒绝、敢表达、有本事。</p>
+            <div class="fa-source"><span>原文出处 · 知乎问题高赞回答：</span><a href="https://www.zhihu.com/question/631470173/answer/3352121071" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
+
+          <article class="free-article" id="free-3">
+            <div class="fa-head"><span class="fa-no">第 3 节</span><h4>老实人为什么总被瞧不起、被欺负</h4></div>
+            <p class="fa-origin">对应原书第一篇第三节 · 原书第 8 页 · 是不是这个世界都擅长欺负老实人</p>
+            <p class="fa-lead">这一节比上一节更扎心：它不谈怎么改，先解释为什么老实人容易成为被使唤、被甩锅、被轻视的那个。看懂机制，才知道要改的到底是什么。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>成本决定态度：</b>很多人不是天生坏，而是会算账——欺负老实人几乎没有代价，使唤老实人最省事，久而久之就成了习惯。</li>
+              <li><b>不反击等于默认许可：</b>第一次被越界时不吭声，对方会理解成“这样对他是可以的”，后面只会变本加厉。</li>
+              <li><b>价值感太低：</b>只会埋头干活、不会展示成果的人，在别人眼里存在感最低，分好处时最容易被跳过。</li>
+              <li><b>讨好换不来尊重：</b>一味顺从、怕得罪人，换来的不是感激，而是“他很好说话”的标签和更多的活。</li>
+              <li><b>破解办法只有两个：</b>一是让越界有代价，该翻脸时翻一次脸；二是让自己有价值，有本事的人老实叫踏实，没本事的人老实才叫好欺负。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>世界不是专门欺负老实人，是专门欺负“没有代价、没有价值”的老实人，两样补上一样，处境立刻不同。</p>
+            <div class="fa-source"><span>原文出处 · 知乎专栏文章：</span><a href="https://zhuanlan.zhihu.com/p/4347124181" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
+
+          <article class="free-article" id="free-4">
+            <div class="fa-head"><span class="fa-no">第 4 节</span><h4>怎样锻炼识人的眼力，为什么不要考验人性</h4></div>
+            <p class="fa-origin">对应原书第一篇第四节（第 12 页）+ 第六节（第 18 页）+ 第十一节（第 26 页）</p>
+            <p class="fa-lead">原书里有三节都在讲识人，这一帖把它们讲到了一起。最反常识的一句是：识人靠观察，不靠考验；你越是设计局去试探人性，越容易把好关系试没了。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>不要主动考验人性：</b>装穷、试探、设局去考验朋友和伴侣，就算对方通过了，关系也已经有了裂痕；人性在极端压力下本就脆弱，考验本身不公平。</li>
+              <li><b>看过去，不看承诺：</b>判断一个人最可靠的是看他过去反复怎么做，而不是听他现在怎么说；偶尔一次的好可能是表演，长期一致的行为才是底色。</li>
+              <li><b>看他对弱者的态度：</b>看他怎么对服务员、下属、没有利用价值的人，那才是没有伪装时的样子；对你好可能只是因为你有用。</li>
+              <li><b>看利益面前的选择：</b>不用设局，生活里自然有分钱、分功劳、担责任的时刻，盯住那几次他的选择，比听一百句保证都准。</li>
+              <li><b>识人是为了避坑，不是为了算计：</b>练眼力的目的，是早点远离消耗你的人、把真心留给值得的人，而不是把所有人都当假想敌。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>别考验、要观察；别听他说什么，看他在没好处时怎么做。</p>
+            <div class="fa-source"><span>原文出处 · 知乎经典回答：</span><a href="https://www.zhihu.com/question/19772682/answer/93029236?group_id=785817613019144192" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
         </div>
 
         <div class="free-group">
           <h3><span>第二篇</span>亲密关系 · 婚恋清醒</h3>
-          <div class="free-row"><div><div class="f-name">5. 谈恋爱最好的心态</div><div class="f-desc">知乎问题页，对应原书第二篇第二节，几千个回答里挑高赞看，就是原书那一节的来源。</div></div><a href="https://www.zhihu.com/question/358262686" target="_blank" rel="noopener">免费看原文 ↗</a></div>
-          <div class="free-row"><div><div class="f-name">6. 女生怎样避免恋爱脑</div><div class="f-desc">知乎专栏文章，对应原书第二篇第三节，恋爱脑是怎么回事、怎么一步步戒掉。</div></div><a href="https://zhuanlan.zhihu.com/p/445851677" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+
+          <article class="free-article" id="free-5">
+            <div class="fa-head"><span class="fa-no">第 5 节</span><h4>谈恋爱最好的心态是什么</h4></div>
+            <p class="fa-origin">对应原书第二篇第二节 · 原书第 34 页</p>
+            <p class="fa-lead">这一节把恋爱分成开始、相处、分开三个阶段讲心态。贯穿始终的一条线是：先把自己活成一个完整的人，再去爱别人；顺序反了，越爱越痛苦。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>开始时要有配得感：</b>不因为对方条件好就先矮三分，也不因为怕失去就降低底线去迎合；你是来选伴侣的，不是来参加面试的。</li>
+              <li><b>相处时嘴甜心硬：</b>好话要会说、情绪价值要给，但原则问题不含糊，爱得起也要放得下，不靠卑微留人。</li>
+              <li><b>不查岗、不猜疑，有话直说：</b>不安时直接沟通要一个明确答复，比自己脑补一百种可能、再用冷战惩罚对方有用得多。</li>
+              <li><b>保留自己的生活：</b>工作、朋友、爱好一样都不能因为恋爱停摆，你的世界越大，对方在你生活里的占比越健康。</li>
+              <li><b>分开后换一种算法：</b>不把自己放在受害者位置反复回放，而是算一算这段关系让你看清了什么、学会了什么，把经历变成经验而不是伤疤。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>最好的恋爱心态是“我很好，你来了是锦上添花，你走了我也还是我”。</p>
+            <div class="fa-source"><span>原文出处 · 知乎问题页（看高赞回答）：</span><a href="https://www.zhihu.com/question/358262686" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
+
+          <article class="free-article" id="free-6">
+            <div class="fa-head"><span class="fa-no">第 6 节</span><h4>女生怎样避免恋爱脑</h4></div>
+            <p class="fa-origin">对应原书第二篇第三节 · 原书第 36 页</p>
+            <p class="fa-lead">恋爱脑不是爱得深，而是爱到把判断力、生活重心和自我价值全交给对方。这一节讲的不是不让你动感情，而是动感情的同时把脑子留住。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>别只凭感觉定终身：</b>心动、感动、对你好都不是长期相处的保证，要看人品、责任心和处理问题的方式，至少相处一段时间再下结论。</li>
+              <li><b>定期自问三句话：</b>我在这段关系里是更开心还是更焦虑？我付出的和得到的是否大致对等？离开他我的生活会垮掉还是照常运转？答案难看就要警惕。</li>
+              <li><b>不猜，直接问：</b>恋爱脑的一大来源是脑补，对方一句话能想一整晚；有疑问当面问清，问不清、总让你猜的人本身就是问题。</li>
+              <li><b>钱和前途要独立：</b>保持自己的收入、储蓄和职业规划，不把人生押在对方的承诺上，独立才是随时能离开的底气。</li>
+              <li><b>守住选择权：</b>任何时候都记得你是有选择的人，不合适可以结束；把“怕没人要”换成“我只选对的人”，心态立刻不一样。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>避免恋爱脑靠的不是冷漠，是三样东西不交出去——判断力、经济独立和说走就走的底气。</p>
+            <div class="fa-source"><span>原文出处 · 知乎专栏文章：</span><a href="https://zhuanlan.zhihu.com/p/445851677" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
         </div>
 
         <div class="free-group">
           <h3><span>第三篇</span>职场跃迁 · 读懂规则</h3>
-          <div class="free-row"><div><div class="f-name">7. 领导喜欢什么样的下属</div><div class="f-desc">知乎高赞回答，对应原书第三篇第三节“领导喜欢给什么样的下属升职”，领导视角讲得很直白。</div></div><a href="https://www.zhihu.com/question/470177228/answer/2301654039" target="_blank" rel="noopener">免费看原文 ↗</a></div>
-          <div class="free-row"><div><div class="f-name">8. 职场潜规则和厚黑法则</div><div class="f-desc">知乎回答，对应原书第三篇第五节“八条职场厚黑法则”和第一篇第八节的潜规则部分。</div></div><a href="https://www.zhihu.com/question/2073910027375600197/answer/2079281906965922622" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+
+          <article class="free-article" id="free-7">
+            <div class="fa-head"><span class="fa-no">第 7 节</span><h4>领导喜欢给什么样的下属升职</h4></div>
+            <p class="fa-origin">对应原书第三篇第三节 · 原书第 62 页</p>
+            <p class="fa-lead">这一节是站在领导视角写的，所以格外直白：升职从来不是对过去苦劳的奖励，而是领导对一个人未来价值的下注。想通这一点，很多“为什么他升我没升”就有了答案。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>有潜力比有苦劳重要：</b>领导提拔的是“还能往上走”的人，干好本职只是入场券，能不能带人、能不能扛更大的盘子才是决定因素。</li>
+              <li><b>凡事有反馈：</b>交代的事要有进度、有结果、有回音，事事有回应、件件有着落，领导才敢把重要的事交给你。</li>
+              <li><b>有谋略，能解决问题：</b>汇报时不只带问题来，还带两三个方案和自己的建议，让领导做选择题而不是填空题。</li>
+              <li><b>有分寸，嘴严靠谱：</b>不传话、不站错队、不在背后议论领导，信任一旦建立，机会自然先落到可信的人头上。</li>
+              <li><b>情绪稳定，扛得住事：</b>遇事不慌、不抱怨、不甩锅的人，领导才愿意在关键时刻押宝；一有压力就崩的人，能力再强也很难被托付。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>领导升的不是最累的人，是最让他省心、最值得投资的人。</p>
+            <div class="fa-source"><span>原文出处 · 知乎高赞回答：</span><a href="https://www.zhihu.com/question/470177228/answer/2301654039" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
+
+          <article class="free-article" id="free-8">
+            <div class="fa-head"><span class="fa-no">第 8 节</span><h4>职场潜规则与厚黑法则</h4></div>
+            <p class="fa-origin">对应原书第三篇第五节（第 67 页）+ 第一篇第八节（第 21 页）</p>
+            <p class="fa-lead">这一节把职场里没人明说、但人人都在按它运行的规则挑明了讲。它不是教你变厚黑，而是先让你看懂牌桌的规矩，再决定自己怎么打牌。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>嘴上说看结果，实际在看人：</b>老板说只看业绩，但提拔、留用时看的还有忠诚度、稳定性和是否“自己人”，只埋头做事不经营信任会吃暗亏。</li>
+              <li><b>提拔是投资未来，不是奖励过去：</b>过去的功劳只能证明你适合现在的岗位，领导下注的是你升上去之后能不能创造更大价值。</li>
+              <li><b>辛苦和功劳是两回事：</b>加班、受累如果没有转化成看得见的成果，在评价体系里约等于没有；要把苦劳翻译成功劳，让成果被看见。</li>
+              <li><b>会汇报的人才被看见：</b>同样的活，会定期同步进度、讲清难点和结果的人，在领导心里的分量完全不同；沉默不是美德，是自断存在感。</li>
+              <li><b>别把同事当知己：</b>职场先是利益关系再是人情关系，工资、计划、跳槽打算这类话不轻易交底，免得日后成为别人手里的牌。</li>
+              <li><b>看懂这些不是为了学坏：</b>知道规则是为了不被规则坑，是保护自己的铠甲，不是拿去坑别人的武器，这条分界线原帖讲得很清楚。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>职场拼的不只是干活，还有被看见、被信任和不吃暗亏，规则看不懂，干得越多越委屈。</p>
+            <div class="fa-source"><span>原文出处 · 知乎回答：</span><a href="https://www.zhihu.com/question/2073910027375600197/answer/2079281906965922622" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
         </div>
 
         <div class="free-group">
           <h3><span>第四篇</span>礼术人脉 · 高阶社交</h3>
-          <div class="free-row"><div><div class="f-name">9. 敬酒话术和察言观色</div><div class="f-desc">知乎回答，对应原书第四篇第一节“如何练就察言观色的能力”和第五节“商务场合的敬酒话术”。</div></div><a href="https://www.zhihu.com/answer/2904583283" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+
+          <article class="free-article" id="free-9">
+            <div class="fa-head"><span class="fa-no">第 9 节</span><h4>商务场合的敬酒话术与察言观色</h4></div>
+            <p class="fa-origin">对应原书第四篇第一节（第 89 页）+ 第五节（第 100 页）</p>
+            <p class="fa-lead">酒局是原书第四篇最实操的一节。它讲的顺序很关键：先察言观色，再开口敬酒。话术本身不难，难的是看准时机、对象和分寸。</p>
+            <div class="fa-label">核心要点</div>
+            <ul class="points">
+              <li><b>先察言，再观色，最后开口：</b>进场先看座次、看谁是主角、看气氛松紧，摸清谁和谁关系近、领导今天心情如何，再决定跟谁说话、说什么。</li>
+              <li><b>敬长辈的公式：</b>先报称谓，再说一句具体的赞美，接着表达感激，最后送上祝福；四样齐了，既显尊重又不显得只会说空话。</li>
+              <li><b>敬领导的公式：</b>称谓加尊重，再简短自我介绍让对方记住你，然后表达感激和今后请多指点，点到为止，不抢话、不表功。</li>
+              <li><b>敬同辈和客户：</b>重点是感谢合作、夸对方做事爽快，再展望下一次合作，话要短、要真诚，忌讳满场乱敬显得没分寸。</li>
+              <li><b>察言观色的日常练法：</b>多听少说，留意对方的表情、语气和停顿；对方皱眉、看表、转移话题就是该收的信号，顺着对方的节奏走比背话术重要得多。</li>
+              <li><b>酒量不行更要靠分寸：</b>不能喝就提前说明、以茶代酒大大方方，比硬撑喝醉失态强得多；酒局上真正被记住的是靠谱，不是能喝。</li>
+            </ul>
+            <p class="fa-take"><b>一句话记住这一节：</b>敬酒敬的不是酒，是顺序、称谓和分寸；察言观色练的不是眼力，是先理解别人再表达自己。</p>
+            <div class="fa-source"><span>原文出处 · 知乎回答：</span><a href="https://www.zhihu.com/answer/2904583283" target="_blank" rel="noopener">去看知乎原文 ↗</a></div>
+          </article>
         </div>
-        <p class="sec-desc" style="margin-top:4px;">说明：以上链接都是知乎公开页面，本站只放链接和一句简介，不转载原文全文。个别页面打开可能要登录知乎或用知乎 App，属知乎平台自己的规则。</p>
+        <p class="sec-desc" style="margin-top:4px;">说明：以上 9 节均为本站用自己的话对知乎公开帖子所作的要点转述和整理，不是原文全文转载；每节末尾的链接即为对应原帖出处。个别页面打开可能要登录知乎或用知乎 App，属知乎平台自己的规则。原书其余各节（如如何从底层杀出、职场被告黑状如何应对、送礼有哪些讲究）在知乎搜同名问题也能找到同类高赞内容。</p>
       </section>
 
       <section id="map">
