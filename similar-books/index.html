@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>类似书籍推荐 · 和你那本最像的7本书</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#edf0f3; --surface:#ffffff; --surface2:#e3e8ed;
+        --ink:#182130; --muted:#5a6574; --line:#d3dae1;
+        --accent:#a52a1e; --accent-ink:#ffffff;
+        --teal:#175e57; --gold:#8a6414;
+        --chip-bg:#ffffff; --shadow:0 10px 30px rgba(24,33,48,.10);
+        --drawer-bg:#141b26; --drawer-ink:#eef2f6;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f141b; --surface:#1a212c; --surface2:#232d3b;
+          --ink:#e9edf3; --muted:#9fabbb; --line:#2e3947;
+          --accent:#e0685a; --accent-ink:#171310;
+          --teal:#57b8ad; --gold:#d3a94f;
+          --chip-bg:#1a212c; --shadow:0 10px 30px rgba(0,0,0,.45);
+          --drawer-bg:#0b0f15; --drawer-ink:#eef2f6;
+        }
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+        line-height:1.75; font-size:16px;
+      }
+      img{max-width:100%; display:block;}
+      a{color:var(--teal);}
+      .serif{font-family:"Noto Serif SC",serif;}
+
+      /* ---------- 汉堡菜单 ---------- */
+      .menu-btn{
+        position:fixed; top:14px; left:14px; z-index:60;
+        width:48px; height:48px; min-height:48px; border-radius:12px;
+        border:1px solid var(--line); background:var(--surface);
+        box-shadow:var(--shadow); cursor:pointer;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+      }
+      .menu-btn span{display:block; width:22px; height:2.5px; border-radius:2px; background:var(--ink); transition:transform .25s,opacity .25s;}
+      .menu-btn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+      .menu-btn.open span:nth-child(2){opacity:0;}
+      .menu-btn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+      .scrim{
+        position:fixed; inset:0; z-index:55; background:rgba(8,12,18,.5);
+        opacity:0; pointer-events:none; transition:opacity .25s;
+      }
+      .scrim.show{opacity:1; pointer-events:auto;}
+      .drawer{
+        position:fixed; top:0; left:0; bottom:0; z-index:58; width:min(320px,84vw);
+        background:var(--drawer-bg); color:var(--drawer-ink);
+        transform:translateX(-105%); transition:transform .3s ease;
+        padding:86px 22px 28px; overflow-y:auto;
+      }
+      .drawer.show{transform:translateX(0);}
+      .drawer h2{font-size:15px; letter-spacing:.14em; color:#93a3b5; margin:0 0 14px; font-weight:500;}
+      .drawer nav a{
+        display:flex; align-items:baseline; gap:10px; color:var(--drawer-ink);
+        text-decoration:none; padding:13px 6px; min-height:48px;
+        border-bottom:1px solid rgba(255,255,255,.09); font-size:16.5px;
+      }
+      .drawer nav a b{color:var(--accent); font-family:"Noto Serif SC",serif; font-size:14px;}
+      .drawer nav a:active{background:rgba(255,255,255,.06);}
+      .drawer .drawer-note{margin-top:20px; font-size:13.5px; color:#93a3b5; line-height:1.7;}
+
+      /* ---------- 版式 ---------- */
+      .wrap{max-width:1060px; margin:0 auto; padding:0 18px;}
+      header.hero{padding:84px 0 8px;}
+      .hero-tag{
+        display:inline-block; font-size:13.5px; letter-spacing:.12em; color:var(--accent);
+        border:1px solid var(--accent); border-radius:999px; padding:3px 14px; margin-bottom:16px; font-weight:700;
+      }
+      h1{
+        font-family:"Noto Serif SC",serif; font-weight:900;
+        font-size:clamp(30px,6.4vw,50px); line-height:1.25; margin:0 0 14px;
+      }
+      h1 em{font-style:normal; color:var(--accent);}
+      .hero-sub{font-size:clamp(15.5px,2.6vw,18px); color:var(--muted); max-width:44em; margin:0 0 8px;}
+      .hero-sub strong{color:var(--ink);}
+      section{padding:34px 0 6px;}
+      .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:6px;}
+      .sec-no{font-family:"Noto Serif SC",serif; font-weight:900; color:var(--accent); font-size:22px;}
+      h2.sec-title{font-family:"Noto Serif SC",serif; font-weight:900; font-size:clamp(23px,4.6vw,32px); margin:0; line-height:1.35;}
+      .sec-desc{color:var(--muted); margin:4px 0 20px; max-width:46em;}
+
+      /* ---------- 原书照片 ---------- */
+      .photo-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 6px;}
+      .photo-row figure{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow);}
+      .photo-row img{width:100%; height:300px; object-fit:cover; object-position:top center;}
+      .photo-row figcaption{padding:9px 13px; font-size:13.5px; color:var(--muted);}
+      @media (max-width:640px){ .photo-row{grid-template-columns:1fr 1fr;} .photo-row figure:last-child{grid-column:1/-1;} .photo-row img{height:230px;} }
+
+      .verdict{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow); margin-top:18px;}
+      .verdict h3{margin:0 0 8px; font-family:"Noto Serif SC",serif; font-size:19px;}
+      .verdict ol{margin:8px 0 0; padding-left:1.3em;}
+      .verdict li{margin-bottom:8px;}
+      .verdict li:last-child{margin-bottom:0;}
+
+      .toc-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+      @media (max-width:640px){ .toc-grid{grid-template-columns:1fr;} }
+      .toc-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+      .toc-card h3{margin:0 0 2px; font-size:16.5px; font-family:"Noto Serif SC",serif;}
+      .toc-card h3 span{color:var(--accent); margin-right:8px;}
+      .toc-card .toc-sub{color:var(--teal); font-weight:700; font-size:14.5px; margin-bottom:6px;}
+      .toc-card p{margin:0; color:var(--muted); font-size:14.5px;}
+
+      /* ---------- 对照速查 ---------- */
+      .map-list{display:flex; flex-direction:column; gap:10px;}
+      .map-row{
+        display:grid; grid-template-columns:190px 1fr; gap:6px 18px;
+        background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:15px 18px;
+      }
+      @media (max-width:640px){ .map-row{grid-template-columns:1fr;} }
+      .map-row .from{font-family:"Noto Serif SC",serif; font-weight:700;}
+      .map-row .from small{display:block; color:var(--accent); font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700;}
+      .map-row .to{color:var(--muted); font-size:15px;}
+      .map-row .to b{color:var(--ink);}
+
+      /* ---------- 筛选 ---------- */
+      .filters{display:flex; flex-wrap:wrap; gap:9px; margin:14px 0 20px;}
+      .filters button{
+        min-height:40px; padding:6px 18px; border-radius:999px; cursor:pointer;
+        border:1px solid var(--line); background:var(--chip-bg); color:var(--ink);
+        font-size:15px; font-family:inherit;
+      }
+      .filters button.active{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:700;}
+      .book.hidden{display:none;}
+
+      /* ---------- 书卡 ---------- */
+      .book{
+        display:grid; grid-template-columns:196px 1fr; gap:22px;
+        background:var(--surface); border:1px solid var(--line); border-radius:18px;
+        padding:22px; margin-bottom:18px; box-shadow:var(--shadow);
+      }
+      @media (max-width:640px){ .book{grid-template-columns:1fr; gap:14px; padding:18px;} }
+      .cover-box{text-align:center;}
+      .cover-box img{
+        width:100%; max-width:196px; margin:0 auto; border-radius:8px;
+        border:1px solid var(--line); box-shadow:0 8px 22px rgba(20,28,40,.18);
+        aspect-ratio:1/1; object-fit:cover; object-position:top center; background:var(--surface2);
+      }
+      @media (max-width:640px){ .cover-box img{max-width:170px;} }
+      .cover-cap{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.55; text-align:left;}
+      /* 无封面占位：虚线边框，与真实封面明显区分 */
+      .css-cover{
+        width:100%; max-width:196px; margin:0 auto; aspect-ratio:3/4.1; border-radius:8px;
+        background:var(--surface2); color:var(--muted);
+        border:2px dashed var(--muted);
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        padding:20px 16px; text-align:center; gap:10px;
+      }
+      @media (max-width:640px){ .css-cover{max-width:170px;} }
+      .css-cover .cc-badge{font-size:15px; font-weight:700; letter-spacing:.2em; border:1.5px solid var(--muted); border-radius:999px; padding:4px 16px;}
+      .css-cover .cc-title{font-family:"Noto Serif SC",serif; font-weight:700; font-size:19px; line-height:1.55; color:var(--ink);}
+      .css-cover .cc-bottom{font-size:13px; line-height:1.6;}
+      .book-body .rank{
+        display:inline-block; font-family:"Noto Serif SC",serif; font-weight:900; color:var(--accent);
+        font-size:15px; letter-spacing:.08em; margin-bottom:2px;
+      }
+      .book-body h3{font-family:"Noto Serif SC",serif; font-weight:900; font-size:clamp(20px,3.6vw,25px); margin:0 0 4px; line-height:1.4;}
+      .book-meta{color:var(--muted); font-size:14.5px; margin-bottom:8px;}
+      .book-meta b{color:var(--ink); font-weight:500;}
+      .match{
+        display:inline-block; font-size:13.5px; font-weight:700; color:var(--teal);
+        background:var(--surface2); border-radius:8px; padding:3px 11px; margin-bottom:10px;
+      }
+      .book-body p{margin:0 0 9px; font-size:15.5px;}
+      .book-body p.fit{color:var(--muted); font-size:14.5px;}
+      .book-body p.fit b{color:var(--gold);}
+      .buy-link{
+        display:inline-flex; align-items:center; gap:7px; min-height:44px;
+        padding:8px 20px; border-radius:11px; background:var(--accent); color:var(--accent-ink);
+        text-decoration:none; font-weight:700; font-size:15.5px; margin-top:4px;
+      }
+      .buy-link:active{opacity:.85;}
+      .buy-src{font-size:13px; color:var(--muted); margin-left:10px;}
+
+      /* ---------- 怎么选 ---------- */
+      .pick-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+      @media (max-width:640px){ .pick-grid{grid-template-columns:1fr;} }
+      .pick{
+        border-radius:16px; padding:20px 22px; border:1px solid var(--line); background:var(--surface);
+      }
+      .pick.hot{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+      .pick .pick-label{font-size:13.5px; letter-spacing:.1em; font-weight:700; color:var(--accent); margin-bottom:6px;}
+      .pick.hot .pick-label{color:var(--gold);}
+      .pick h3{font-family:"Noto Serif SC",serif; font-size:21px; margin:0 0 6px;}
+      .pick p{margin:0; font-size:15px; opacity:.88;}
+      /* ---------- 详细版新增 ---------- */
+      .full-toc{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+      @media (max-width:640px){ .full-toc{grid-template-columns:1fr;} }
+      .ft-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+      .ft-card h3{margin:0 0 2px; font-size:16.5px; font-family:"Noto Serif SC",serif;}
+      .ft-card h3 span{color:var(--accent); margin-right:8px;}
+      .ft-card .ft-sub{color:var(--teal); font-weight:700; font-size:14px; margin-bottom:8px;}
+      .ft-card ol{margin:0; padding-left:1.35em; color:var(--muted); font-size:14px; line-height:1.65;}
+      .ft-card ol b{color:var(--ink); font-weight:500; float:right; font-size:13px;}
+      .detail{margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; display:flex; flex-direction:column; gap:10px;}
+      .detail .d-row{font-size:14.5px;}
+      .detail .d-row b.d-label{display:inline-block; color:var(--teal); font-weight:700; margin-right:6px;}
+      .detail ul{margin:4px 0 0; padding-left:1.25em; color:var(--muted); font-size:14.5px;}
+      .detail ul li{margin-bottom:3px;}
+      .detail ul li b{color:var(--ink); font-weight:500;}
+      .glance-list{display:flex; flex-direction:column; gap:10px;}
+      .glance-row{display:grid; grid-template-columns:210px 1fr 92px; gap:6px 18px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; align-items:baseline;}
+      @media (max-width:640px){ .glance-row{grid-template-columns:1fr;} }
+      .glance-row .g-name{font-family:"Noto Serif SC",serif; font-weight:700;}
+      .glance-row .g-name small{display:block; color:var(--muted); font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;}
+      .glance-row .g-mid{color:var(--muted); font-size:14.5px;}
+      .glance-row .g-mid b{color:var(--ink); font-weight:500;}
+      .glance-row .g-star{color:var(--gold); font-weight:700; font-size:14.5px; white-space:nowrap;}
+      .route-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+      @media (max-width:820px){ .route-grid{grid-template-columns:1fr;} }
+      .route{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px;}
+      .route .r-label{font-size:13.5px; font-weight:700; color:var(--accent); letter-spacing:.06em; margin-bottom:4px;}
+      .route h3{font-family:"Noto Serif SC",serif; font-size:19px; margin:0 0 8px;}
+      .route ol{margin:0; padding-left:1.3em; font-size:14.5px;}
+      .route ol li{margin-bottom:6px;}
+      .route p{margin:8px 0 0; color:var(--muted); font-size:14px;}
+      .faq-list{display:flex; flex-direction:column; gap:10px;}
+      .faq{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+      .faq h3{margin:0 0 4px; font-size:16px; font-family:"Noto Serif SC",serif;}
+      .faq p{margin:0; color:var(--muted); font-size:14.5px;}
+      .gh-box{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow);}
+      .gh-box h3{margin:0 0 6px; font-family:"Noto Serif SC",serif; font-size:19px;}
+      .gh-box p{margin:0 0 10px; color:var(--muted); font-size:14.5px;}
+      .gh-box .gh-links{display:flex; flex-wrap:wrap; gap:10px;}
+      .gh-box .gh-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:11px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; font-size:14.5px; background:var(--chip-bg);}
+      .free-note{background:var(--surface); border:1px solid var(--accent); border-radius:14px; padding:16px 18px; margin-bottom:14px; font-size:15px;}
+      .free-note b{color:var(--accent);}
+      .free-group{margin-bottom:16px;}
+      .free-group h3{font-family:"Noto Serif SC",serif; font-size:17px; margin:0 0 8px;}
+      .free-group h3 span{color:var(--accent); margin-right:8px;}
+      .free-row{display:grid; grid-template-columns:1fr auto; gap:6px 16px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 18px; margin-bottom:9px; align-items:center;}
+      @media (max-width:640px){ .free-row{grid-template-columns:1fr;} }
+      .free-row .f-name{font-weight:700; font-size:15.5px;}
+      .free-row .f-desc{color:var(--muted); font-size:14px;}
+      .free-row a{display:inline-flex; align-items:center; min-height:44px; padding:7px 18px; border-radius:11px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; white-space:nowrap;}
+      @media (prefers-color-scheme: dark){ .free-row a{color:#0f141b;} }
+      footer{padding:36px 0 30px; color:var(--muted); font-size:13.5px;}
+      footer .wrap{border-top:1px solid var(--line); padding-top:18px;}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto;} .drawer,.scrim,.menu-btn span{transition:none;}
+      }
+    </style>
+  </head>
+  <body>
+    <button class="menu-btn" id="menuBtn" aria-label="打开目录" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <h2>目录</h2>
+      <nav>
+        <a href="#origin"><b>01</b>你拍的那本是什么书</a>
+        <a href="#full-toc"><b>02</b>原书完整目录：四篇 36 节全列</a>
+        <a href="#free"><b>03</b>原书内容免费看</a>
+        <a href="#map"><b>04</b>对照速查：原书四篇对哪本</a>
+        <a href="#group-a"><b>05</b>第一组 · 最像原书的合编型</a>
+        <a href="#group-b"><b>06</b>第二组 · 分篇对应的精读版</a>
+        <a href="#glance"><b>07</b>7 本一览：对应篇目与推荐度</a>
+        <a href="#route"><b>08</b>阅读路线：1 本、3 本、全读三种买法</a>
+        <a href="#pick"><b>09</b>怎么选：只买一本买哪本</a>
+        <a href="#faq"><b>10</b>常见问题</a>
+        <a href="#github"><b>11</b>GitHub 公开版</a>
+      </nav>
+      <p class="drawer-note">共 7 本，全部是正规出版、能买到的书。每本都带封面图、详细拆解和购买页链接，点书卡下方的按钮就能打开。本站已同步发布到 GitHub，链接在最后一节。</p>
+    </aside>
+
+    <header class="hero">
+      <div class="wrap">
+        <span class="hero-tag">类似书籍推荐</span>
+        <h1>和你那本最像的<em>7本书</em>，<br />按像的程度排好了</h1>
+        <p class="hero-sub">你拍的那本，是把网上热门问答印成书的合编本：<strong>强者心态 + 人情世故 + 婚恋清醒</strong>，全书四篇、36 节、102 页往后，专卖给想改变的老实人。下面这 7 本分两组：前 3 本和它几乎一个路子，后 4 本质量更高，分别对应它的四篇内容。这一版把原书 36 节目录全部列出，每本书都加了详细拆解：讲什么、对应原书哪几节、和原书像在哪不一样在哪、适合谁不适合谁，最后附 7 本一览、三种买法和常见问题。</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="origin">
+        <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">你拍的那本是什么书</h2></div>
+        <p class="sec-desc">先把原书看清楚，再对着它的四篇找类似的书，就不会买偏。</p>
+        <div class="photo-row">
+          <figure>
+            <img src="assets/origin-toc1.jpg" alt="原书目录第一页：第一篇内核觉醒与第二篇亲密关系" />
+            <figcaption>你拍的目录（一）：第一篇内核觉醒、第二篇亲密关系</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/origin-toc2.jpg" alt="原书目录第二页：第三篇职场跃迁与第四篇礼术人脉" />
+            <figcaption>你拍的目录（二）：第三篇职场跃迁、第四篇礼术人脉</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/origin-page.jpg" alt="原书第6页：为人处世中非常有用的18个人情世故" />
+            <figcaption>你拍的内页：第 6 页《为人处世中非常有用的 18 个人情世故》</figcaption>
+          </figure>
+        </div>
+        <div class="verdict">
+          <h3>定性：拼凑合编的女性成长通俗书</h3>
+          <ol>
+            <li><b>目录全是问答体标题。</b>如何从底层杀出、太老实怎么改变、女生怎样避免恋爱脑、领导喜欢给什么样的下属升职、送礼有哪些讲究——一个问题一节，就是知乎、小红书、短视频问答合集的排法。</li>
+            <li><b>内容能在网上找到原文。</b>第 6 页《为人处世中非常有用的 18 个人情世故》前几条，和知乎一篇同名文章一字不差，说明它不是原创专著，是把热门帖子印成了书。</li>
+            <li><b>读者对象很明确，是女性。</b>第二篇专写女人怎样有魅力、避免恋爱脑，其他三篇是强者心态、职场上位、人情世故。大概率是培训课、社群或电商渠道自印的内部版，没有正规出版社的大名。</li>
+          </ol>
+        </div>
+        <div class="toc-grid">
+          <div class="toc-card">
+            <h3><span>第一篇</span>内核觉醒</h3>
+            <div class="toc-sub">强者心态，重塑自我</div>
+            <p>如何从底层杀出、太老实怎么改变、为什么永远不要考验人性、怎样锻炼出识人的眼力、让自己变强的建议有哪些。</p>
+          </div>
+          <div class="toc-card">
+            <h3><span>第二篇</span>亲密关系</h3>
+            <div class="toc-sub">婚恋清醒，为爱从容</div>
+            <p>什么样的女人比较有魅力、谈恋爱最好的心态、女生怎样避免恋爱脑、拿捏男人的恋爱心法、怎样的恋爱让两个人都舒服。</p>
+          </div>
+          <div class="toc-card">
+            <h3><span>第三篇</span>职场跃迁</h3>
+            <div class="toc-sub">读懂规则，快速上位</div>
+            <p>领导喜欢给什么样的下属升职、八条职场厚黑法则、被同事告黑状如何应对、领导画饼怎么办、请示时领导不表态怎么办。</p>
+          </div>
+          <div class="toc-card">
+            <h3><span>第四篇</span>礼术人脉</h3>
+            <div class="toc-sub">高阶社交，撬动资源</div>
+            <p>如何练就察言观色的能力、如何改善和领导的关系、如何判断领导是否把你当自己人、商务场合的敬酒话术、送礼有哪些讲究。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="full-toc">
+        <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">原书完整目录：四篇 36 节，一节不落</h2></div>
+        <p class="sec-desc">以下目录和页码全部照你拍的两张目录照片逐条抄录。先看清原书到底讲了哪 36 个问题，后面每本书对应哪几节就一目了然。</p>
+        <div class="full-toc">
+          <div class="ft-card">
+            <h3><span>第一篇</span>内核觉醒</h3>
+            <div class="ft-sub">强者心态，重塑自我 · 第 1 页起 · 共 11 节</div>
+            <ol>
+              <li>如何从底层杀出？<b>第 2 页</b></li>
+              <li>为人处世中非常有用的 18 个人情世故<b>第 6 页</b></li>
+              <li>是不是这个世界都擅长欺负老实人？<b>第 8 页</b></li>
+              <li>为什么说永远也不要考验人性？<b>第 12 页</b></li>
+              <li>有哪些人际方面的小技巧可以保护自己？<b>第 15 页</b></li>
+              <li>怎样能锻炼出识人的眼力？<b>第 18 页</b></li>
+              <li>长大以后，你必须要明白哪些事<b>第 19 页</b></li>
+              <li>有哪些大家不说，但需要知道的潜规则？<b>第 21 页</b></li>
+              <li>让自己变强的建议有哪些？<b>第 23 页</b></li>
+              <li>太老实，怎么改变？<b>第 24 页</b></li>
+              <li>与人交往中，怎么识人？<b>第 26 页</b></li>
+            </ol>
+          </div>
+          <div class="ft-card">
+            <h3><span>第二篇</span>亲密关系</h3>
+            <div class="ft-sub">婚恋清醒，为爱从容 · 第 29 页起 · 共 5 节</div>
+            <ol>
+              <li>从男性的角度上看，什么样的女人比较有魅力？<b>第 30 页</b></li>
+              <li>谈恋爱最好的心态是什么？<b>第 34 页</b></li>
+              <li>女生怎样避免恋爱脑？<b>第 36 页</b></li>
+              <li>那些不能对别人说的拿捏男人的恋爱心法<b>第 39 页</b></li>
+              <li>怎样的恋爱才能让两个人都舒服？<b>第 47 页</b></li>
+            </ol>
+          </div>
+          <div class="ft-card">
+            <h3><span>第三篇</span>职场跃迁</h3>
+            <div class="ft-sub">读懂规则，快速上位 · 第 54 页起 · 共 14 节</div>
+            <ol>
+              <li>在职场中什么样的人最吃得开？<b>第 55 页</b></li>
+              <li>和同事相处最忌讳什么？<b>第 58 页</b></li>
+              <li>领导喜欢给什么样的下属升职？<b>第 62 页</b></li>
+              <li>如何在职场上保护自己？<b>第 64 页</b></li>
+              <li>八条让人无法反驳的职场厚黑法则<b>第 67 页</b></li>
+              <li>如何跟同事相处？<b>第 70 页</b></li>
+              <li>如何跟职场老油条相处？<b>第 73 页</b></li>
+              <li>职场告黑状的类型有哪些？<b>第 75 页</b></li>
+              <li>职场被告黑状，如何应对？<b>第 78 页</b></li>
+              <li>领导经常给我们画饼，如何应对？<b>第 80 页</b></li>
+              <li>请示时领导不表态怎么办？<b>第 82 页</b></li>
+              <li>坏人越升越高，好人越混越差<b>第 84 页</b></li>
+              <li>职场中好人为什么升的慢？<b>第 85 页</b></li>
+              <li>老板的错误决策是否应该执行？<b>第 87 页</b></li>
+            </ol>
+          </div>
+          <div class="ft-card">
+            <h3><span>第四篇</span>礼术人脉</h3>
+            <div class="ft-sub">高阶社交，撬动资源 · 第 88 页起 · 共 6 节</div>
+            <ol>
+              <li>如何练就察言观色的能力？<b>第 89 页</b></li>
+              <li>如何改善和领导的关系？<b>第 92 页</b></li>
+              <li>如何判断领导是否把你当自己人？<b>第 93 页</b></li>
+              <li>当领导如何收买人心？<b>第 95 页</b></li>
+              <li>商务场合的敬酒话术<b>第 100 页</b></li>
+              <li>送礼有哪些讲究<b>第 102 页</b></li>
+            </ol>
+          </div>
+        </div>
+        <div class="verdict">
+          <h3>从目录能多看出的三件事</h3>
+          <ol>
+            <li><b>篇幅分配很说明问题。</b>职场跃迁 14 节最多，内核觉醒 11 节，礼术人脉 6 节，亲密关系只有 5 节但单节最长——第四节“拿捏男人的恋爱心法”一节就占了第 39 到 46 页，是全书最长的一节。也就是说这本书表面四篇平均，实际最下功夫的是职场和婚恋心法。</li>
+            <li><b>第 6 页那一节是全书的样本。</b>你拍的内页就是第二节《为人处世中非常有用的 18 个人情世故》，照片里能看清前 7 条：凡事多用脑子、看事看本质；遇事不要急于下论断、每逢大事有静气；处事从容稳重、别把简单的事复杂化；凡事事出有因、不要参加评论任何人；不以规矩不成方圆、遵照游戏规则；能忍则忍、小不忍则乱大谋；要有肚量、大人大器量。条条都是网上流传的处世格言汇编，这也是判断它为合编本最硬的证据。</li>
+            <li><b>没有作者、没有出版社信息。</b>目录和内页里都没有署名，这类书通常不走正规书店渠道，而是跟着课程、社群、直播间或电商包裹一起卖。想买“同款”基本买不到原版，所以才要找下面这 7 本正规出版的替代。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="free">
+        <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">原书内容免费看</h2></div>
+        <p class="sec-desc">不想买书也没关系。原书本来就是把知乎上的热门帖子印成了纸，下面这 9 条就是和原书各节对应的知乎原文，点开就能免费看，看完这些，等于把原书的核心内容看完了。</p>
+        <div class="free-note"><b>先说清一件事：</b>原书本身全网没有免费的整本电子版，哪都找不到。但这不影响——它就是知乎帖拼出来的一本书，每一节在知乎上都有对应的原文帖，免费看原文和看原书没有本质区别，还省了买书钱。</div>
+
+        <div class="free-group">
+          <h3><span>第一篇</span>内核觉醒 · 强者心态</h3>
+          <div class="free-row"><div><div class="f-name">1. 为人处世中非常有用的 18 个人情世故</div><div class="f-desc">原书第 6 页那一节的原文，18 条处世规矩一条不少，就是你在照片里看到的那一页。</div></div><a href="https://zhuanlan.zhihu.com/p/471839199" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+          <div class="free-row"><div><div class="f-name">2. 太老实怎么改变</div><div class="f-desc">知乎问题“太老实怎么改变”的高赞回答，对应原书第一篇第十节，老实人怎么一步步改。</div></div><a href="https://www.zhihu.com/question/631470173/answer/3352121071" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+          <div class="free-row"><div><div class="f-name">3. 老实人为什么被瞧不起</div><div class="f-desc">知乎专栏文章，对应原书第一篇第三节“是不是这个世界都擅长欺负老实人”，讲老实人被轻视的真正原因。</div></div><a href="https://zhuanlan.zhihu.com/p/4347124181" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+          <div class="free-row"><div><div class="f-name">4. 识人眼力和不要考验人性</div><div class="f-desc">知乎经典回答，对应原书第一篇第四节和第六节：为什么不要考验人性、怎么练识人的眼力。</div></div><a href="https://www.zhihu.com/question/19772682/answer/93029236?group_id=785817613019144192" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+        </div>
+
+        <div class="free-group">
+          <h3><span>第二篇</span>亲密关系 · 婚恋清醒</h3>
+          <div class="free-row"><div><div class="f-name">5. 谈恋爱最好的心态</div><div class="f-desc">知乎问题页，对应原书第二篇第二节，几千个回答里挑高赞看，就是原书那一节的来源。</div></div><a href="https://www.zhihu.com/question/358262686" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+          <div class="free-row"><div><div class="f-name">6. 女生怎样避免恋爱脑</div><div class="f-desc">知乎专栏文章，对应原书第二篇第三节，恋爱脑是怎么回事、怎么一步步戒掉。</div></div><a href="https://zhuanlan.zhihu.com/p/445851677" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+        </div>
+
+        <div class="free-group">
+          <h3><span>第三篇</span>职场跃迁 · 读懂规则</h3>
+          <div class="free-row"><div><div class="f-name">7. 领导喜欢什么样的下属</div><div class="f-desc">知乎高赞回答，对应原书第三篇第三节“领导喜欢给什么样的下属升职”，领导视角讲得很直白。</div></div><a href="https://www.zhihu.com/question/470177228/answer/2301654039" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+          <div class="free-row"><div><div class="f-name">8. 职场潜规则和厚黑法则</div><div class="f-desc">知乎回答，对应原书第三篇第五节“八条职场厚黑法则”和第一篇第八节的潜规则部分。</div></div><a href="https://www.zhihu.com/question/2073910027375600197/answer/2079281906965922622" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+        </div>
+
+        <div class="free-group">
+          <h3><span>第四篇</span>礼术人脉 · 高阶社交</h3>
+          <div class="free-row"><div><div class="f-name">9. 敬酒话术和察言观色</div><div class="f-desc">知乎回答，对应原书第四篇第一节“如何练就察言观色的能力”和第五节“商务场合的敬酒话术”。</div></div><a href="https://www.zhihu.com/answer/2904583283" target="_blank" rel="noopener">免费看原文 ↗</a></div>
+        </div>
+        <p class="sec-desc" style="margin-top:4px;">说明：以上链接都是知乎公开页面，本站只放链接和一句简介，不转载原文全文。个别页面打开可能要登录知乎或用知乎 App，属知乎平台自己的规则。</p>
+      </section>
+
+      <section id="map">
+        <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">对照速查：原书四篇，各对哪本</h2></div>
+        <p class="sec-desc">想补哪一块，就直接买对应的那本。</p>
+        <div class="map-list">
+          <div class="map-row">
+            <div class="from"><small>第一篇</small>内核觉醒</div>
+            <div class="to">主要看 <b>第 4 本《认知觉醒》</b>——摆脱焦虑、看清自己、提升自控力和行动力；再配 <b>第 5 本《认知重构》</b>，从女性视角讲自我认知突围。</div>
+          </div>
+          <div class="map-row">
+            <div class="from"><small>第二篇</small>亲密关系</div>
+            <div class="to">主要看 <b>第 6 本《别在该动脑子的时候动感情》</b>和 <b>第 7 本《别再说我恋爱脑》</b>——都是婚恋清醒指南，拒绝恋爱脑，讲怎么在爱、金钱和自我之间拿回主导权。</div>
+          </div>
+          <div class="map-row">
+            <div class="from"><small>第三篇</small>职场跃迁</div>
+            <div class="to">主要看 <b>第 1 本《别太老实也别太诈》</b>和 <b>第 2 本《女人不能太单纯》</b>——职场、社交、婚姻里怎么保护自己、懂潜规则、不吃哑巴亏。</div>
+          </div>
+          <div class="map-row">
+            <div class="from"><small>第四篇</small>礼术人脉</div>
+            <div class="to">主要看 <b>第 3 本《真希望我 20 几岁就懂的人情世故》</b>——专给年轻人补人情世故这一课；第 1、2 本里也都有大量处世技巧可以对照着看。</div>
+          </div>
+          <div class="map-row">
+            <div class="from"><small>整本都想替代</small>要一本顶原书一本</div>
+            <div class="to">直接买 <b>第 1 本《别太老实也别太诈》</b>，路子和原书最接近：老实人、人情世故、潜规则，一本全包。</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="group-a">
+        <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">第一组 · 最像原书的合编型</h2></div>
+        <p class="sec-desc">这 3 本和你那本是同一个路子：讲老实人、人情世故、潜规则，拿来就能对照着读。点下面的标签，可以按主题筛书。</p>
+        <div class="filters" role="group" aria-label="按主题筛选">
+          <button type="button" class="active" data-filter="all">全部 7 本</button>
+          <button type="button" data-filter="kernel">内核觉醒</button>
+          <button type="button" data-filter="love">亲密关系</button>
+          <button type="button" data-filter="social">人情世故</button>
+          <button type="button" data-filter="women">女性成长</button>
+        </div>
+
+        <article class="book" data-tags="social">
+          <div class="cover-box">
+            <div class="css-cover" role="img" aria-label="《别太老实也别太诈》暂无封面图占位">
+              <div class="cc-badge">暂无封面图</div>
+              <div class="cc-title">别太老实<br />也别太诈</div>
+              <div class="cc-bottom">宋师道 著<br />台海出版社</div>
+            </div>
+            <p class="cover-cap">这一版的封面图暂未找到，这里只放占位，不是真实封面。</p>
+          </div>
+          <div class="book-body">
+            <span class="rank">第 1 本 · 最像原书</span>
+            <h3>《别太老实也别太诈》</h3>
+            <div class="book-meta">作者 <b>宋师道</b> · 出版社 <b>台海出版社</b></div>
+            <span class="match">对应原书：整本，尤其第三篇职场跃迁、第四篇礼术人脉</span>
+            <p>和你那本几乎一个路子。专讲老实人不懂人情世故、不会包装自己、处处被欺负，要懂一点社会潜规则和处世技巧。原书里“太老实怎么改变”“大家不说但需要知道的潜规则”这几节想讲的，这本书是成体系地讲完。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>全书围着一个问题转：老实人为什么总吃亏，又该怎么在不学坏的前提下补上处世这一课。内容大致分三块：一是看清吃亏的根源，老实人输在不懂拒绝、不会表达、怕得罪人；二是补人情世故，怎么说话、怎么送礼回礼、怎么在饭局和职场里不露怯；三是懂一点潜规则，哪些话不能当真、哪些忙不能乱帮、哪些底线要提前亮出来。写法和原书一样是短章节、给结论、配例子，读起来不费劲。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第一篇第十节</b>“太老实，怎么改变？”——这本书整本就是这一节的展开版。</li>
+                  <li><b>第一篇第八节</b>“有哪些大家不说，但需要知道的潜规则？”——潜规则部分逐条对应。</li>
+                  <li><b>第三篇第四节</b>“如何在职场上保护自己？”、<b>第四篇第六节</b>“送礼有哪些讲究”——职场自保和送礼部分都能对上。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：题材、口吻、读者对象几乎完全一致，都是写给想改变的老实人。不像：它是正规出版社出的完整专著，章节之间有逻辑，不是把网帖拼起来，同一件事不会前后重复出现两次。</div>
+              <div class="d-row"><b class="d-label">不适合谁</b>已经在社会上摸爬滚打很多年、只想要系统心理学或管理学理论的人，这本会显得浅，它胜在对症和好读。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>只想买一本、最接近原书体验的人，先买这本。</p>
+            <a class="buy-link" href="https://e.dangdang.com/touch/products/1900553619.html" target="_blank" rel="noopener">打开购买页 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">当当电子书</span>
+          </div>
+        </article>
+
+        <article class="book" data-tags="women social love">
+          <div class="cover-box">
+            <img src="assets/book2.jpg" alt="《女人不能太单纯》封面：心智成熟，才能少走弯路，中国华侨出版社" />
+          </div>
+          <div class="book-body">
+            <span class="rank">第 2 本</span>
+            <h3>《女人不能太单纯》</h3>
+            <div class="book-meta">作者 <b>胡南</b> · 出版社 <b>中国华侨出版社</b> · 副题：心智成熟，才能少走弯路（作者、出版社、副题均见左图封面）</div>
+            <span class="match">对应原书：第二篇亲密关系 + 第三篇职场跃迁</span>
+            <p>专为女人写的一本。从日常生活、人际交往、职场和婚姻爱情四个方面，讲怎么保护自己、懂人情世故、扩大人脉。封面上那句“害人之心不可有，防人之心不可无”，就是全书的基调：不是教人使坏，是教人别再吃单纯的亏。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>按封面和公开介绍，它分四个场景展开：日常生活里怎么不被占便宜、不乱掏心窝子；人际交往里怎么识人、怎么留分寸；职场里怎么应对同事关系和上下级关系，不做那个最卖力又最不落好的人；婚姻爱情里怎么保持清醒，不因为单纯在感情里一再受伤。核心词是“心智成熟”——单纯不是美德，不设防才是问题。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第二篇第一节</b>“什么样的女人比较有魅力？”、<b>第三节</b>“女生怎样避免恋爱脑？”——婚姻爱情部分对应。</li>
+                  <li><b>第三篇第二节</b>“和同事相处最忌讳什么？”、<b>第六节</b>“如何跟同事相处？”——职场相处部分对应。</li>
+                  <li><b>第一篇第五节</b>“有哪些人际方面的小技巧可以保护自己？”——自我保护这条线整篇对应。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：同为女性读者、同为处世加婚恋的合编结构。不像：原书更偏“心法和话术”，这本更偏“分寸和自保”，攻击性弱一些，送人也不尴尬。</div>
+              <div class="d-row"><b class="d-label">购买提醒</b>本站给的是书籍推荐页链接，先在推荐页确认版本信息，再去当当、京东按书名和作者“胡南”下单，避免买到同名书。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>想找一本女性视角、职场情场都覆盖的，选这本。</p>
+            <a class="buy-link" href="https://www.yjbys.com/lizhi/shuji/847018.html" target="_blank" rel="noopener">打开书籍推荐页 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">应届毕业生网 · 书籍推荐页</span>
+          </div>
+        </article>
+
+        <article class="book" data-tags="social">
+          <div class="cover-box">
+            <div class="css-cover" role="img" aria-label="《真希望我20几岁就懂的人情世故》暂无封面图占位">
+              <div class="cc-badge">暂无封面图</div>
+              <div class="cc-title">真希望我 20 几岁<br />就懂的人情世故</div>
+              <div class="cc-bottom">当当处世类榜单在列</div>
+            </div>
+            <p class="cover-cap">这本书的链接是当当处世类榜单页，没有单独的封面图，这里只放占位，不是真实封面。</p>
+          </div>
+          <div class="book-body">
+            <span class="rank">第 3 本</span>
+            <h3>《真希望我 20 几岁就懂的人情世故》</h3>
+            <div class="book-meta">出处 <b>当当处世类榜单</b> · 主题：年轻人的人情世故入门</div>
+            <span class="match">对应原书：第四篇礼术人脉 + 第一篇里的 18 个人情世故</span>
+            <p>书名就对口，就是给年轻人补人情世故这一课的。原书第 6 页那 18 条——凡事多用脑子、遇事不要急于下论断、逢人只说三分话——这类内容，这本书是整本展开讲的，在当当处世类榜里能查到。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>定位非常明确：写给刚进社会、20 几岁、人情世故欠账最多的人。内容就是把老一辈口口相传的处世规矩系统讲一遍：说话的分寸、办事的顺序、求人帮忙的规矩、饭局座次和敬酒、送礼的时机和价位、和领导同事相处的边界。它不讲成功学，只讲“别因为不懂规矩吃哑巴亏”。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第一篇第二节</b>“为人处世中非常有用的 18 个人情世故”——整节就是这本书的浓缩目录。</li>
+                  <li><b>第四篇第一节</b>“如何练就察言观色的能力？”、<b>第五节</b>“商务场合的敬酒话术”、<b>第六节</b>“送礼有哪些讲究”——礼术人脉整篇对应。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：主题词完全重合，都是“人情世故”四个字。不像：原书里人情世故只占一节，这本是整本专讲这一件事，深度和案例都多得多；反过来，它不碰婚恋和强者心态，想补那两块要看别的书。</div>
+              <div class="d-row"><b class="d-label">购买提醒</b>本站链接是当当处世类榜单页，进页面后按完整书名搜索下单；这类书名相近的书很多，认准全名《真希望我 20 几岁就懂的人情世故》再付款。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>觉得自己最缺的就是人情世故这一块的人。</p>
+            <a class="buy-link" href="https://e.dangdang.com/list-CSX-price-0-7.html" target="_blank" rel="noopener">打开当当处世类榜 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">当当电子书 · 处世类榜单页</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="group-b">
+        <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">第二组 · 分篇对应的精读版</h2></div>
+        <p class="sec-desc">这 4 本质量更高，不是一节一个问答拼出来的，而是每一本把原书的一篇讲透。</p>
+
+        <article class="book" data-tags="kernel">
+          <div class="cover-box">
+            <img src="assets/book4.jpg" alt="《认知觉醒》封面：开启自我改变的原动力，周岭著，人民邮电出版社" />
+          </div>
+          <div class="book-body">
+            <span class="rank">第 4 本 · 最值得看</span>
+            <h3>《认知觉醒》</h3>
+            <div class="book-meta">作者 <b>周岭</b> · 出版社 <b>人民邮电出版社</b> · 副题：开启自我改变的原动力</div>
+            <span class="match">对应原书：第一篇内核觉醒</span>
+            <p>讲摆脱焦虑、看清自己、提升自控力和行动力。7 大底层概念、20 个成长关键词，从大脑构造、潜意识、元认知讲到刻意练习和深度学习。是这一类书里口碑最好的一本，原书第一篇想讲的“强者心态、重塑自我”，这本书讲得最扎实。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>全书分两大块。前半本讲“看清自己”：大脑有本能脑、情绪脑、理智脑三重结构，人的焦虑、拖延、刷手机停不下来，都是三重脑打架的结果；再讲潜意识和元认知——能跳出来观察自己怎么想，才算真正开始改变。后半本讲“动手去做”：耐心、专注、学习、行动、情绪五个维度的具体练法，包括刻意练习、深度学习、关联和反馈。它不给口号，每个概念后面都落到可执行的方法上。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第一篇第一节</b>“如何从底层杀出？”、<b>第九节</b>“让自己变强的建议有哪些？”——变强的方法论在这里有完整版。</li>
+                  <li><b>第一篇第四节</b>“为什么说永远也不要考验人性？”——这本从大脑结构解释人性为什么经不起考验，比原书只给结论深得多。</li>
+                  <li><b>第一篇第七节</b>“长大以后，你必须要明白哪些事”——元认知一章基本就是这一节的升级版。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：都在回答“普通人怎么变强”这个总问题。不像：原书给的是问答和结论，这本给的是原理和训练方法；原书一节 3 到 5 页看完，这本需要慢慢读、做笔记，读完的收获也不是一个量级。</div>
+              <div class="d-row"><b class="d-label">不适合谁</b>只想快速翻几条处世技巧、马上拿去用的人会嫌它慢；它解决的是底层认知，不解决饭局上具体说什么话。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>只买一本真正值得看的，就是这本。</p>
+            <a class="buy-link" href="https://read.douban.com/ebook/424126699/?dcs=tag-buylink&dcm=douban&dct=35193035" target="_blank" rel="noopener">打开豆瓣阅读 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">豆瓣阅读 · 电子书页</span>
+          </div>
+        </article>
+
+        <article class="book" data-tags="women kernel">
+          <div class="cover-box">
+            <img src="assets/book5.jpg" alt="《认知重构》封面：晏凌羊著，不焦虑、不内卷、拥有平凡的勇气，化学工业出版社" />
+          </div>
+          <div class="book-body">
+            <span class="rank">第 5 本</span>
+            <h3>《认知重构》</h3>
+            <div class="book-meta">作者 <b>晏凌羊</b> · 出版社 <b>化学工业出版社</b> · 副题：用清醒的思考，重塑你的人生秩序（作者、出版社、副题均见左图封面）</div>
+            <span class="match">对应原书：女性成长这条线 + 第一篇内核觉醒</span>
+            <p>专讲女性在家庭、职业、情感、自我认知里怎么突围，视角和原书第二篇很像，但不是教技巧，而是帮人把认知框架重新搭一遍：不焦虑、不内卷、拥有平凡的勇气。当世界充满噪音，唯有重构认知，才能活出清醒、自由与力量。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>作者晏凌羊是知名女性写作者，这本书是她把多年文章和思考收拢成的一套认知框架：家庭里怎么不当那个无限付出的人，职业里怎么看待内卷和比较，情感里怎么分辨爱和依赖，自我认知里怎么接受平凡又不躺平。它和原书最大的不同是不给“心法”和“话术”，而是先帮你把判断标准换掉——标准对了，很多具体问题自己就有答案了。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第一篇第七节</b>“长大以后，你必须要明白哪些事”——女性视角的明白事，这本讲得最透。</li>
+                  <li><b>第二篇第二节</b>“谈恋爱最好的心态是什么？”——情感部分的底层心态与这本一致，但这本不教拿捏，只讲清醒。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：读者对象和关切的问题一致，都是女性怎么活得清醒。不像：原书偏术，这本偏道；原书读完想立刻去用，这本读完是先安静想一想。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>想要女性视角、又不想看纯话术的人。</p>
+            <a class="buy-link" href="http://e.dangdang.com/products/1901391493.html" target="_blank" rel="noopener">打开当当云阅读 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">当当云阅读 · 电子书页</span>
+          </div>
+        </article>
+
+        <article class="book" data-tags="love women">
+          <div class="cover-box">
+            <img src="assets/book6.jpg" alt="《别在该动脑子的时候动感情》同名书封面：黄色封面，夜晚公园长椅，吉林文史出版社" />
+            <p class="cover-cap">封面为同名书的常用版式。</p>
+          </div>
+          <div class="book-body">
+            <span class="rank">第 6 本</span>
+            <h3>《别在该动脑子的时候动感情》</h3>
+            <div class="book-meta">作者 <b>杨珈珈</b></div>
+            <span class="match">对应原书：第二篇亲密关系</span>
+            <p>给女生的婚恋清醒指南，核心就一句：拒绝恋爱脑。讲择偶、妈宝男、婆媳、夫妻吵架怎么处理——原书第二篇“女生怎样避免恋爱脑”“谈恋爱最好的心态是什么”，这本书是一整本的展开版。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>按人生阶段往下走：恋爱前怎么择偶、怎么识别妈宝男这类高风险对象；恋爱中怎么保持自己的节奏，不因为一段关系丢了工作、朋友和判断力；进入婚姻后婆媳怎么处、夫妻吵架怎么吵才不伤根本。它的立场很鲜明：感情里先动脑子再动心，感动自己式的付出最不值钱。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第二篇第三节</b>“女生怎样避免恋爱脑？”——这一节就是整本书的主题。</li>
+                  <li><b>第二篇第二节</b>“谈恋爱最好的心态是什么？”、<b>第五节</b>“怎样的恋爱才能让两个人都舒服？”——心态和相处部分对应。</li>
+                  <li><b>第二篇第四节</b>“拿捏男人的恋爱心法”——话题相同但立场相反：原书教拿捏，这本教别把力气花在拿捏上。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：问题清单几乎一一对应，都是女生在感情里真实会遇到的坑。不像：这本有完整的婚后部分（婆媳、夫妻沟通），原书第二篇只写到恋爱阶段。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>在感情里容易上头、事后又后悔的人。</p>
+            <a class="buy-link" href="https://www.kingstone.com.tw/basic/2015440621676/" target="_blank" rel="noopener">打开金石堂书页 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">金石堂 · 书籍页</span>
+          </div>
+        </article>
+
+        <article class="book" data-tags="love women">
+          <div class="cover-box">
+            <img src="assets/book7.jpg" alt="《别再说我恋爱脑：亲密关系、金钱与自我》封面：孙能能著，九州出版社" />
+          </div>
+          <div class="book-body">
+            <span class="rank">第 7 本</span>
+            <h3>《别再说我恋爱脑：亲密关系、金钱与自我》</h3>
+            <div class="book-meta">作者 <b>孙能能</b> · 出版社 <b>九州出版社</b> · 定价 <b>52 元</b></div>
+            <span class="match">对应原书：第二篇亲密关系</span>
+            <p>讲亲密关系里的迷茫、自卑、患得患失，怎么在爱、金钱和自我之间拿回主导权。作者是高校心理咨询师，这是他的首部作品，写的是建立爱情、生活中的安全感，维护高质量亲密关系的方法。</p>
+            <div class="detail">
+              <div class="d-row"><b class="d-label">详细讲什么</b>副标题把内容说全了：亲密关系、金钱与自我。三个很少被放在一起讲的话题：关系里为什么会患得患失、安全感到底从哪来；钱在亲密关系里怎么谈才不伤感情、经济主导权为什么重要；以及最根本的一条——先有完整的自我，再谈高质量的关系。作者是高校心理咨询师，写法偏心理咨询视角，有概念、有案例，不是鸡汤口号。</div>
+              <div class="d-row"><b class="d-label">对应原书哪几节</b>
+                <ul>
+                  <li><b>第二篇第三节</b>“女生怎样避免恋爱脑？”——同一个问题，这本从心理机制上解释恋爱脑是怎么形成的。</li>
+                  <li><b>第二篇第五节</b>“怎样的恋爱才能让两个人都舒服？”——高质量亲密关系部分正面对上这一节。</li>
+                </ul>
+              </div>
+              <div class="d-row"><b class="d-label">像在哪 · 不像在哪</b>像：都盯着“恋爱脑”这个词做文章。不像：第 6 本偏实战提醒，这本偏心理拆解；想先搞懂自己为什么会这样，读这本，想直接看怎么办，读第 6 本。两本是互补关系，不冲突。</div>
+              <div class="d-row"><b class="d-label">版本信息</b>九州出版社，定价 52 元（见苏宁商品页）。本站链接是苏宁易购图书商品页，也可以拿书名加作者“孙能能”去当当、京东比价。</div>
+            </div>
+            <p class="fit"><b>适合谁：</b>在关系里总觉得自己吃亏、又说不清亏在哪的人。</p>
+            <a class="buy-link" href="https://product.suning.com/0071486797/12427478454.html" target="_blank" rel="noopener">打开苏宁图书页 <span aria-hidden="true">↗</span></a>
+            <span class="buy-src">苏宁易购 · 图书商品页</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="glance">
+        <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title">7 本一览：对应篇目、类型、推荐度</h2></div>
+        <p class="sec-desc">一张表看完 7 本的定位。推荐度是按“和原书的对应程度 + 书本身质量”综合给的，不是销量排名。</p>
+        <div class="glance-list">
+          <div class="glance-row"><div class="g-name">第 1 本《别太老实也别太诈》<small>宋师道 · 台海出版社</small></div><div class="g-mid">对应<b>整本</b>，重点第三篇、第四篇 · 类型：处世合编 · 和原书相似度最高</div><div class="g-star">推荐 ★★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 2 本《女人不能太单纯》<small>胡南 · 中国华侨出版社</small></div><div class="g-mid">对应<b>第二篇 + 第三篇</b> · 类型：女性处世 · 职场情场都覆盖</div><div class="g-star">推荐 ★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 3 本《真希望我 20 几岁就懂的人情世故》<small>当当处世类榜单在列</small></div><div class="g-mid">对应<b>第四篇 + 第一篇第二节</b> · 类型：人情世故专讲 · 年轻人入门</div><div class="g-star">推荐 ★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 4 本《认知觉醒》<small>周岭 · 人民邮电出版社</small></div><div class="g-mid">对应<b>第一篇</b> · 类型：认知方法论 · 7 本里质量最高的一本</div><div class="g-star">推荐 ★★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 5 本《认知重构》<small>晏凌羊 · 化学工业出版社</small></div><div class="g-mid">对应<b>女性成长线 + 第一篇</b> · 类型：女性认知 · 偏思考不偏话术</div><div class="g-star">推荐 ★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 6 本《别在该动脑子的时候动感情》<small>杨珈珈</small></div><div class="g-mid">对应<b>第二篇</b> · 类型：婚恋实战 · 从择偶讲到婚后</div><div class="g-star">推荐 ★★★★</div></div>
+          <div class="glance-row"><div class="g-name">第 7 本《别再说我恋爱脑》<small>孙能能 · 九州出版社 · 定价 52 元</small></div><div class="g-mid">对应<b>第二篇</b> · 类型：心理视角 · 讲亲密关系、金钱与自我</div><div class="g-star">推荐 ★★★★</div></div>
+        </div>
+      </section>
+
+      <section id="route">
+        <div class="sec-head"><span class="sec-no">08</span><h2 class="sec-title">阅读路线：三种买法，按预算和目的选</h2></div>
+        <p class="sec-desc">不用 7 本全买。按你想解决的问题选一条路线就行。</p>
+        <div class="route-grid">
+          <div class="route">
+            <div class="r-label">买法一 · 只买 1 本</div>
+            <h3>先解决最急的一块</h3>
+            <ol>
+              <li>想要原书同款体验 → 第 1 本《别太老实也别太诈》</li>
+              <li>想要真正提升认知 → 第 4 本《认知觉醒》</li>
+              <li>只卡在感情问题上 → 第 6 本《别在该动脑子的时候动感情》</li>
+            </ol>
+            <p>三选一，不要贪多。一本读透，比七本翻个目录有用。</p>
+          </div>
+          <div class="route">
+            <div class="r-label">买法二 · 买 3 本组合</div>
+            <h3>原书四篇全覆盖</h3>
+            <ol>
+              <li>第 4 本《认知觉醒》补第一篇内核觉醒</li>
+              <li>第 1 本《别太老实也别太诈》补第三篇职场 + 第四篇人脉</li>
+              <li>第 6 本《别在该动脑子的时候动感情》补第二篇亲密关系</li>
+            </ol>
+            <p>阅读顺序就按 4 → 1 → 6：先建认知，再学处世，最后处理感情。</p>
+          </div>
+          <div class="route">
+            <div class="r-label">买法三 · 7 本全读</div>
+            <h3>按这个顺序读不重复</h3>
+            <ol>
+              <li>先读第 4 本打底，再读第 5 本换女性视角看同一件事</li>
+              <li>接着第 1 本、第 3 本连着读，处世和人情世故一次补齐</li>
+              <li>第 2 本放中间调剂，最后第 6 本、第 7 本连着读完婚恋部分</li>
+            </ol>
+            <p>第 6 本和第 7 本话题重合度最高，连着读正好能对比：一个讲怎么办，一个讲为什么。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pick">
+        <div class="sec-head"><span class="sec-no">09</span><h2 class="sec-title">怎么选：只买一本买哪本</h2></div>
+        <p class="sec-desc">两个买法，看你想要哪种。</p>
+        <div class="pick-grid">
+          <div class="pick">
+            <div class="pick-label">要最像原书的</div>
+            <h3>买第 1 本《别太老实也别太诈》</h3>
+            <p>老实人、人情世故、潜规则，一本全包，和你拍的那本路子最接近，读起来也最对味。</p>
+          </div>
+          <div class="pick hot">
+            <div class="pick-label">要真正值得看的</div>
+            <h3>买第 4 本《认知觉醒》</h3>
+            <p>周岭著，人民邮电出版社。这类书里口碑最好的一本，讲清认知、目标、路径和执行，不靠拼凑问答。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title">常见问题</h2></div>
+        <p class="sec-desc">买之前最容易纠结的几个问题，一次说清。</p>
+        <div class="faq-list">
+          <div class="faq"><h3>你拍的原书到底叫什么名字，能买到同款吗？</h3><p>光凭目录和内页定不了确切书名。这类合编本通常没有正规出版社署名，多走课程、社群、电商渠道，同款基本买不到。所以本站的思路是找正规出版、内容对应的替代书，而不是找原书。</p></div>
+          <div class="faq"><h3>第 1 本和第 3 本为什么没有封面图？</h3><p>这两本没有找到可靠的真实封面图，本站用明确标注的占位框代替，不拿别的书的封面充数。下单时认准书名、作者和出版社核对即可：第 1 本认“宋师道、台海出版社”，第 3 本认完整书名。</p></div>
+          <div class="faq"><h3>第 6 本和第 7 本都是讲恋爱脑，买一本还是两本都买？</h3><p>买一本就够入门：第 6 本偏实战，讲择偶、婆媳、吵架的具体处理；第 7 本偏心理，讲患得患失背后的机制，还多了金钱与自我这条线。想先解决眼前问题买第 6 本，想搞懂自己买第 7 本。</p></div>
+          <div class="faq"><h3>男生能看这 7 本吗？</h3><p>能。第 1、3、4 本本来就是不分性别的处世和认知书；第 2、5、6、7 本是女性视角，但讲的识人、防坑、关系经营，男生换个视角看反而更容易看清自己在关系里的位置。</p></div>
+          <div class="faq"><h3>电子书还是纸书？</h3><p>第 1、3、4、5 本本站给的都是电子书平台链接（当当、豆瓣阅读），买了马上能看；第 2、6、7 本给的是图书页，可按页面信息去电商买纸书。处世类建议买纸书，方便翻目录对照原书章节；认知类电子书做笔记更方便。</p></div>
+        </div>
+      </section>
+
+      <section id="github">
+        <div class="sec-head"><span class="sec-no">11</span><h2 class="sec-title">GitHub 公开版</h2></div>
+        <p class="sec-desc">这个站已经同步发布到 GitHub Pages，手机、电脑打开同一个链接就是这一版详细内容。</p>
+        <div class="gh-box">
+          <h3>公开链接</h3>
+          <p>网址：homehandgq-dotcom.github.io/similar-books/ —— 仓库在 GitHub 账号 homehandgq-dotcom 的 homehandgq-dotcom.github.io 仓库里，similar-books 文件夹就是本站全部文件（index.html 加 assets 图片）。</p>
+          <div class="gh-links">
+            <a href="https://homehandgq-dotcom.github.io/similar-books/" target="_blank" rel="noopener">打开 GitHub Pages 版 ↗</a>
+            <a href="https://github.com/homehandgq-dotcom/homehandgq-dotcom.github.io/tree/main/similar-books" target="_blank" rel="noopener">打开 GitHub 仓库文件夹 ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        书目与链接来自当当、豆瓣阅读、金石堂、苏宁等公开书籍页面；原书照片为你本人拍摄的目录与内页。价格与库存以各平台页面为准。
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('menuBtn');
+        var drawer = document.getElementById('drawer');
+        var scrim = document.getElementById('scrim');
+        function setMenu(open) {
+          drawer.classList.toggle('show', open);
+          scrim.classList.toggle('show', open);
+          btn.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? '关闭目录' : '打开目录');
+          drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
+        var isOpen = false;
+        btn.addEventListener('click', function () { isOpen = !isOpen; setMenu(isOpen); });
+        scrim.addEventListener('click', function () { isOpen = false; setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isOpen) { isOpen = false; setMenu(false); }
+        });
+        var links = drawer.querySelectorAll('nav a');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () { isOpen = false; setMenu(false); });
+        }
+
+        var filterBtns = document.querySelectorAll('.filters button');
+        var books = document.querySelectorAll('.book');
+        for (var j = 0; j < filterBtns.length; j++) {
+          filterBtns[j].addEventListener('click', function () {
+            for (var k = 0; k < filterBtns.length; k++) filterBtns[k].classList.remove('active');
+            this.classList.add('active');
+            var f = this.getAttribute('data-filter');
+            for (var m = 0; m < books.length; m++) {
+              var tags = (books[m].getAttribute('data-tags') || '').split(' ');
+              var show = (f === 'all') || tags.indexOf(f) !== -1;
+              books[m].classList.toggle('hidden', !show);
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
