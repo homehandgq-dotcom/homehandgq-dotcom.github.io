@@ -124,6 +124,27 @@ ol.steps b{color:var(--green)}
 .biz-banner h2{color:#fff;font-size:26px;margin:0 0 6px}
 .biz-banner p{color:#e6efe9;font-size:16.5px;margin:0;line-height:1.7}
 .biz-fee{margin:16px 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-size:16.5px;font-weight:700;color:var(--green);text-align:right}
+.lightbox-layout{display:grid;gap:20px;align-items:start}
+@media(min-width:760px){.lightbox-layout{grid-template-columns:330px 1fr}}
+.lightbox{border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0b6fd6 0%,#eaf6ff 18%,#ffffff 58%,#eaf6ff 82%,#0b57b7 100%);border:1px solid #9ec9ef;box-shadow:0 10px 28px rgba(11,87,183,.18);text-align:center;padding:22px 18px 0}
+.lightbox .lb-brand{font-size:13px;font-weight:800;letter-spacing:.12em;color:#0b57b7;margin:0}
+.lightbox .lb-brand b{display:block;font-size:17px;color:#123a6b;letter-spacing:.06em;margin-top:2px}
+.lightbox .lb-free{font-size:64px;line-height:1.05;font-weight:900;color:#e42313;margin:14px 0 2px;letter-spacing:.02em}
+.lightbox .lb-free-sub{font-size:22px;font-weight:800;color:#e42313;margin:0;letter-spacing:.28em}
+.lightbox .lb-ai{font-size:31px;line-height:1.3;font-weight:900;color:#123a6b;margin:16px 0 0}
+.lightbox .lb-pill{display:inline-block;margin-top:12px;background:#0b57b7;color:#fff;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;line-height:1.4}
+.lightbox .lb-pill b{font-size:24px;color:#ffd83d;vertical-align:-2px}
+.lightbox .lb-points{list-style:none;margin:16px auto 0;padding:0;display:grid;gap:7px;max-width:220px;text-align:left}
+.lightbox .lb-points li{font-size:17px;font-weight:700;color:#123a6b}
+.lightbox .lb-points li::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#0b57b7;color:#fff;font-size:14px;margin-right:9px;vertical-align:2px}
+.lightbox .lb-arrow{margin:18px -18px 0;background:#e42313;color:#fff;padding:14px 12px 12px}
+.lightbox .lb-arrow .arr{font-size:40px;line-height:1;font-weight:900;display:block}
+.lightbox .lb-arrow b{font-size:22px;letter-spacing:.08em}
+.lightbox .lb-arrow span{display:block;font-size:14.5px;margin-top:2px}
+.lightbox .lb-foot{background:#0b57b7;color:#fff;margin:0 -18px;padding:13px 14px 16px}
+.lightbox .lb-foot p{margin:0;font-size:14.5px;line-height:1.6}
+.lightbox .lb-foot .tel{font-size:21px;font-weight:800;color:#fff;text-decoration:none}
+.lightbox-cap{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 0}
 footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 34px;font-size:15px;color:var(--muted)}
 footer p{margin:6px 0}
 </style>
@@ -148,7 +169,7 @@ footer p{margin:6px 0}
     <a href="#website">业务三 · 网站制作</a>
     <a href="#flyer">业务四 · 传单印刷制作</a>
     <a href="#biz5">业务五 · Groupon 团购平台</a>
-    <a href="#plan">分阶段推进</a>
+    <a href="#biz6">业务六 · 引流广告制作</a>
     <a href="#fees">服务费用</a>
     <a href="#confirm">请店里确认的事项</a>
   </nav>
@@ -168,7 +189,6 @@ footer p{margin:6px 0}
     </div>
     <div class="cta-row">
       <a class="btn primary" href="#items">看逐项改善建议</a>
-      <a class="btn" href="#plan">看分阶段推进</a>
     </div>
   </div>
 
@@ -384,6 +404,16 @@ footer p{margin:6px 0}
   <section id="website">
     <h2>业务三 · 网站制作</h2>
     <p class="lead">给店里做一个正式的网站，就是已经做好的这个次卡销售站。这一节把这个网站做了什么一次讲清：五个项目带图展示、用新定位说法介绍，低价单项明码标价，＄98 五项体验有专门的入口，电话预约和地图导航都做齐了；网站上还专门留了推次卡的地方——次卡就是这个网站主要卖的东西。客人从谷歌搜到、从商家页点进来、或者朋友转来，先在网站上看懂项目、看清价格，再打电话预约或者导航到店。</p>
+    <h3 class="subh">网站上的项目介绍，就用大白话写</h3>
+    <p class="lead">下面这五段，就是网站上直接给客人看的项目介绍写法。客人不用懂技术名词，一看就知道每一项是干什么的、做起来是什么感觉。说法只讲感受和放松，不写治疗功效。</p>
+    <ul class="plain-list">
+      <li><b>补阳气（太赫兹单部位调理）</b> —— 哪里觉得凉、觉得紧，就对着那个部位照一照，温温热热的，像晒太阳一样舒服。</li>
+      <li><b>放松调养SPA（古方中药纳米太空仓）</b> —— 整个人躺进仓里，热乎乎地出汗排湿气，出来一身轻松，像刚泡完热水澡。</li>
+      <li><b>腰肩颈放松（AI智能经络仪）</b> —— 对着肩颈腰背这些容易酸容易紧的地方，做完松快不少，适合天天对着电脑手机的人。</li>
+      <li><b>大自然吸氧气（AI生命氢调理）</b> —— 安安静静躺着休息，把呼吸放慢，整个人沉下来，适合想放空一会儿的人。</li>
+      <li><b>同频共振（AI细胞同频共振）</b> —— 坐着或躺着什么都不用做，闭眼休息就行，适合想安静养神的人。</li>
+    </ul>
+    <h3 class="subh">网站具体做了什么</h3>
     <ul class="plain-list">
       <li><b>五个项目带图展示，用新定位说法</b> —— 五个项目在网站上一个一个摆出来，每一项都配了图，客人先看到样子，再看介绍。介绍全部用业务一这套新定位说法：太赫兹单部位调理按「补阳气」讲，古方中药纳米太空仓按「放松调养 SPA」讲，AI智能经络仪按「腰肩颈放松」讲，AI生命氢调理按「大自然吸氧气」讲，AI细胞同频共振治疗就讲坐着完成的科技养生体验。讲感受、讲过程，不讲治疗方面的话，和店里的说明卡、谷歌商家页、传单上写的都一样，客人不管在哪看到，说法都对得上。</li>
       <li><b>低价单项明码标价</b> —— 五个项目的单项价格直接写在网站上，明码标价，客人不用到店问价：补阳气 ＄38、大自然吸氧气 ＄38、同频共振 ＄58、腰肩颈放松 ＄58、放松调养 SPA ＄68。都是几十美元一档的低价，客人看着价格就能先选好想做哪一项，决定做得快。</li>
@@ -467,42 +497,52 @@ footer p{margin:6px 0}
     <p class="biz-fee">业务五交付费用 200 美元</p>
   </section>
 
-  <section id="plan">
-    <h2>分阶段推进</h2>
-    <p class="lead">不用一次全改完。按下面的顺序慢慢来，每一步做完，店里的样子就清楚一点。</p>
-    <div class="phases">
-      <div class="phase">
-        <h3>第一阶段 · 先把五项讲清楚</h3>
-        <ul>
-          <li>五项各做一页说明卡：是什么、怎么做、什么感受、多少钱，摆在设备旁边和门口，定位语统一用大自然吸氧气、补阳气、放松调养 SPA、腰肩颈放松。</li>
-          <li>价目表补上加项和组合的位置，价格由店里定好再印。</li>
-          <li>谷歌商家页按上面「谷歌商家页整改」一节认领完善：店名、地址、电话统一，营业时间确认后填写，五项列为服务项目、＄98 套餐单独列，实拍照片和预约入口补齐。</li>
-        </ul>
+  <div class="biz-banner" id="biz6">
+    <h2>业务六 · 引流广告制作</h2>
+    <p>给店里做一块引流用的灯箱广告，照商场里现在那种竖版灯箱的样子来做，立在人流过道和扶梯口。这块广告只管一件事：把路过的人引到店门口。进店之后，再接 ＄98 五项体验和次卡。</p>
+  </div>
+
+  <section id="lightbox">
+    <h2>竖版灯箱：免费体验把人引到店门口</h2>
+    <p class="lead">灯箱的样子和上面的话都按现场那种竖版灯箱来定：远远先看见「免费」两个大字，走近了看清检测只要 8 分钟，再往下就是箭头指路、下楼即到，电话和地址都留在上面，客人不用问人就能自己找过来。</p>
+    <div class="lightbox-layout">
+      <div>
+        <div class="lightbox" aria-label="引流灯箱广告样子示意">
+          <p class="lb-brand">ANTI-AGING DR.<b>盗龄医生</b></p>
+          <p class="lb-free">免费</p>
+          <p class="lb-free-sub">体验</p>
+          <p class="lb-ai">AI 全身<br>健康检测</p>
+          <p class="lb-pill"><b>8 分钟</b>　看见自己的健康状态</p>
+          <ul class="lb-points">
+            <li>专业指导</li>
+            <li>全面检测</li>
+            <li>无创安全</li>
+          </ul>
+          <div class="lb-arrow">
+            <span class="arr">↓</span>
+            <b>下楼即到</b>
+            <span>跟着箭头走，下楼就到店门口</span>
+          </div>
+          <div class="lb-foot">
+            <p><a class="tel" href="tel:9299903255">929-990-3255</a><br>Queens Crossing 一楼<br>136-17 39th Ave #GB-3, Flushing, NY 11354</p>
+          </div>
+        </div>
+        <p class="lightbox-cap">灯箱成品样子示意：竖版，内容以上面这块为准</p>
       </div>
-      <div class="phase">
-        <h3>第二阶段 · 把 ＄98 套餐和次卡跑顺</h3>
-        <ul>
-          <li>按建议的五站顺序接待，工作人员排班和时段跟着顺序走。</li>
-          <li>体验小卡用起来：每位客人的喜好留在店里，下次到店接着聊。</li>
-          <li>太空仓放松调养 SPA 的可约时段提前排好，客人不用等。</li>
-          <li>次卡价格由店里定好后上价目表：先上腰肩颈放松和补阳气两张卡，三次、五次、十次三档，共用、转赠和有效期规则一起写清。</li>
-          <li>体验完的介绍方式统一：先问感受，离店前只推一张对应的入门次卡。</li>
-          <li>谷歌商家页的评价回复和问答维护，排成固定的小习惯做起来。</li>
-        </ul>
-      </div>
-      <div class="phase">
-        <h3>第三阶段 · 让客人带客人来</h3>
-        <ul>
-          <li>Groupon 由店方提交商家申请、开通 Merchant Center，活动文案和图片协助备好，团购价和佣金签约谈定、活动过审后上线，细则和可约时段提前定好。</li>
-          <li>双人同行安排定下来，写进价目表和立牌。</li>
-          <li>次卡的家人共用和转赠用顺了，客人带家人朋友来用卡，介绍就自然发生了。</li>
-          <li>和商场里、周边的店互相放介绍卡，动线互相带。</li>
-          <li>微信和小红书按一项一期的节奏发，发店里真实的样子。</li>
-          <li>老客人的体验小卡定期翻一翻，到了天冷、节假日这样的节点，问候一句，提一句他上次最喜欢的那一项。</li>
+      <div>
+        <ul class="plain-list">
+          <li><b>立在哪里</b> —— 就立在商场人流最密的地方：一块放在人流过道边，一块放在扶梯口。逛街、吃饭、上下楼的人天天从这里过，站在这里，等于天天在人流里露脸。</li>
+          <li><b>主钩子就一个：免费体验</b> —— 灯箱上最大、最红的字就是「免费体验」。路过的人先被这两个字停住脚步，才会往下看后面写的是什么，钩子只放这一个，不往上堆别的优惠。</li>
+          <li><b>钩子下面接 AI 全身健康检测</b> —— 紧跟着写清：AI 全身健康检测，8 分钟，看见自己的健康状态。时间短、说法直白，路过的人一算，8 分钟不耽误事，愿意顺路下来看一眼。</li>
+          <li><b>再带三个点，让人放心下来</b> —— 检测下面带三个点：专业指导、全面检测、无创安全。话不多，就解决路过的人心里那三个犹豫：有没有人管、查得全不全、安不安全。</li>
+          <li><b>下面就是到店指引</b> —— 灯箱下半截只做指路：一个大箭头指着店的方向，旁边写「下楼即到」，再留店里电话 <a href="tel:9299903255">929-990-3255</a> 和地址——Queens Crossing 一楼，136-17 39th Ave #GB-3, Flushing, NY 11354。看见广告的人不用问路，跟着箭头下楼就到；想先确认的，直接打电话就行。</li>
+          <li><b>这块广告只管引到门口</b> —— 灯箱上不讲 ＄98 套餐怎么买、不讲次卡怎么办，那些都等客人进店再说。它只负责把路过的人从过道和扶梯口引到店门口，这一步做到，人进来，后面就接店里的 ＄98 五项体验，体验完再按感受接次卡，一步一步顺下来。</li>
         </ul>
       </div>
     </div>
+    <p class="biz-fee">业务六交付费用 150 美元（传单和门口引流广告的设计一起做，就这个价）</p>
   </section>
+
 
   <section id="fees">
     <h2>服务费用</h2>
@@ -513,8 +553,10 @@ footer p{margin:6px 0}
       <li><b>三、网站制作 …… 400 美元</b></li>
       <li><b>四、传单印刷制作 …… 按实际数量另报</b></li>
       <li><b>五、Groupon 团购平台 …… 200 美元</b></li>
-      <li><b>六、业绩提成 …… 营业额超过基准的部分按 15%</b></li>
+      <li><b>六、引流广告制作 …… 150 美元（传单和门口设计一起做）</b></li>
+      <li><b>七、业绩提成 …… 营业额超过基准的部分按 15%</b></li>
     </ul>
+    <p class="biz-fee">固定费用共计 1150 美元（传单印刷按实际数量另报，业绩提成另按超过基准部分的 15% 算）</p>
     <p class="lead" style="margin-top:14px">基准和结算方式，双方对账后确认：基准业绩按哪个时间段、用什么数字来核定，以及业绩提成按月结算还是按季结算，这些细节等双方坐下来对一次账、核对清楚之后再正式确认，确认的结果双方留底，之后按确认的口径执行。</p>
   </section>
 
