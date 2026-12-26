@@ -79,6 +79,47 @@ h2{font-size:23px;color:var(--green);margin:0 0 6px;font-family:"Songti SC","STS
 .check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .check-list li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16.5px}
 .check-list b{color:var(--green)}
+.subh{font-size:19.5px;color:var(--green);margin:22px 0 10px;font-family:"Songti SC","STSong","Noto Serif SC",serif}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:step}
+ol.steps>li{border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;font-size:16.5px;background:#fff;position:relative}
+ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:15px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.steps b{color:var(--green)}
+.flyer{border:2px solid var(--green);border-radius:20px;background:#fff;padding:26px 22px 20px;box-shadow:0 6px 24px rgba(23,69,44,.08)}
+.flyer-head{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:16px}
+.flyer-head .brandline{font-size:15px;color:var(--gold);font-weight:800;letter-spacing:.14em;margin:0}
+.flyer-head h3{font-size:30px;line-height:1.3;margin:8px 0 6px;color:var(--green);font-family:"Songti SC","STSong","Noto Serif SC",serif}
+.flyer-head .subtitle{font-size:17px;color:var(--ink);margin:0;font-weight:700}
+.flyer-head .note{font-size:14.5px;color:var(--muted);margin:4px 0 0}
+.flyer-hero{margin:18px 0 6px;text-align:center;background:var(--goldbg);border:1px solid #e8d48a;border-radius:14px;padding:16px 14px}
+.flyer-hero .big{font-size:21px;font-weight:800;color:var(--green);margin:0;line-height:1.5}
+.flyer-hero .big b{font-size:40px;color:#b3261e;vertical-align:-4px}
+.flyer-hero p{margin:6px 0 0;font-size:15.5px;color:var(--muted)}
+.flyer-items{list-style:none;margin:10px 0 0;padding:0}
+.flyer-items li{display:flex;align-items:baseline;gap:12px;padding:13px 2px;border-bottom:1px dashed var(--line)}
+.flyer-items li:last-child{border-bottom:none}
+.flyer-items .no{background:var(--green);color:#fff;font-weight:800;border-radius:9px;padding:1px 9px;font-size:15px;flex:0 0 auto}
+.flyer-items .nm{font-size:19px;font-weight:700;color:var(--ink);line-height:1.45}
+.flyer-items .say2{font-size:16px;color:var(--green2);font-weight:700;white-space:nowrap}
+.flyer-items .pr{margin-left:auto;text-align:right;white-space:nowrap;flex:0 0 auto}
+.flyer-items .pr b{font-size:24px;color:var(--gold)}
+.flyer-items .pr s{display:block;font-size:14.5px;color:var(--muted)}
+.flyer-card{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.flyer-card b{color:var(--green);font-size:17.5px}
+.flyer-card p{margin:4px 0 0;font-size:16px}
+.flyer-card-main{margin-top:14px;border:2px solid var(--gold);background:var(--goldbg);padding:16px 18px}
+.flyer-card-main b{font-size:19px}
+.flyer-98{text-align:center;font-size:14.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+.flyer-foot{margin-top:18px;border-top:2px solid var(--gold);padding-top:14px;text-align:center}
+.flyer-foot .addr{font-size:16.5px;font-weight:700;color:var(--ink);margin:0;line-height:1.6}
+.flyer-foot .addr a{color:var(--green);text-decoration:none}
+.flyer-foot .fine{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+@media(max-width:560px){
+  .flyer{padding:22px 16px 18px}
+  .flyer-head h3{font-size:26px}
+  .flyer-items li{flex-wrap:wrap;row-gap:2px}
+  .flyer-items .say2{white-space:normal}
+  .flyer-items .pr{margin-left:auto}
+}
 footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 34px;font-size:15px;color:var(--muted)}
 footer p{margin:6px 0}
 </style>
@@ -97,6 +138,7 @@ footer p{margin:6px 0}
     <a href="#items">逐项改善建议</a>
     <a href="#package">＄98 套餐怎么用好</a>
     <a href="#pricing">定价与次卡打法</a>
+    <a href="#flyer">新传单</a>
     <a href="#traffic">把客人带到店里</a>
     <a href="#groupon">Groupon 上架</a>
     <a href="#google">谷歌商家页整改</a>
@@ -286,6 +328,39 @@ footer p{margin:6px 0}
     </ul>
   </section>
 
+  <section id="flyer">
+    <h2>新传单</h2>
+    <p class="lead">按上面这套新定价和新说法定稿的新传单一页，成品就是下面这个样子，店里在这一页里就能直接看到。</p>
+    <div class="flyer">
+      <div class="flyer-head">
+        <p class="brandline">ANTI-AGING DR.</p>
+        <h3>盗龄医生 · 五大王牌项目</h3>
+        <p class="subtitle">科技养生 · 舒享好状态</p>
+        <p class="note">非医疗类养生体验，以放松和日常养护为主</p>
+      </div>
+      <div class="flyer-hero">
+        <p class="big">五大项目单项 <b>＄38</b> 起 · 办次卡更合算</p>
+        <p>单项价格亲切、好决定；常做的项目办成次卡，单次更划算</p>
+      </div>
+      <div class="flyer-card flyer-card-main">
+        <b>次卡主推 · 办得越多单次越合算</b>
+        <p>三次、五次、十次三档，办得越多单次越合算。腰肩颈放松和补阳气最适合办卡，具体卡价以店内价目表为准。</p>
+      </div>
+      <ul class="flyer-items">
+        <li><span class="no">01</span><span class="nm">AI细胞同频共振治疗</span><span class="say2">坐着完成的科技养生体验</span><span class="pr"><b>＄58</b><s>原 ＄168</s></span></li>
+        <li><span class="no">02</span><span class="nm">AI生命氢调理</span><span class="say2">大自然吸氧气</span><span class="pr"><b>＄38</b><s>原 ＄128</s></span></li>
+        <li><span class="no">03</span><span class="nm">太赫兹单部位调理</span><span class="say2">补阳气</span><span class="pr"><b>＄38</b><s>原 ＄128</s></span></li>
+        <li><span class="no">04</span><span class="nm">古方中药纳米太空仓</span><span class="say2">放松调养 SPA</span><span class="pr"><b>＄68</b><s>原 ＄198</s></span></li>
+        <li><span class="no">05</span><span class="nm">AI智能经络仪</span><span class="say2">腰肩颈放松</span><span class="pr"><b>＄58</b><s>原 ＄168</s></span></li>
+      </ul>
+      <p class="flyer-98">＄98 可体验五项、每人限购一份（五项单买合计 ＄260）</p>
+      <div class="flyer-foot">
+        <p class="addr">136-17 39th Ave #GB-3, Queens Crossing 一楼, Flushing, NY 11354<br>电话 <a href="tel:9299903255">929-990-3255</a> · 到店请提前电话预约</p>
+        <p class="fine">养生体验不替代医疗诊断与治疗；本活动最终解释权归门店所有；价格为调整建议、以门店最终确认为准。</p>
+      </div>
+    </div>
+  </section>
+
   <section id="traffic">
     <h2>把客人带到店里</h2>
     <p class="lead">店的位置本身就站在人流里，要做的是让路过的人、搜手机的人、朋友介绍的人，都能在最短的几步里找到店、看懂项目、打通电话。</p>
@@ -325,27 +400,38 @@ footer p{margin:6px 0}
 
   <section id="google">
     <h2>谷歌商家页整改</h2>
-    <p class="lead">店的位置好、项目也齐，谷歌商家页是客人找到店的第一站：搜到店、看清项目和价格、点电话或导航过来，都从这一页开始。这一节是把这一页认领回来、调整完整，让客人在手机上看到的样子，和到店看到的样子对得上。</p>
+    <p class="lead">谷歌商家页是客人找到店的第一站：搜到店、看清项目和价格、点电话或导航过来，多半都从这一页开始。这一节先讲 2026 年 12 月 26 日在谷歌地图上实际查到的商家页样子，再按顺序讲怎么一步步调整，让客人在手机上看到的样子，和到店看到的样子对得上。</p>
+    <h3 class="subh">商家页现在的样子（2026-12-26 实查谷歌地图）</h3>
     <ul class="plain-list">
-      <li><b>先认领，再完善</b> —— 先把谷歌商家页认领到店里自己的账号名下，确认管理权限在店里手上，后面的信息调整、照片更新和评价回复才能长期自己维护。</li>
-      <li><b>店名、地址、电话三处统一</b> —— 商家页上统一写：店名「盗龄医生 ANTI-AGING DR. 纽约馆」，地址「136-17 39th Ave #GB-3, Queens Crossing, Flushing, NY 11354（一楼）」，电话 <a href="tel:9299903255">929-990-3255</a>。这三样和商场目录页、品牌官网 aaql.com 上写的保持一致，客人不管从哪一处找到店，看到的都是同一套信息，不会找错、打错。</li>
-      <li><b>营业时间先确认，再统一填写</b> —— 现在公开渠道上的营业时间说法有出入，先请店里把每天实际的接待时间确认下来，再在商家页上统一填写；节假日有调整时提前在商家页上更新，客人按时间过来就能进店，体验更顺。</li>
-      <li><b>补上商家类别和简介</b> —— 类别按养生、放松调养这类方向选准；简介用平实的话写清店在哪里、做什么：位于法拉盛 Queens Crossing 一楼，以放松和日常养护为主的养生体验，五个项目各有侧重，欢迎电话咨询和预约。讲感受、讲日常养护，不讲治疗方面的话。</li>
-      <li><b>五大项目列为服务项目，价格照调整后的新价写</b> —— 在商家页的服务项目里逐项加上，每一项用原名加一句新定位语，新价待店里确认后与店内价目表同步更新，客人扫一眼就懂：
-        <ul style="margin:8px 0 0;padding-left:20px">
-          <li style="border:none;padding:3px 0;list-style:disc">AI细胞同频共振治疗 —— 坐着完成的科技养生体验 · ＄58</li>
-          <li style="border:none;padding:3px 0;list-style:disc">AI生命氢调理 —— 大自然吸氧气，躺下来安静呼吸休息 · ＄38</li>
-          <li style="border:none;padding:3px 0;list-style:disc">太赫兹单部位调理 —— 补阳气，对着一个部位温热暖一暖 · ＄38</li>
-          <li style="border:none;padding:3px 0;list-style:disc">古方中药纳米太空仓 —— 放松调养 SPA，躺进舱里出汗放松 · ＄68</li>
-          <li style="border:none;padding:3px 0;list-style:disc">AI智能经络仪 —— 腰肩颈放松，仪器配合工作人员手法 · ＄58</li>
-        </ul>
-      </li>
-      <li><b>＄98 套餐单独列出来</b> —— 「＄98 五项体验套餐」单独列一项，写清五项一次全体验、每人限购一份，不和单项混在一起。客人看到单项新价（合计 ＄260），再看到套餐 ＄98，心里一比就明白划算在哪里。</li>
-      <li><b>补门店实拍照片</b> —— 用店里真实的照片调整：门头和商场一楼的位置、店内环境、太空仓和各项设备、客人休息的角落，各放几张清楚明亮的实拍。客人来之前先在手机上看过店里的样子，到店时心里更有底。</li>
-      <li><b>加上网站和预约入口</b> —— 商家页上把网站链接和预约入口补齐，电话按钮保持好用。客人看完项目就能顺手打电话、看导航、进网站了解，不用再多绕一步。</li>
-      <li><b>评价回复和问答维护</b> —— 客人留下的评价，每一条都礼貌回复一句，谢谢到店、欢迎再来；有建议的就平和回应、说明会调整。问答区里客人常问的——在哪里、怎么预约、＄98 套餐怎么用、停车和地铁怎么走——提前用店里的口径答好，新客人一看就明白。</li>
-      <li><b>每周发一次动态</b> —— 每周在商家页发一条小动态，内容就用店里现成的事轮着来：一周推一项（大自然吸氧气、补阳气、放松调养 SPA、腰肩颈放松轮着讲）、应季的提醒（天冷了来暖一暖）、＄98 套餐和店里的小变化。配一张实拍图，话讲得实在，附近的人慢慢就记住这家店。</li>
+      <li><b>商家页是有的，店名挂的是另一个说法</b> —— 页面上的名字是「盜齡抗衰醫養SPA」，客人搜「盗龄医生」、搜 ANTI-AGING DR.，都搜不到这家店，按品牌名找等于找不到。</li>
+      <li><b>地址对得上</b> —— 136-17 39th Ave GB-3，Queens Crossing 一楼，Flushing, NY 11354，和店里的地址一致。</li>
+      <li><b>电话对不上</b> —— 商家页上是 347-654-6690，商场页和品牌资料上是 929-990-3255，两个号码不一样，需要统一成一个现行号码。哪个为准请店里确认，已列进文末「请店里确认的事项」。</li>
+      <li><b>营业时间对不上</b> —— 商家页写每天 09:00–20:00，商场页写 11:00–20:00，两个说法不一样，需要先确认一个准的，再统一填写。</li>
+      <li><b>其他几样</b> —— 类别是水疗中心；评价目前有 2 条；照片有 36 张；网站链接挂的是 wpress.aaql.com。</li>
     </ul>
+    <h3 class="subh">优化办法（按顺序做）</h3>
+    <ol class="steps">
+      <li><b>店名改成与品牌统一的口径</b> —— 把商家页的店名调整成和品牌一致的说法，让客人搜「盗龄医生」就能找到这家店。</li>
+      <li><b>电话和营业时间全网统一</b> —— 电话确认现行号码、营业时间确认准的说法之后，商家页、商场页、品牌站都用同一份，客人从哪一处看到都一样，不会打错、跑空。</li>
+      <li><b>网站链接换成次卡销售站</b> —— 把网站链接从 wpress.aaql.com 换成次卡销售站，预约入口一起挂上，客人看完项目就能顺手预约、打电话、看导航。</li>
+      <li><b>类别补齐，简介讲清</b> —— 类别在水疗中心之外按养生、放松调养的方向补齐；简介用平实的话写清：店在法拉盛 Queens Crossing 一楼，有五大养生体验项目，还有 ＄98 五项体验套餐。讲感受、讲日常养护，不讲功效方面的话。</li>
+      <li><b>服务项目逐个加上</b> —— 在商家页的服务项目里逐项列出来，每一项用原名加一句定位语：
+        <ul style="margin:8px 0 0;padding-left:20px">
+          <li style="border:none;padding:3px 0;list-style:disc">古方中药纳米太空仓 —— 放松调养 SPA · ＄68</li>
+          <li style="border:none;padding:3px 0;list-style:disc">AI智能经络仪 —— 腰肩颈放松 · ＄58</li>
+          <li style="border:none;padding:3px 0;list-style:disc">AI细胞同频共振治疗 —— 坐着完成的科技养生体验 · ＄58</li>
+          <li style="border:none;padding:3px 0;list-style:disc">AI生命氢调理 —— 大自然吸氧气 · ＄38</li>
+          <li style="border:none;padding:3px 0;list-style:disc">太赫兹单部位调理 —— 补阳气 · ＄38</li>
+          <li style="border:none;padding:3px 0;list-style:disc">＄98 五项体验套餐 —— 五项一次全体验、每人限购一份，单独列一条</li>
+          <li style="border:none;padding:3px 0;list-style:disc">次卡 —— 也加一条，写清可以按次来、慢慢用</li>
+        </ul>
+        <span style="display:block;margin-top:6px">以上价格为本提案的调整建议，以门店确认为准，确认后与店内价目表同步更新。</span>
+      </li>
+      <li><b>照片补实拍</b> —— 在现有照片之外，再补门脸、店内全景和五台设备的实拍，客人来之前先在手机上看清店里的样子，到店时心里更有底。</li>
+      <li><b>评价慢慢攒起来</b> —— 到店客人体验完，请他留一句评价；客人留下的每一条都回复一句，谢谢到店、欢迎再来。评价一条条攒，客人搜附近的店时也更容易看到这家。</li>
+      <li><b>每周发一条动态</b> —— 每周在商家页发一条小动态，内容轮着来：＄98 套餐、次卡、单个项目轮流讲，配一张店里实拍图，话讲得实在，附近的人慢慢就记住这家店。</li>
+      <li><b>改动用管理这个页面的账号来操作</b> —— 商家页的调整，要用管理这个商家页的谷歌账号登录才能做。请店里确认这个页面现在是哪个账号在管，已列进文末「请店里确认的事项」，账号确认了，后面的调整和日常维护就能顺着做下去。</li>
+    </ol>
   </section>
 
   <section id="plan">
@@ -391,12 +477,13 @@ footer p{margin:6px 0}
     <ul class="check-list">
       <li><b>每一项的时长</b> —— 五项各做一次大概多久，＄98 套餐五项全做完大概多久。</li>
       <li><b>营业时间</b> —— 每天实际的接待时间请店里确认，谷歌商家页、商场目录页和品牌官网统一按确认后的时间填写。</li>
+      <li><b>现行电话号码</b> —— 谷歌商家页上是 347-654-6690，商场页和品牌资料上是 929-990-3255，哪个是现在用的请店里确认，确认后商家页、商场页、品牌站统一成同一个号码。</li>
       <li><b>太赫兹可以体验的部位</b> —— 图卡上画哪些部位，请店里圈定。</li>
       <li><b>太空仓的安排</b> —— 一次接待几位、可约时段怎么排、体验前后给客人备的东西有哪些。</li>
       <li><b>调整后的新定价请店里确认</b> —— 五个单价已按建议新价列在本页：太空仓 ＄68、经络仪 ＄58、同频共振 ＄58、氢调理 ＄38、太赫兹 ＄38，单买合计 ＄260，＄98 套餐不动。请店里确认这套新价，确认后店内价目表、谷歌商家页和 Groupon 活动页一起同步。</li>
       <li><b>次卡价格和规则请店里定</b> —— 腰肩颈放松、补阳气两张次卡以新单价（＄58、＄38）为基准，三次、五次、十次每一档的总价和优惠幅度，以及能不能与家人共用、能不能转赠、有效期多久，都请店里定好，我们照着写进价目表和谷歌商家页。</li>
       <li><b>几项价格请店里定</b> —— 太赫兹多做一个部位的加项价、太空仓加氢调理的组合价、双人同行的价格。</li>
-      <li><b>谷歌商家页的账号</b> —— 商家页现在由哪个账号管理、能不能交到店里自己手上，请店里确认，认领和后面的维护都要用到。</li>
+      <li><b>谷歌商家页的账号</b> —— 商家页的调整要用管理这个页面的谷歌账号登录操作，这个页面现在是哪个账号在管，请店里确认，后面的调整和日常维护都要用到。</li>
       <li><b>Groupon 由店方出面签约</b> —— 商家申请、Merchant Center、银行和税务资料都需店方本人办理；团购价、佣金比例、使用期限和可约时段请店里在签约时定好，我们按签约结果准备活动页文案。</li>
       <li><b>每一项的注意事项</b> —— 哪些客人不适合体验、体验前要先问清什么，请店里给一份书面的说法，说明卡和网页照着写。</li>
       <li><b>接待安排</b> —— 每天哪几位工作人员在店、可约时段到几点，以店里实际的为准。</li>
