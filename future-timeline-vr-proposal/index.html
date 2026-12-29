@@ -151,6 +151,35 @@
 
       .talk-list li{ margin-bottom:10px; }
 
+      /* ---------- 服务费用编号清单 ---------- */
+      .fee-list{ list-style:none; margin:0; padding:0; }
+      .fee-list li{
+        display:flex; align-items:baseline; gap:12px;
+        padding:12px 2px; border-bottom:1px solid var(--line);
+        font-size:17px; margin-bottom:0;
+      }
+      .fee-list li:last-child{ border-bottom:none; }
+      .fee-list .fno{
+        flex:0 0 auto;
+        display:inline-flex; align-items:center; justify-content:center;
+        width:28px; height:28px; border-radius:50%;
+        background:var(--blue); color:#fff;
+        font-size:16px; font-weight:800; line-height:1;
+        transform:translateY(4px);
+      }
+      .fee-list .fname{ font-weight:700; }
+      .fee-list .fprice{ margin-left:auto; font-weight:800; color:var(--violet); white-space:nowrap; }
+      .fee-total{
+        margin:16px 0 0; padding:12px 14px;
+        background:var(--blue-soft); border-radius:10px;
+        font-weight:800; font-size:17px; color:var(--ink);
+      }
+      .fee-commission{
+        margin:12px 0 4px; padding:12px 14px;
+        border:1px solid var(--violet); background:var(--violet-soft); border-radius:10px;
+        font-size:16px; color:var(--ink);
+      }
+
       /* ---------- 目标市场与竞品 ---------- */
       .bignum{
         font-size:34px; font-weight:800; color:var(--violet); line-height:1.2;
@@ -592,7 +621,7 @@
             <li><strong>真页怎么改，先说清：</strong>真正的谷歌商户页只能由店里用自己的商家账号登录后修改，账号密码不用交给任何人。这一项的交付方式是把上面十一步要填的文字、条目和照片全部备齐成一份照单改的清单，店里登录自己账号后，照单逐项贴、逐项勾、逐项上传就能改完，改的过程中有对不上的地方当场一起核对。</li>
           </ul>
           <p class="note">说明：派对场地费（工作日 99 美元、周末 149 美元一场）、游玩费三档（约 35、30、27.5 美元一人）、每档人数和畅玩每档价格，均为建议价，待店里结合成本确认后在更新后的网站上公布；本节写的是网站和谷歌商户页要放的内容和改法，不是店里现行价格。</p>
-          <p style="margin:14px 0 4px; padding:12px 14px; background:var(--blue-soft); border-radius:10px; font-weight:700; color:var(--ink);">业务二交付费用约 600 美元（网站更新与谷歌商户页调整合计，谷歌商户页不另收费），工期待定。</p>
+          <p style="margin:14px 0 4px; padding:12px 14px; background:var(--blue-soft); border-radius:10px; font-weight:700; color:var(--ink);">业务二交付费用约 600 美元（网站更新与谷歌商户页调整合计，谷歌商户页不另收费），工期约 9 天。</p>
         </div>
       </section>
 
@@ -634,7 +663,7 @@
           </ul>
 
           <p class="note">说明：派对的场地、收费和预订细则不在这里重复，统一以业务二网站派对专区写明的为准；这一节写的是这门业务的场地安排、流程和运营打法。</p>
-          <p style="margin:14px 0 4px; padding:12px 14px; background:var(--blue-soft); border-radius:10px; font-weight:700; color:var(--ink);">业务三交付费用 300 美元（这是帮店里把儿童生日派对轰趴这门业务设计出来的设计费，含派对区怎么布置、流程怎么走、套餐怎么卖这套设计），工期待定。</p>
+          <p style="margin:14px 0 4px; padding:12px 14px; background:var(--blue-soft); border-radius:10px; font-weight:700; color:var(--ink);">业务三交付费用 300 美元（这是帮店里把儿童生日派对轰趴这门业务设计出来的设计费，含派对区怎么布置、流程怎么走、套餐怎么卖这套设计），工期约 4 天。</p>
         </div>
       </section>
 
@@ -657,16 +686,17 @@
       <section id="fee">
         <div class="sec-head">
           <h2>服务费用</h2>
-          <p>三项都已定价：业务一 400 美元、业务二约 600 美元、业务三 300 美元，共计 1300 美元。业务三工期待定，后面的业务等逐项定价后再往下排。</p>
+          <p>三项业务的收费，一项一行列在下面。</p>
         </div>
         <div class="card">
-          <ul>
-            <li><strong>业务一 重新定位</strong> — 400 美元，约 3 天。内容：定位成 8 到 16 岁的青少年 VR 网吧，按时间自助来算钱（按 30 分钟一档、随到随玩可续档、戴手环自助轮换）。</li>
-            <li><strong>业务二 网站更新与谷歌商户页</strong> — 约 600 美元，工期待定。内容：网站更新，在店里现有官网基础上更新，凡是网站相关的内容都放进这一项——定位（8 到 16 岁青少年 VR 网吧，首页一眼看清）、自助模式（按 30 分钟一档自助计时、戴手环自助轮换、价格表写清、能在线预订）、生日派对业务（单独成区，按场地收费模式写：独立派对区能坐 20 到 30 人专门吃东西、游玩区不吃东西，场地费建议价工作日 99 美元、周末 149 美元一场，游玩费按人头三档约 35、30、27.5 美元一人、寿星免费，吃东西时间算在场次里，自带食物不另收费或店里代订披萨饮料，在线先付 50 美元定金锁场、其余当天结清）和机构合作页（按 VR 科技体验活动写，不写组织学生来玩游戏），再加补中文、六大项目带图介绍、地址电话营业时间和谷歌导航；谷歌商户页调整也包含在这一项里（店名统一、简介改成 8 到 16 岁定位、电话统一 347-681-8876、营业时间逐天改齐、网站链接核对指向现有官网、服务项目逐项加上、补中文介绍和照片、评价逐条回复，真谷歌页由店里用自己账号登录后照单改），不另收费。</li>
-            <li><strong>业务三 儿童生日派对轰趴</strong> — 300 美元（轰趴设计费，含派对区怎么布置、流程怎么走、套餐怎么卖这套设计），工期待定。内容：把生日派对做成店里专门的一门业务来运营——独立派对区吃玩一体（玩的区玩、派对区吃蛋糕披萨）、专人带领主持全场流程（签到戴手环、分组轮玩、中间吃东西休息、最后合影纪念）、家长只管带孩子来，其他布置、流程和清理都由店里安排，并和同址 Royal Magic Castle 谈派对加购或联票互相带客。派对收费细则不在这里重复，统一放在业务二的网站派对专区。</li>
-            <li><strong>业绩提成</strong> — 除上面三项固定费用（共计 1300 美元）之外，另收业绩提成：以过去三个月平均营业额为基准，基准以内不收，之后营业额超过基准的部分，按 10% 提成。结算周期到时和店里对账确认后再定，这里先不写死。</li>
-          </ul>
-          <p style="margin:14px 0 4px; padding:12px 14px; background:var(--blue-soft); border-radius:10px; font-weight:700; color:var(--ink);">固定费用共计 1300 美元（业务一 400 美元 + 业务二约 600 美元 + 业务三 300 美元），另加提成：超过过去三个月平均营业额基准的部分，按 10% 提成。</p>
+          <ol class="fee-list">
+            <li><span class="fno">1</span><span class="fname">业务一 重新定位</span><span class="fprice">400 美元 · 约 3 天</span></li>
+            <li><span class="fno">2</span><span class="fname">业务二 网站更新与谷歌商户页</span><span class="fprice">约 600 美元 · 约 9 天</span></li>
+            <li><span class="fno">3</span><span class="fname">业务三 儿童生日派对轰趴设计</span><span class="fprice">300 美元 · 约 4 天</span></li>
+          </ol>
+          <p class="fee-total">共计 1300 美元</p>
+          <p style="margin:10px 0 0; font-size:16px; color:var(--ink);">工期合计约 16 天（业务一 3 天 + 业务二 9 天 + 业务三 4 天）</p>
+          <p class="fee-commission"><strong>提成：</strong>以过去三个月平均营业额为基准，超过基准的部分按 10% 提成。</p>
           <p class="note">后续业务待逐项确认价格和工期后，再在本节往下续列。</p>
         </div>
       </section>
