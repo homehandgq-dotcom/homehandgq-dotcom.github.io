@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饭局上看不见的博弈 · 30条解读</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:28px;line-height:1.35;margin:10px 0}h2{font-size:22px;margin:34px 0 8px;border-left:5px solid #7a2e3a;padding-left:10px}h3{font-size:19px;margin:0 0 6px;line-height:1.45}
+p{margin:8px 0}.meta{color:#555;font-size:15px}
+.burger{width:52px;height:52px;border:1px solid #ddd;background:#fff;border-radius:12px;font-size:26px;cursor:pointer}
+nav.menu{display:none;border:1px solid #e5e5e5;border-radius:14px;padding:8px;margin:10px 0}
+nav.menu.open{display:block}nav.menu a{display:block;padding:14px 12px;color:#1a1a1a;text-decoration:none;font-size:17px;border-bottom:1px solid #f0f0f0}
+.btn{display:block;text-align:center;background:#7a2e3a;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-size:16px;margin-top:12px}
+.btn2{background:#1a1a1a}
+.card{border:1px solid #e6e6e6;border-radius:16px;overflow:hidden;margin:18px 0;background:#fff}
+.cover{color:#fff;padding:20px;display:flex;flex-direction:column;gap:6px;min-height:110px}
+.covicon{font-size:22px;font-weight:700;width:52px;height:52px;border:2px solid rgba(255,255,255,.75);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.covtitle{font-size:20px;font-weight:700;line-height:1.4}.covnum{font-size:15px;opacity:.92}
+.body{padding:16px}.use{background:#faf7f2;border-radius:10px;padding:10px 12px}.warn{background:#f4f6f8;border-radius:10px;padding:10px 12px}
+.box{border:1px solid #e6e6e6;border-radius:16px;padding:16px;margin:18px 0}.box li{margin:8px 0}
+input[type=search]{width:100%;padding:16px;font-size:17px;border:1.5px solid #ccc;border-radius:12px}
+footer{color:#666;font-size:15px;padding:30px 0}svg{width:100%;height:auto;display:block}
+</style></head><body><div class="wrap">
+<button class="burger" aria-label="菜单" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+<nav class="menu" id="menu">
+<a href="#overview">总览：这本书是什么</a><a href="#first10">先读10条</a><a href="#map">五篇地图</a>
+<a href="#part-0">第一篇 入席（01-06）</a><a href="#part-1">第二篇 座次（07-12）</a><a href="#part-2">第三篇 敬酒（13-18）</a><a href="#part-3">第四篇 话头（19-24）</a><a href="#part-4">第五篇 散场（25-30）</a>
+<a href="#checklist">一桌速查清单</a><a href="#foryou">用在你的客户局上</a>
+<a href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">百度网盘原件（提取码 m8ci）</a></nav>
+<header><p class="meta">百度网盘解读模拟站 · fanju-boyi-v1</p>
+<h1>饭局上看不见的博弈</h1>
+<p>一桌十人 · 八道菜 · 三小时。30条，一条一页，看懂动作，读懂人心。</p>
+<svg viewBox="0 0 720 360" role="img" aria-label="圆桌座次示意图">
+<circle cx="360" cy="180" r="118" fill="#faf7f2" stroke="#7a2e3a" stroke-width="3"/>
+<circle cx="360" cy="180" r="52" fill="#fff" stroke="#ccc"/>
+<text x="360" y="172" text-anchor="middle" font-size="22" fill="#7a2e3a" font-weight="700">一桌</text>
+<text x="360" y="202" text-anchor="middle" font-size="16" fill="#555">关系图</text>
+<g font-size="17" fill="#1a1a1a" text-anchor="middle">
+<circle cx="360" cy="34" r="26" fill="#7a2e3a"/><text x="360" y="41" fill="#fff" font-weight="700">主</text>
+<circle cx="478" cy="78" r="24" fill="#33526b"/><text x="478" y="85" fill="#fff">客</text>
+<circle cx="242" cy="78" r="24" fill="#33526b"/><text x="242" y="85" fill="#fff">客</text>
+<circle cx="520" cy="180" r="24" fill="#3d5a3a"/><text x="520" y="187" fill="#fff">邻</text>
+<circle cx="200" cy="180" r="24" fill="#3d5a3a"/><text x="200" y="187" fill="#fff">邻</text>
+<circle cx="478" cy="282" r="24" fill="#8c4a2f"/><text x="478" y="289" fill="#fff">陪</text>
+<circle cx="242" cy="282" r="24" fill="#8c4a2f"/><text x="242" y="289" fill="#fff">陪</text>
+<circle cx="360" cy="326" r="24" fill="#5b4a7a"/><text x="360" y="333" fill="#fff">门</text>
+</g>
+<text x="360" y="20" text-anchor="middle" font-size="15" fill="#555">主位</text>
+<text x="360" y="358" text-anchor="middle" font-size="15" fill="#555">靠门位：服务、催菜、结账</text>
+</svg>
+<a class="btn" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">打开百度网盘原件（提取码 m8ci）</a>
+</header>
+
+<section id="overview"><h2>总览：这本书是什么</h2>
+<p>百度网盘里只有 1 个文件：《饭局上看不见的博弈.pdf》，1.5M，共 45 页，分享永久有效。封面标示作者欣辰、私家自印本、内部流通，没有出版社和 ISBN。结构很整齐：全 30 条，分 5 篇，每篇 6 条，一条一页；后面有全书速查索引。</p>
+<div class="box"><b>先说清定位</b><ul>
+<li>它不是学术研究，也不是正式出版物，是经验观察型小册子。读它当观察清单用，不要当定律。</li>
+<li>价值不在新理论，在把饭局信号一条条拆开：名单、座次、敬酒、话头、散场。适合赴局前扫一遍、散场后对一遍。</li>
+<li>本站是逐条解读和应用，原件全文不搬进公开站。读原文点上面百度网盘按钮，在你自己网盘里看。</li>
+</ul></div>
+<div class="box"><b>一句话读法</b><p>饭局表面吃菜，实际在排关系、探底牌、定下一次。你不用学心机，你只需要看懂信号，然后把谈成的事落到纸面。</p></div>
+</section>
+
+<section id="first10"><h2>先读10条</h2>
+<p>时间有限先读这 10 条，覆盖进门、座次、敬酒、话头、散场全程：</p>
+<div class="box"><ol>
+
+<li><a href="#item-1">第01条 请谁不请谁，是一张名单</a></li>
+<li><a href="#item-5">第05条 带你来的那个人，决定你被怎么介绍</a></li>
+<li><a href="#item-6">第06条 一进门先看谁，谁就是这个局的重心</a></li>
+<li><a href="#item-12">第12条 座次表背后，是一张关系图</a></li>
+<li><a href="#item-13">第13条 先敬谁，是一张优先级表</a></li>
+<li><a href="#item-18">第18条 酒量被夸的人，通常被当成工具</a></li>
+<li><a href="#item-21">第21条 接得住话的人，比会说话的人值钱</a></li>
+<li><a href="#item-24">第24条 被问到私事，是试探也是出价</a></li>
+<li><a href="#item-27">第27条 散场后的那条消息，决定这顿饭有没有用</a></li>
+<li><a href="#item-30">第30条 不必每局都去，但去了要有回头</a></li>
+</ol><p>读完这 10 条，再按你最近要赴的局，挑对应那一篇细读。</p></div></section>
+
+<section id="map"><h2>五篇地图</h2>
+<div class="box"><ul>
+<li><b>第一篇 入席（01-06）</b>：名单、早到、主位、靠门位、介绍人、重心。进门先看牌面。</li>
+<li><b>第二篇 座次（07-12）</b>：间隔、邻座、圆桌界线、换座、上菜、关系图。座位就是排序。</li>
+<li><b>第三篇 敬酒（13-18）</b>：顺序、绕开、干杯、挡酒、倒酒、酒量夸奖。敬酒是优先级表。</li>
+<li><b>第四篇 话头（19-24）</b>：起话头、打断、接话、沉默、自说自话、问私事。话语权在桌上流动。</li>
+<li><b>第五篇 散场（25-30）</b>：买单、送别、散场消息、第二天、一顿饭三次、选局。成果在散场后。</li>
+</ul></div>
+<p><input type="search" id="q" placeholder="搜条目：比如 买单 / 座次 / 沉默" oninput="filterCards(this.value)"></p>
+</section>
+
+<section id="part-0"><h2>第一篇 入席</h2><p>局还没开，名单、到场顺序、主位和介绍词已经把关系排了一遍。这一篇教你进门先看什么。</p>
+
+<article class="card" id="item-1" data-text="请谁不请谁，是一张名单 先看名单构成：谁被请、谁没被请、谁是临时加的。 饭局还没开，组织者已经用名单划了圈。被请说明你在这个议题里有位置；没被请的人，往往才是议题绕开的对象。名单本身就是一次排序。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">01</div>
+<div class="covtitle">请谁不请谁，是一张名单</div><div class="covnum">第一篇 入席 · 书内第5页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>先看名单构成：谁被请、谁没被请、谁是临时加的。</p>
+<p><b>背后逻辑：</b>饭局还没开，组织者已经用名单划了圈。被请说明你在这个议题里有位置；没被请的人，往往才是议题绕开的对象。名单本身就是一次排序。</p>
+<p class="use"><b>对你有什么用：</b>谈合作前先问清都有谁到场。名单里有拍板的人、执行的人还是只有传话的人，决定这顿饭值不值得你花三小时。</p>
+<p class="warn"><b>别误读：</b>没被请不等于被排斥，也可能只是场合不对。先看这局的主题，再下结论。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第5页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-2" data-text="早到的人，先看见牌面 谁早到、谁踩点、谁迟到还不解释。 早到的人能看见布置、座位安排和组织者私下交代的样子，信息比晚到的人多一层。迟到者的态度，则暴露他把这局看多重。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">02</div>
+<div class="covtitle">早到的人，先看见牌面</div><div class="covnum">第一篇 入席 · 书内第6页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁早到、谁踩点、谁迟到还不解释。</p>
+<p><b>背后逻辑：</b>早到的人能看见布置、座位安排和组织者私下交代的样子，信息比晚到的人多一层。迟到者的态度，则暴露他把这局看多重。</p>
+<p class="use"><b>对你有什么用：</b>你赴局宁可早到十分钟，看清谁是组织者、谁跟谁熟。自己组局也一样，早到是控场。</p>
+<p class="warn"><b>别误读：</b>早到也可能是路近、习惯好。看的是组合信号，不是单个动作。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第6页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-3" data-text="谁坐主位，看谁买单 主位坐的是出钱的人、地位最高的人，还是被请的主客。 主位有两种逻辑：主人坐主位是控场，请主客坐主位是抬人。谁买单谁有定调权，这条线通常和主位对得上。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">03</div>
+<div class="covtitle">谁坐主位，看谁买单</div><div class="covnum">第一篇 入席 · 书内第7页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>主位坐的是出钱的人、地位最高的人，还是被请的主客。</p>
+<p><b>背后逻辑：</b>主位有两种逻辑：主人坐主位是控场，请主客坐主位是抬人。谁买单谁有定调权，这条线通常和主位对得上。</p>
+<p class="use"><b>对你有什么用：</b>跟老板吃饭，看他把主位给谁：给客户是做局，给自己人是内部局。你被安排在哪，说明他把你当哪类人。</p>
+<p class="warn"><b>别误读：</b>不同地区规矩不同，有的以对门为尊。先认本地习惯，再读信号。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第7页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-4" data-text="靠门那个位置，是留给谁的 靠门、上菜口的位置坐的是服务者、新人还是买单的人。 靠门位方便起身招呼、催菜、结账，天然是服务位。把谁放那儿，等于把谁放进服务角色；有时买单的人主动坐那儿，是为了方便离席付账。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">04</div>
+<div class="covtitle">靠门那个位置，是留给谁的</div><div class="covnum">第一篇 入席 · 书内第8页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>靠门、上菜口的位置坐的是服务者、新人还是买单的人。</p>
+<p><b>背后逻辑：</b>靠门位方便起身招呼、催菜、结账，天然是服务位。把谁放那儿，等于把谁放进服务角色；有时买单的人主动坐那儿，是为了方便离席付账。</p>
+<p class="use"><b>对你有什么用：</b>如果你被安排在靠门位，又没人介绍你，这局多半是让你来陪衬或干活的，心里要有数。</p>
+<p class="warn"><b>别误读：</b>别一坐下就觉得被轻视。组织者自己坐靠门，反而是体贴。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第8页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-5" data-text="带你来的那个人，决定你被怎么介绍 介绍词：只报名字，还是报单位、头衔、和他的关系。 你在一桌人心里的初始定价，是介绍人给的。他说得具体，你就有分量；他含糊带过，别人就只当你是顺带的。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">05</div>
+<div class="covtitle">带你来的那个人，决定你被怎么介绍</div><div class="covnum">第一篇 入席 · 书内第9页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>介绍词：只报名字，还是报单位、头衔、和他的关系。</p>
+<p><b>背后逻辑：</b>你在一桌人心里的初始定价，是介绍人给的。他说得具体，你就有分量；他含糊带过，别人就只当你是顺带的。</p>
+<p class="use"><b>对你有什么用：</b>赴局前跟带你的人对好一句话介绍：你是谁、做什么、这次来干什么。别让介绍在桌上即兴发挥。</p>
+<p class="warn"><b>别误读：</b>介绍简短也可能是熟人局不需要。看全桌是不是都这样介绍。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第9页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-6" data-text="一进门先看谁，谁就是这个局的重心 众人目光和招呼先投向谁，谁进门全桌起身。 重心不一定是官最大的，而是这局真正要办的事系在谁身上。大家下意识看向的人，就是今晚的变量。">
+<div class="cover" style="background:#8c4a2f"><div class="covicon">06</div>
+<div class="covtitle">一进门先看谁，谁就是这个局的重心</div><div class="covnum">第一篇 入席 · 书内第10页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>众人目光和招呼先投向谁，谁进门全桌起身。</p>
+<p><b>背后逻辑：</b>重心不一定是官最大的，而是这局真正要办的事系在谁身上。大家下意识看向的人，就是今晚的变量。</p>
+<p class="use"><b>对你有什么用：</b>找准重心，你的话才有对象。跟重心无关的热闹，听听就好，别把方案讲给不对的人。</p>
+<p class="warn"><b>别误读：</b>重心也可能是久未露面的人。结合名单和主题一起判断。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第10页（提取码 m8ci）</a>
+</div></article>
+</section>
+<section id="part-1"><h2>第二篇 座次</h2><p>座位是关系图。挨着谁、隔着谁、坐在核心还是外围，决定你今晚能谈成什么。</p>
+
+<article class="card" id="item-7" data-text="隔一个座位，关系差一层 谁和谁挨着，谁中间隔着人。 挨着坐是亲近或业务绑定，隔开坐可能是避嫌，也可能是组织者故意拆开两个会吵的人。距离就是关系图的可视化。">
+<div class="cover" style="background:#33526b"><div class="covicon">07</div>
+<div class="covtitle">隔一个座位，关系差一层</div><div class="covnum">第二篇 座次 · 书内第13页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁和谁挨着，谁中间隔着人。</p>
+<p><b>背后逻辑：</b>挨着坐是亲近或业务绑定，隔开坐可能是避嫌，也可能是组织者故意拆开两个会吵的人。距离就是关系图的可视化。</p>
+<p class="use"><b>对你有什么用：</b>你和客户之间隔着谁，那个人就是中间层。想直接对话，先想好怎么绕过或借力这个中间层。</p>
+<p class="warn"><b>别误读：</b>座位也受男女搭配、酒量搭配影响，别把每个间隔都读成心机。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第13页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-8" data-text="谁坐你旁边，决定你这顿吃得好不好 邻座是能聊的人、要防的人，还是纯陪客。 一顿饭的实际体验由邻座决定。组织者把谁放你旁边，说明他希望你们发生什么：撮合、试探，还是互相牵制。">
+<div class="cover" style="background:#33526b"><div class="covicon">08</div>
+<div class="covtitle">谁坐你旁边，决定你这顿吃得好不好</div><div class="covnum">第二篇 座次 · 书内第14页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>邻座是能聊的人、要防的人，还是纯陪客。</p>
+<p><b>背后逻辑：</b>一顿饭的实际体验由邻座决定。组织者把谁放你旁边，说明他希望你们发生什么：撮合、试探，还是互相牵制。</p>
+<p class="use"><b>对你有什么用：</b>邻座是潜在合作方，就把话聊深；邻座是来探你底的，话就收着说。先判断邻座的任务。</p>
+<p class="warn"><b>别误读：</b>聊得投机不等于能合作。饭桌好感要落到纸面才算数。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第14页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-9" data-text="圆桌没有角，但有一条看不见的界 圆桌上哪半边热闹，哪半边安静，话题过不过界。 圆桌看似平等，其实以主位为轴分出左右两翼：靠近主位的是核心圈，远端是外围。话题能不能传到你这边，就是界线所在。">
+<div class="cover" style="background:#33526b"><div class="covicon">09</div>
+<div class="covtitle">圆桌没有角，但有一条看不见的界</div><div class="covnum">第二篇 座次 · 书内第15页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>圆桌上哪半边热闹，哪半边安静，话题过不过界。</p>
+<p><b>背后逻辑：</b>圆桌看似平等，其实以主位为轴分出左右两翼：靠近主位的是核心圈，远端是外围。话题能不能传到你这边，就是界线所在。</p>
+<p class="use"><b>对你有什么用：</b>你坐在外围，就别指望今晚谈成核心事；把目标降为认识人、留印象，散场后再单独约。</p>
+<p class="warn"><b>别误读：</b>界线会随酒和话题移动。有人主动把话题递过来，就是在开门。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第15页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-10" data-text="换座一次，等于重新排一次序 谁提议换座、换去挨着谁、谁被换走。 中途换座是公开的重新排序：想靠近谁、想远离谁，都摆在明面上。被换走的人，位置被重新定义。">
+<div class="cover" style="background:#33526b"><div class="covicon">10</div>
+<div class="covtitle">换座一次，等于重新排一次序</div><div class="covnum">第二篇 座次 · 书内第16页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁提议换座、换去挨着谁、谁被换走。</p>
+<p><b>背后逻辑：</b>中途换座是公开的重新排序：想靠近谁、想远离谁，都摆在明面上。被换走的人，位置被重新定义。</p>
+<p class="use"><b>对你有什么用：</b>有人换到你旁边，多半有话要单独说，给机会；你被换开，先别上头，记下是谁提议的。</p>
+<p class="warn"><b>别误读：</b>换座也可能只是方便敬酒、聊天。看换完之后谈的是什么。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第16页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-11" data-text="上菜的位置，决定谁先动筷 菜从哪上、转盘先停在谁面前、谁先夹。 上菜口和第一筷是礼序的开关。先动筷的人被默认为尊者或主人，转盘停的方向也在给人面子。">
+<div class="cover" style="background:#33526b"><div class="covicon">11</div>
+<div class="covtitle">上菜的位置，决定谁先动筷</div><div class="covnum">第二篇 座次 · 书内第17页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>菜从哪上、转盘先停在谁面前、谁先夹。</p>
+<p><b>背后逻辑：</b>上菜口和第一筷是礼序的开关。先动筷的人被默认为尊者或主人，转盘停的方向也在给人面子。</p>
+<p class="use"><b>对你有什么用：</b>细节上别抢第一筷，等主人或主客动了再动。小动作最容易被一桌人记住。</p>
+<p class="warn"><b>别误读：</b>家常局不必拘谨。越是正式局，这条越管用。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第17页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-12" data-text="座次表背后，是一张关系图 把整桌座位连起来看：核心、两翼、外围、服务位。 单看一个座位容易误读，连起来就是组织者心里的关系图：谁靠谁、谁制衡谁、谁只是凑数。">
+<div class="cover" style="background:#33526b"><div class="covicon">12</div>
+<div class="covtitle">座次表背后，是一张关系图</div><div class="covnum">第二篇 座次 · 书内第18页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>把整桌座位连起来看：核心、两翼、外围、服务位。</p>
+<p><b>背后逻辑：</b>单看一个座位容易误读，连起来就是组织者心里的关系图：谁靠谁、谁制衡谁、谁只是凑数。</p>
+<p class="use"><b>对你有什么用：</b>散场后把座次在脑子里画一遍，比记住谁说了什么更管用。下次组局，你也能照着排。</p>
+<p class="warn"><b>别误读：</b>关系图是组织者的版本，不等于真实关系。还要看席间互动修正。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第18页（提取码 m8ci）</a>
+</div></article>
+</section>
+<section id="part-2"><h2>第三篇 敬酒</h2><p>敬酒顺序是优先级表。先敬谁、绕开谁、谁挡酒、谁被夸酒量，都是信号。这一篇也提醒：别拼酒，别劝酒。</p>
+
+<article class="card" id="item-13" data-text="先敬谁，是一张优先级表 第一杯敬谁、顺序怎么排、谁被放到最后。 敬酒顺序是公开的优先级表，排在前面的是今晚最重要的人。顺序排错，等于当众排错队。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">13</div>
+<div class="covtitle">先敬谁，是一张优先级表</div><div class="covnum">第三篇 敬酒 · 书内第21页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>第一杯敬谁、顺序怎么排、谁被放到最后。</p>
+<p><b>背后逻辑：</b>敬酒顺序是公开的优先级表，排在前面的是今晚最重要的人。顺序排错，等于当众排错队。</p>
+<p class="use"><b>对你有什么用：</b>轮到你敬酒，按座次和分量走，别跳过中间的人。顺序对了，话不用多。</p>
+<p class="warn"><b>别误读：</b>敬酒顺序也讲长幼、远客优先。先懂规矩，再谈心机。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第21页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-14" data-text="敬酒绕开你，是很轻的否定 一圈敬下来，唯独跳过你，或最后才想起你。 绕开是成本最低的否定：不当面冲突，但全桌都看见了。一次可能是疏忽，整晚都这样，就是定位。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">14</div>
+<div class="covtitle">敬酒绕开你，是很轻的否定</div><div class="covnum">第三篇 敬酒 · 书内第22页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>一圈敬下来，唯独跳过你，或最后才想起你。</p>
+<p><b>背后逻辑：</b>绕开是成本最低的否定：不当面冲突，但全桌都看见了。一次可能是疏忽，整晚都这样，就是定位。</p>
+<p class="use"><b>对你有什么用：</b>被绕开别当场找补，记下来。这说明你在对方那里的排序，谈合作时按这个排序定预期。</p>
+<p class="warn"><b>别误读：</b>也可能是对方以为你不喝酒。看他对其他不喝酒的人怎么处理。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第22页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-15" data-text="干杯的人未必诚恳，不干的人多半在算 谁杯杯干、谁只沾唇、谁以茶代酒还说明理由。 干杯是表演诚意，成本低；不干的人在算身体、算身份、算今晚要不要保持清醒。两种都不能直接当真心。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">15</div>
+<div class="covtitle">干杯的人未必诚恳，不干的人多半在算</div><div class="covnum">第三篇 敬酒 · 书内第23页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁杯杯干、谁只沾唇、谁以茶代酒还说明理由。</p>
+<p><b>背后逻辑：</b>干杯是表演诚意，成本低；不干的人在算身体、算身份、算今晚要不要保持清醒。两种都不能直接当真心。</p>
+<p class="use"><b>对你有什么用：</b>谈事的局保持清醒比显得豪爽重要。你不喝酒，提前说明、以茶代酒、态度到位，一样过关。</p>
+<p class="warn"><b>别误读：</b>身体原因不喝，完全正当。别把所有不干都读成算计，也别劝酒。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第23页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-16" data-text="替人挡酒，换的是下一顿的座位 谁替谁挡酒、挡得自然还是刻意。 挡酒是当众替人承担成本，换的是人情和下次的位置。被挡的人欠一份情，挡的人展示了自己是自己人。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">16</div>
+<div class="covtitle">替人挡酒，换的是下一顿的座位</div><div class="covnum">第三篇 敬酒 · 书内第24页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁替谁挡酒、挡得自然还是刻意。</p>
+<p><b>背后逻辑：</b>挡酒是当众替人承担成本，换的是人情和下次的位置。被挡的人欠一份情，挡的人展示了自己是自己人。</p>
+<p class="use"><b>对你有什么用：</b>关键时刻替客户或伙伴挡一次，比说十句好话管用。但挡酒不等于拼酒，量力而行。</p>
+<p class="warn"><b>别误读：</b>挡酒也可能是酒量大的人顺手。看被挡的人事后有没有回馈。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第24页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-17" data-text="一直给人倒酒的，往往是这个局的组织者 谁在添酒、分酒、招呼服务员。 倒酒的人掌握节奏：给谁多、给谁少、什么时候劝、什么时候停。表面服务，实际控场。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">17</div>
+<div class="covtitle">一直给人倒酒的，往往是这个局的组织者</div><div class="covnum">第三篇 敬酒 · 书内第25页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁在添酒、分酒、招呼服务员。</p>
+<p><b>背后逻辑：</b>倒酒的人掌握节奏：给谁多、给谁少、什么时候劝、什么时候停。表面服务，实际控场。</p>
+<p class="use"><b>对你有什么用：</b>想看清谁是真组织者，就看谁在倒酒招呼。你的话该对谁说，也就清楚了。</p>
+<p class="warn"><b>别误读：</b>服务位上的人倒酒是本分。区分本分和控场，看他能不能决定话题和散场。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第25页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-18" data-text="酒量被夸的人，通常被当成工具 谁被反复夸酒量、被推出来陪酒、挡酒。 夸酒量是把人固定在陪酒工具的位置上：需要时推出去，谈正事时没他的份。夸奖有时是定型。">
+<div class="cover" style="background:#7a2e3a"><div class="covicon">18</div>
+<div class="covtitle">酒量被夸的人，通常被当成工具</div><div class="covnum">第三篇 敬酒 · 书内第26页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁被反复夸酒量、被推出来陪酒、挡酒。</p>
+<p><b>背后逻辑：</b>夸酒量是把人固定在陪酒工具的位置上：需要时推出去，谈正事时没他的份。夸奖有时是定型。</p>
+<p class="use"><b>对你有什么用：</b>如果你总被夸能喝、被叫去陪局，却从不被请去谈事，要警惕自己被定位成工具，及时把话题拉回业务。</p>
+<p class="warn"><b>别误读：</b>朋友间夸酒量多是玩笑。看夸完之后，有没有正事落到你头上。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第26页（提取码 m8ci）</a>
+</div></article>
+</section>
+<section id="part-3"><h2>第四篇 话头</h2><p>话头定调子，打断是排序，接得住话的人最值钱。这一篇讲席间怎么听、怎么说、怎么守底线。</p>
+
+<article class="card" id="item-19" data-text="起话头的人，定这一桌的调子 第一个话题是谁起的，定的是生意、家常还是八卦。 话头决定今晚的频道。起话头的人在给全桌定调：今晚是谈事、联络感情，还是只是消遣。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">19</div>
+<div class="covtitle">起话头的人，定这一桌的调子</div><div class="covnum">第四篇 话头 · 书内第29页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>第一个话题是谁起的，定的是生意、家常还是八卦。</p>
+<p><b>背后逻辑：</b>话头决定今晚的频道。起话头的人在给全桌定调：今晚是谈事、联络感情，还是只是消遣。</p>
+<p class="use"><b>对你有什么用：</b>你想谈事，就在合适时机把话头轻轻带到业务上；带不动，说明今晚不是谈事的局，别硬推。</p>
+<p class="warn"><b>别误读：</b>调子也会被重心人物一句话改掉。起话头的人和重心是不是同一人，很说明问题。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第29页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-20" data-text="打断你的人，是在给大家重新排序 谁打断谁、打断后话题归谁、全桌听谁的。 打断是话语权的争夺。被打断还接不回来，说明你的发言权排在后面；打断者接管话题，就是在重排顺序。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">20</div>
+<div class="covtitle">打断你的人，是在给大家重新排序</div><div class="covnum">第四篇 话头 · 书内第30页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁打断谁、打断后话题归谁、全桌听谁的。</p>
+<p><b>背后逻辑：</b>打断是话语权的争夺。被打断还接不回来，说明你的发言权排在后面；打断者接管话题，就是在重排顺序。</p>
+<p class="use"><b>对你有什么用：</b>被打断别硬抢，等他说完用一句话把话题接回来。接不回来，就散场后单独谈，不在桌上耗。</p>
+<p class="warn"><b>别误读：</b>打断也可能是兴奋、补充。看打断后是帮你把话说完，还是把你晾在一边。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第30页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-21" data-text="接得住话的人，比会说话的人值钱 谁能接住冷场、尴尬和敏感话题，还不冷场不越界。 会说话是输出，接得住是兜底。能把尴尬转开、把敏感话题圆过去的人，是组织者最想留的人。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">21</div>
+<div class="covtitle">接得住话的人，比会说话的人值钱</div><div class="covnum">第四篇 话头 · 书内第31页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁能接住冷场、尴尬和敏感话题，还不冷场不越界。</p>
+<p><b>背后逻辑：</b>会说话是输出，接得住是兜底。能把尴尬转开、把敏感话题圆过去的人，是组织者最想留的人。</p>
+<p class="use"><b>对你有什么用：</b>这是你能练的本事：别人抛难题，你先接住再转开。客户桌上这种人最容易被记住。</p>
+<p class="warn"><b>别误读：</b>接话不是抢话。接完要把话头还回去，别变成自己的主场。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第31页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-22" data-text="沉默有两种：一种在听，一种在等 谁沉默时在观察，谁沉默时在等时机开口。 在听的沉默是收集信息，在等的沉默是蓄力一击。区分看眼神和身体朝向：朝向说话者的是在听，朝向重心的是在等。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">22</div>
+<div class="covtitle">沉默有两种：一种在听，一种在等</div><div class="covnum">第四篇 话头 · 书内第32页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁沉默时在观察，谁沉默时在等时机开口。</p>
+<p><b>背后逻辑：</b>在听的沉默是收集信息，在等的沉默是蓄力一击。区分看眼神和身体朝向：朝向说话者的是在听，朝向重心的是在等。</p>
+<p class="use"><b>对你有什么用：</b>你自己也可以用沉默：谈条件时少说话、多听，对方会自己把底牌露出来。</p>
+<p class="warn"><b>别误读：</b>沉默也可能只是累了、插不上话。别把每个安静的人都当高手。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第32页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-23" data-text="讲自己故事的人，多半没在跟你说话 谁一直在讲自己的经历，不问别人一句。 自说自话的人在借桌子表演，听众只是背景。这种人今晚不会真正听你的方案。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">23</div>
+<div class="covtitle">讲自己故事的人，多半没在跟你说话</div><div class="covnum">第四篇 话头 · 书内第33页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁一直在讲自己的经历，不问别人一句。</p>
+<p><b>背后逻辑：</b>自说自话的人在借桌子表演，听众只是背景。这种人今晚不会真正听你的方案。</p>
+<p class="use"><b>对你有什么用：</b>遇到这种人，别把重要信息浪费在他身上。找那个会提问、会接话的人聊。</p>
+<p class="warn"><b>别误读：</b>讲故事也可能是组织者暖场。看他讲完有没有把话头分给别人。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第33页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-24" data-text="被问到私事，是试探也是出价 谁问你的收入、家庭、背景，问得多细。 问私事一是探底：你值多少、稳不稳；二是出价信号：对方在评估要不要把你拉进更近的圈子。">
+<div class="cover" style="background:#3d5a3a"><div class="covicon">24</div>
+<div class="covtitle">被问到私事，是试探也是出价</div><div class="covnum">第四篇 话头 · 书内第34页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁问你的收入、家庭、背景，问得多细。</p>
+<p><b>背后逻辑：</b>问私事一是探底：你值多少、稳不稳；二是出价信号：对方在评估要不要把你拉进更近的圈子。</p>
+<p class="use"><b>对你有什么用：</b>私事问题答到哪一层，提前想好。给一点真实信息换信任，但底线不交。尤其收入和客户名单，桌上不报数。</p>
+<p class="warn"><b>别误读：</b>长辈问私事多是关心。看提问者的身份和场合，别一律防备。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第34页（提取码 m8ci）</a>
+</div></article>
+</section>
+<section id="part-4"><h2>第五篇 散场</h2><p>买单、送别、散场消息、第二天的回音，决定这顿饭有没有用。这一篇最适合落到你的微信跟进上。</p>
+
+<article class="card" id="item-25" data-text="抢着买单的人，买的是下一次 谁抢单、抢得真还是演、最后谁付的。 买单买的是人情债和下一次组局权。真抢的人在投资关系，演抢的人只做姿态，最后谁付钱谁说了算。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">25</div>
+<div class="covtitle">抢着买单的人，买的是下一次</div><div class="covnum">第五篇 散场 · 书内第37页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>谁抢单、抢得真还是演、最后谁付的。</p>
+<p><b>背后逻辑：</b>买单买的是人情债和下一次组局权。真抢的人在投资关系，演抢的人只做姿态，最后谁付钱谁说了算。</p>
+<p class="use"><b>对你有什么用：</b>该你请的局提前把账结了，别在桌上演抢单。别人请了，记下，下次回请或用别的方式还。</p>
+<p class="warn"><b>别误读：</b>抢单文化因地而异。商务局提前结账最体面，不用演。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第37页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-26" data-text="谁送你上车，谁记着你 散场时谁送到门口、谁送上车、谁先走。 送别距离是关系温度的刻度。送上车的人在告诉你：你重要。只在桌边挥手的人，关系就到桌边。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">26</div>
+<div class="covtitle">谁送你上车，谁记着你</div><div class="covnum">第五篇 散场 · 书内第38页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>散场时谁送到门口、谁送上车、谁先走。</p>
+<p><b>背后逻辑：</b>送别距离是关系温度的刻度。送上车的人在告诉你：你重要。只在桌边挥手的人，关系就到桌边。</p>
+<p class="use"><b>对你有什么用：</b>你送客户，送到车边再走。被人送，也记住这个人，下次优先回馈。</p>
+<p class="warn"><b>别误读：</b>送别也受顺路、代驾等现实因素影响。看整体态度，不抠一步距离。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第38页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-27" data-text="散场后的那条消息，决定这顿饭有没有用 散场后谁发消息、发什么、多久发。 饭局的成果不在桌上，在散场后的跟进。一条具体消息把桌上聊的事落成下一步，这顿饭才算没白吃。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">27</div>
+<div class="covtitle">散场后的那条消息，决定这顿饭有没有用</div><div class="covnum">第五篇 散场 · 书内第39页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>散场后谁发消息、发什么、多久发。</p>
+<p><b>背后逻辑：</b>饭局的成果不在桌上，在散场后的跟进。一条具体消息把桌上聊的事落成下一步，这顿饭才算没白吃。</p>
+<p class="use"><b>对你有什么用：</b>这条最适合你：你主要微信联系客户。散场当晚或次日发一条：感谢加一个具体下一步，比如把方案发过去、约下次时间。别只发谢谢。</p>
+<p class="warn"><b>别误读：</b>消息别太长、别半夜发。简短、具体、有下一步，就是好跟进。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第39页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-28" data-text="第二天还记得你的人，才是真记住了 第二天谁主动联系你、记得你说过的话。 酒桌上的热情会随酒精消退。第二天还记得你、记得你提过的事，说明你进了他的真实名单。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">28</div>
+<div class="covtitle">第二天还记得你的人，才是真记住了</div><div class="covnum">第五篇 散场 · 书内第40页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>第二天谁主动联系你、记得你说过的话。</p>
+<p><b>背后逻辑：</b>酒桌上的热情会随酒精消退。第二天还记得你、记得你提过的事，说明你进了他的真实名单。</p>
+<p class="use"><b>对你有什么用：</b>判断一顿饭有没有用，看第二天、第三天有没有回音。没有回音的局，下次降低投入。</p>
+<p class="warn"><b>别误读：</b>对方忙也可能延迟。给几天时间，再用一条消息轻轻提醒。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第40页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-29" data-text="一顿饭吃三次：之前、当场、之后 饭前准备、席间表现、饭后跟进，哪一环最弱。 一顿饭的价值分三段：之前查清名单和目的，当场看信号、留印象，之后跟进落纸。多数人只做中间一段。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">29</div>
+<div class="covtitle">一顿饭吃三次：之前、当场、之后</div><div class="covnum">第五篇 散场 · 书内第41页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>饭前准备、席间表现、饭后跟进，哪一环最弱。</p>
+<p><b>背后逻辑：</b>一顿饭的价值分三段：之前查清名单和目的，当场看信号、留印象，之后跟进落纸。多数人只做中间一段。</p>
+<p class="use"><b>对你有什么用：</b>你的强项在之后：把桌上谈的变成微信里的一页纸、一个报价、一个时间点。饭前花十分钟查人，饭后花十分钟跟进，胜过席间拼酒。</p>
+<p class="warn"><b>别误读：</b>三段都做不等于每局都值得。先判断这局值不值得投入三段精力。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第41页（提取码 m8ci）</a>
+</div></article>
+
+<article class="card" id="item-30" data-text="不必每局都去，但去了要有回头 哪些局你去了没下文，哪些局带来了真机会。 时间是成本。每局都去等于没有筛选；去了没有回头，等于白投入。会选局、会跟进的人，饭局才变成资产。">
+<div class="cover" style="background:#5b4a7a"><div class="covicon">30</div>
+<div class="covtitle">不必每局都去，但去了要有回头</div><div class="covnum">第五篇 散场 · 书内第42页</div></div>
+<div class="body">
+<p><b>看什么信号：</b>哪些局你去了没下文，哪些局带来了真机会。</p>
+<p><b>背后逻辑：</b>时间是成本。每局都去等于没有筛选；去了没有回头，等于白投入。会选局、会跟进的人，饭局才变成资产。</p>
+<p class="use"><b>对你有什么用：</b>你每天做工时间有限，更要选局：有拍板人、有明确议题、能落到纸面的局才去。去了就一定要有回头动作。</p>
+<p class="warn"><b>别误读：</b>纯朋友局不用算回报。这条说的是商务局，别把人情全算成账。</p>
+<a class="btn btn2" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">回网盘读原文第42页（提取码 m8ci）</a>
+</div></article>
+</section>
+
+<section id="checklist"><h2>一桌速查清单</h2>
+<div class="box"><b>赴局前 10 分钟</b><ul>
+<li>名单都有谁？拍板的人在不在？带你去的人怎么介绍你？</li>
+<li>这局主题是什么？你今晚只带一个目标去：认识谁、确认什么、约下什么。</li>
+<li>私事底线想好：收入、客户名单、底价，桌上不报数。</li>
+</ul></div>
+<div class="box"><b>席间看五件事</b><ul>
+<li>重心是谁：大家进门先看谁。</li>
+<li>座次图：你在哪一圈，邻座是谁。</li>
+<li>敬酒顺序：你排第几，有没有被绕开。</li>
+<li>话头归谁：谁起、谁打断、谁接得住。</li>
+<li>谁在倒酒招呼：真组织者往往在那儿。</li>
+</ul></div>
+<div class="box"><b>散场后 24 小时</b><ul>
+<li>当晚或次日发一条消息：感谢 + 一个具体下一步，不只发谢谢。</li>
+<li>桌上谈到的事，变成一页纸：方案、报价、时间点，微信发过去确认。</li>
+<li>第二天、第三天看回音。没回音的局，下次降投入；有回音的，趁热约下一步。</li>
+</ul></div>
+</section>
+
+<section id="foryou"><h2>用在你的客户局上</h2>
+<p>你跟客户主要微信联系、关键节点才到场，所以这本书对你最有用的不是酒桌技巧，而是三件事：</p>
+<div class="box"><ol>
+<li><b>选局</b>：有拍板人、有明确议题、能落纸的局才去。纯陪酒、纯夸你酒量的局，推掉不亏。</li>
+<li><b>看排序</b>：座次、敬酒、介绍词都在告诉你对方把你排第几。排序低，就别按高预期投入，先小步试点、签纸再干。</li>
+<li><b>散场落纸</b>：桌上说得再好，不算数。散场消息把口头话变成文字确认，合作变成一页纸协议，这才是你的主场。</li>
+</ol></div>
+<div class="box"><b>两条底线</b><ul>
+<li>不拼酒、不劝酒。保持清醒谈事，比显得豪爽值钱。身体不舒服就以茶代酒，说明即可。</li>
+<li>饭局信号只能参考，不能当证据。判断一个人、一个合作，最后看他签不签纸、付不付钱、第二天回不回消息。</li>
+</ul></div>
+<a class="btn" href="https://pan.baidu.com/s/1cnOHsOWOhvX9W_2ByfyCfw?pwd=m8ci" target="_blank" rel="noopener">打开百度网盘原件（提取码 m8ci）</a>
+</section>
+<footer>《饭局上看不见的博弈》解读模拟站 · 原件在百度网盘，提取码 m8ci · 本站为逐条解读，不含原文全文</footer>
+</div>
+<script>
+function filterCards(q){q=q.trim();document.querySelectorAll('.card').forEach(function(c){c.style.display=(!q||c.dataset.text.indexOf(q)>-1)?'':'none'})}
+</script>
+</body></html>
